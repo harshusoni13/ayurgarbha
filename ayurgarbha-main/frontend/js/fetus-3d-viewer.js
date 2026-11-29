@@ -399,6 +399,10 @@ export function initFetus3D(containerElement, initialMonth = 1, lang = 'en', onH
   const hint = document.createElement('div');
   hint.className = 'f3d-hint';
   root.appendChild(hint);
+  const zoomHint = document.createElement('div');
+  zoomHint.className = 'f3d-zoom-hint';
+  zoomHint.style.cssText = 'position:absolute;right:10px;bottom:8px;z-index:4;font-size:10.5px;color:rgba(255,244,230,0.82);background:rgba(20,15,26,0.52);padding:3px 8px;border-radius:99px;pointer-events:none;max-width:90%;text-align:right;';
+  root.appendChild(zoomHint);
   const card = document.createElement('div');
   card.className = 'f3d-card';
   card.setAttribute('role', 'dialog');
@@ -1195,7 +1199,12 @@ export function initFetus3D(containerElement, initialMonth = 1, lang = 'en', onH
   card.addEventListener('wheel', (e) => e.stopPropagation());
 
   function updateTexts() {
-    hint.textContent = UI_TEXT.hint[language];
+    hint.textContent = language === 'hi'
+      ? 'इस माह की जानकारी के लिए भ्रूण पर टैप करें'
+      : "Tap the fetus for this month's information";
+    zoomHint.textContent = language === 'hi'
+      ? 'घुमाएँ: स्वाइप · ज़ूम: दो उँगलियों से पिंच / स्क्रॉल'
+      : 'Rotate: swipe · Zoom: pinch / scroll';
     updateChip();
     refreshPinText();
     renderCard();
@@ -1321,7 +1330,7 @@ export function initFetus3D(containerElement, initialMonth = 1, lang = 'en', onH
     p.x = e.clientX;
     p.y = e.clientY;
     if (pointers.size === 1) {
-      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) moved = true;
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) >= 10) moved = true;
       if (!moved) return;
       const now = performance.now();
       const dtm = Math.max(0.008, (now - lastMoveT) / 1000);
@@ -1344,7 +1353,12 @@ export function initFetus3D(containerElement, initialMonth = 1, lang = 'en', onH
     try { canvas.releasePointerCapture?.(e.pointerId); } catch (_) { /* noop */ }
     if (pointers.size === 0) {
       dragging = false;
-      if (!moved && selected) deselect();
+      if (!moved) {
+        if (selected) deselect();
+        if (typeof onHotspotSelect === 'function') {
+          try { onHotspotSelect({ type: 'fetus-tap', month }); } catch (_) {}
+        }
+      }
       if (performance.now() - lastMoveT > 90) orbit.vTheta = orbit.vPhi = 0;
     } else if (pointers.size === 1) {
       pinchDist = 0;
@@ -1830,6 +1844,7 @@ export function initFetus3D(containerElement, initialMonth = 1, lang = 'en', onH
   /* ---------- Loop ---------- */
   let raf = 0;
   let last = performance.now();
+  let firstFrameSent = false;
   function frame(now) {
     if (disposed) return;
     raf = requestAnimationFrame(frame);
@@ -1845,6 +1860,10 @@ export function initFetus3D(containerElement, initialMonth = 1, lang = 'en', onH
     updateCamera(dt);
     updatePins();
     renderer.render(scene, camera);
+    if (!firstFrameSent) {
+      firstFrameSent = true;
+      root.dispatchEvent(new CustomEvent('f3d-ready', { bubbles: true }));
+    }
   }
 
   /* ---------- Public API ---------- */

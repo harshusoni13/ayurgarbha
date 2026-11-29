@@ -1196,10 +1196,17 @@ input, select, textarea {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("../assets/img/mother-baby-bg.webp") right bottom / 65% auto no-repeat;
-  opacity: 0.1;
+  background: url("../assets/img/mother-baby-bg.webp") center center / contain no-repeat;
+  background-size: auto 76%;
+  opacity: 0.19;
   pointer-events: none;
   z-index: 0;
+}
+@media (max-width: 640px) {
+  .form-bg-card::before {
+    background-size: 82% auto;
+    opacity: 0.18;
+  }
 }
 .form-bg-card > * {
   position: relative;
@@ -1251,8 +1258,294 @@ input, select, textarea {
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #140f1a;
+  background: radial-gradient(circle at 50% 42%, #fffaf2 0%, #fff1e4 65%, #fde6dc 100%);
   position: relative;
+}
+.fetus-3d-mount {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.fetus-3d-mount.ready {
+  opacity: 1;
+}
+.fetus-3d-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  z-index: 6;
+  transition: opacity 0.35s ease;
+}
+.fetus-3d-loader.hidden-loader {
+  opacity: 0;
+  pointer-events: none;
+}
+.fetus-3d-loader-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: blur(8px);
+  opacity: 0.32;
+  pointer-events: none;
+}
+.f3d-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(217, 119, 6, 0.25);
+  border-top-color: #d97706;
+  animation: f3dSpin 0.85s linear infinite;
+  position: relative;
+  z-index: 1;
+}
+@keyframes f3dSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* =====================================================================
+ * P-G — 2D Animated Mother + Lazy 3D Mother Container
+ * ===================================================================== */
+.mother-stage-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+.mother-stage-box {
+  width: 220px;
+  max-width: 100%;
+  height: 245px;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  background: radial-gradient(circle at 50% 45%, #fffaf2 0%, #ecfdf5 75%);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  touch-action: pan-y;
+}
+.mother-2d-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: pointer;
+}
+.mother-2d-img {
+  height: 94%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to bottom, #000 91%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 91%, transparent 100%);
+  animation: mother2dBreathe 4.2s ease-in-out infinite, mother2dSway 5.5s ease-in-out infinite;
+}
+.mother-belly-glow {
+  position: absolute;
+  left: 68%;
+  top: 56%;
+  width: 36%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.72), rgba(244, 63, 94, 0.22) 60%, transparent 75%);
+  opacity: 0;
+  pointer-events: none;
+  animation: bellyGlowPulse 4.2s ease-in-out infinite;
+}
+.mother-belly-ripple {
+  position: absolute;
+  left: 68%;
+  top: 56%;
+  width: 34%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0.5);
+  border-radius: 50%;
+  border: 2.5px solid #f59e0b;
+  opacity: 0;
+  pointer-events: none;
+}
+.mother-2d-wrap.kicking .mother-belly-glow {
+  opacity: 0.7 !important;
+  transition: opacity 0.25s ease;
+}
+.mother-2d-wrap.kicking .mother-belly-ripple {
+  animation: bellyRippleOut 1.2s ease-out;
+}
+.mother-3d-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  touch-action: pan-y;
+}
+.mother-3d-layer.ready {
+  opacity: 1;
+}
+.mother-stage-box.is-3d-ready .mother-2d-wrap {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.f3d-zoom-hint {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  bottom: auto !important;
+  left: auto !important;
+  height: auto;
+  z-index: 4;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  line-height: 1.25;
+  background: rgba(34, 8, 14, 0.58);
+  border: 1px solid rgba(255, 220, 180, 0.28);
+  color: #ffeedd;
+  pointer-events: none;
+  max-width: calc(100% - 20px);
+  text-align: center;
+}
+@keyframes mother2dBreathe {
+  0%, 100% { transform: scaleY(1); }
+  43% { transform: scaleY(1.015); }
+}
+@keyframes mother2dSway {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+@keyframes bellyGlowPulse {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.35; }
+}
+@keyframes bellyRippleOut {
+  0% { transform: translate(-50%, -50%) scale(0.55); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(1.75); opacity: 0; }
+}
+
+/* =====================================================================
+ * P-G — Shloka Reveal, Manuscript Box, Ref Chip, Section Gradients, Dots
+ * ===================================================================== */
+.shloka {
+  transition: transform 0.18s ease, opacity 0.35s ease;
+}
+.shloka:active {
+  transform: scale(0.985);
+}
+.shloka-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.shloka-reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+.shloka-body {
+  display: block;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.32s ease;
+}
+.shloka-body.open {
+  max-height: 850px;
+  opacity: 1;
+}
+.shloka-body .sa {
+  background: linear-gradient(135deg, #fffdf4 0%, #fef3c7 100%);
+  border: 1px solid rgba(217, 119, 6, 0.36);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 1.06rem;
+  line-height: 1.78;
+  color: #3b2314;
+}
+.ref-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--line);
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+.sec-hdr-1 { background: linear-gradient(135deg, rgba(253, 242, 248, 0.92), rgba(255, 255, 255, 0.86)); }
+.sec-hdr-2 { background: linear-gradient(135deg, rgba(240, 253, 244, 0.92), rgba(255, 255, 255, 0.86)); }
+.sec-hdr-3 { background: linear-gradient(135deg, rgba(245, 243, 255, 0.92), rgba(255, 255, 255, 0.86)); }
+.sec-hdr-4 { background: linear-gradient(135deg, rgba(239, 246, 255, 0.92), rgba(255, 255, 255, 0.86)); }
+.sec-hdr-5 { background: linear-gradient(135deg, rgba(255, 247, 237, 0.92), rgba(255, 255, 255, 0.86)); }
+.sec-hdr-6 { background: linear-gradient(135deg, rgba(254, 252, 232, 0.92), rgba(255, 255, 255, 0.86)); }
+.sec-hdr-7 { background: linear-gradient(135deg, rgba(240, 249, 255, 0.92), rgba(255, 255, 255, 0.86)); }
+.sec-hdr-8 { background: linear-gradient(135deg, rgba(254, 249, 195, 0.65), rgba(255, 255, 255, 0.88)); }
+
+.month-dots-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.month-dot-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--emerald);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.month-dot-btn.done {
+  background: var(--emerald);
+  color: #fff;
+}
+.month-dot-btn.current {
+  background: var(--amber);
+  border-color: #d97706;
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
+}
+.water-fill-rect {
+  transition: y 0.45s ease, height 0.45s ease;
+}
+.water-svg.splashing {
+  animation: waterSplash 0.45s ease;
+}
+@keyframes waterSplash {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mother-2d-img,
+  .mother-belly-glow,
+  .mother-belly-ripple,
+  .f3d-spinner,
+  .water-svg.splashing {
+    animation: none !important;
+  }
+  .shloka-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .shloka-body,
+  .water-fill-rect {
+    transition: none !important;
+  }
 }
 .bhavartha-box {
   margin-top: 8px;

@@ -198,7 +198,12 @@
     splashTimer: null,
     askQuery: "",
     askResult: null,
-    askLoading: false
+    askLoading: false,
+    fetusInfoOpen: false,
+    mother3dViewer: null,
+    mother3dLoadMs: null,
+    mother3dFallback: false,
+    shlokaObserver: null
   };
 
   /* ------------------- Rule-Based Red-Flag Engine (Phase 4) ------------------- */
@@ -585,49 +590,20 @@
     ].join("\r\n");
   }
 
-  function garbhiniIllustrationSVG() {
+  function motherStageBlock(month) {
     const isHi = S.lang === "hi";
+    const m = Math.max(1, Math.min(9, Number(month) || 1));
     return `
-    <div class="garbhini-svg-wrap">
-      <svg class="garbhini-svg" viewBox="0 0 180 210" xmlns="http://www.w3.org/2000/svg" role="button" tabindex="0" aria-label="${isHi ? "गर्भ पर टैप करें" : "Tap womb area"}" data-action="baby-kick">
-        <defs>
-          <radialGradient id="wombGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.95"/>
-            <stop offset="100%" stop-color="#fde68a" stop-opacity="0.35"/>
-          </radialGradient>
-        </defs>
-        <g class="garbhini-body">
-          <!-- Hair & Head -->
-          <circle cx="84" cy="40" r="22" fill="#334155"/>
-          <circle cx="62" cy="44" r="9" fill="#334155"/>
-          <circle cx="88" cy="42" r="18" fill="#f3c6a5"/>
-          <!-- Bindi & serene smile -->
-          <circle cx="96" cy="37" r="2" fill="#be123c"/>
-          <path d="M93,43 Q96,45 99,43" stroke="#334155" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <path d="M92,49 Q96,52 100,49" stroke="#be123c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-          <!-- Sari drape & torso -->
-          <path d="M68,62 C56,82 52,126 56,192 L124,192 C126,154 136,126 122,94 C114,76 104,64 94,60 Z" fill="#be123c" opacity="0.9"/>
-          <!-- Pallu border -->
-          <path d="M72,62 C86,84 102,110 116,144 L106,152 C88,118 74,90 62,68 Z" fill="#f59e0b" opacity="0.88"/>
-          <!-- Gentle arm resting on belly -->
-          <path d="M72,76 C60,96 66,118 88,124" stroke="#f3c6a5" stroke-width="9" fill="none" stroke-linecap="round"/>
-        </g>
-
-        <!-- Womb Window (Interactive Tap Zone) -->
-        <g id="garbhaTapZone" style="cursor:pointer;">
-          <circle cx="98" cy="126" r="28" fill="url(#wombGlow)" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
-          <circle id="kickRipple" class="kick-ripple" cx="98" cy="126" r="24" fill="none" stroke="#f59e0b" stroke-width="3"/>
-          <!-- Peaceful Baby Inside -->
-          <g id="garbhiniBaby" class="garbhini-baby">
-            <circle cx="98" cy="117" r="8" fill="#f5d0b5" stroke="#be123c" stroke-width="1.2"/>
-            <path d="M96,125 C89,129 90,139 98,140 C105,140 107,131 101,125 Z" fill="#fda4af" stroke="#be123c" stroke-width="1.2"/>
-            <path d="M92,135 C87,136 86,132 89,129" stroke="#f5d0b5" stroke-width="3" fill="none" stroke-linecap="round"/>
-          </g>
-          <!-- Heart Shape on Touch -->
-          <path id="touchHeart" class="touch-heart" d="M98,104 C98,101 94,99 92,101 C90,103 92,107 98,111 C104,107 106,103 104,101 C102,99 98,101 98,104 Z" fill="#e11d48"/>
-        </g>
-      </svg>
-      <div id="kickMsg" class="kick-msg">${isHi ? "👆 गर्भ पर स्पर्श करें" : "👆 Touch gently"}</div>
+    <div class="mother-stage-col">
+      <div class="mother-stage-box" id="motherStageBox" data-month="${m}">
+        <div id="mother2dWrap" class="mother-2d-wrap" role="button" tabindex="0" aria-label="${isHi ? "गर्भ पर स्पर्श करें" : "Touch gently"}" data-action="baby-kick">
+          <img class="mother-2d-img" src="assets/img/mother-2d.webp" width="220" height="245" loading="eager" alt="${isHi ? "मातृ एवं गर्भ चित्र" : "Mother and womb illustration"}" />
+          <div class="mother-belly-glow" aria-hidden="true"></div>
+          <div class="mother-belly-ripple" aria-hidden="true"></div>
+        </div>
+        <div id="mother3dLayer" class="mother-3d-layer" hidden aria-label="${isHi ? "मातृ 3D दृश्य" : "Mother 3D view"}"></div>
+      </div>
+      <div id="kickMsg" class="kick-msg" role="button" tabindex="0" data-action="baby-kick">${isHi ? "👆 गर्भ पर स्पर्श करें" : "👆 Touch gently"}</div>
       <p class="illus-caption">${isHi ? "यह समझने के लिए सरलीकृत चित्र है।" : "Simplified educational illustration."}</p>
     </div>`;
   }
@@ -722,6 +698,11 @@
           <span class="small muted" style="font-size:.7rem;text-align:center;max-width:98px;margin-top:4px;">${isHi ? "यह समझने के लिए सरलीकृत चित्र है।" : "Simplified educational illustration."}</span>
         </div>
         <p class="mb0" style="flex:1;min-width:190px;">${E(summary)}</p>
+      </div>
+      <div class="month-dots-bar" aria-label="${isHi ? "माह 1 से 9" : "Months 1 to 9"}">
+        ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `
+          <button type="button" class="month-dot-btn ${i < m ? "done" : i === m ? "current" : ""}" data-action="open-fetus-month" data-v="${i}" aria-label="${isHi ? `माह ${i} देखें` : `View Month ${i}`}">${i}</button>
+        `).join("")}
       </div>
     </div>`;
   }
@@ -863,7 +844,7 @@
             <button type="button" class="btn btn-ok btn-sm" data-action="open-breathing" aria-label="${isHi ? "सीधे साँस अभ्यास खोलें" : "Open Breathing Practice directly"}">🌬️ ${isHi ? "साँस" : "Breathe"}</button>
           </div>
         </div>
-        ${garbhiniIllustrationSVG()}
+        ${motherStageBlock(p.month || 1)}
       </div>
     </div>
 
@@ -976,7 +957,7 @@
       const showUrgent = Boolean(o.showUrgentNote) && r.id !== "CH-SHA-4-19" && !mainText.includes("तुरंत चिकित्सीय जाँच आवश्यक है") && !appAdvice.includes("तुरंत चिकित्सीय जाँच आवश्यक है");
       const pastelCls = `shloka-pastel-${idx % 6}`;
       return `
-      <div class="shloka ${pastelCls}">
+      <div class="shloka shloka-reveal ${pastelCls}" style="transition-delay:${Math.min(idx, 8) * 45}ms">
         ${extraTag ? `<div class="mb0" style="margin-bottom:6px;"><span class="chip chip-ok">${E(extraTag)}</span></div>` : ""}
         <p class="mb0">${E(mainText)}</p>
         ${bhavarthaText ? `<div class="bhavartha-box"><b>${isHi ? "आधुनिक भावार्थ:" : "Modern Interpretation:"}</b> ${E(bhavarthaText)}</div>` : ""}
@@ -990,7 +971,7 @@
         ${canShowShloka ? `<div class="shloka-body mt" aria-hidden="true"><div class="sa">${E(r.sanskrit)}</div></div>` : ""}
         ${commText ? `<div class="commentary-body mt small muted" hidden style="padding:8px 10px;background:var(--glass);border-radius:8px;border:1px solid var(--line);">${E(commText)}</div>` : ""}
         ${cNote ? `<div class="warn-card mt mb0" style="padding:8px 12px;"><p class="small mb0">⚠️ ${E(cNote)} <b>${isHi ? "चिकित्सक से परामर्श लें।" : "Consult your physician."}</b></p></div>` : ""}
-        <div class="ref">${E(refLine)} · <code>${E(r.id)}</code></div>
+        <div class="ref"><span class="ref-chip">📜 ${E(refLine)}</span> <code>${E(r.id)}</code></div>
       </div>`;
     }).join("");
   }
@@ -1018,8 +999,9 @@
     const ic = (cfg && cfg.icon) || legacy.ic || "📖";
     const numLabel = cfg ? (isHi ? `सेक्शन ${cfg.num}` : `Section ${cfg.num}`) : legacy.num;
     const titleLabel = cfg ? (isHi ? cfg.name_hi : cfg.name_en) : legacy.title;
+    const secNum = (cfg && cfg.num) || String(legacy.num || "").replace(/\D/g, "") || "1";
     return `
-    <div class="glass card">
+    <div class="glass card sec-hdr-${E(secNum)}">
       <div class="row between">
         <button type="button" class="btn-home-top" data-action="go-home">🏠 ${isHi ? "होम पर लौटें" : "Back to Home"}</button>
         <span class="chip chip-ok">${E(numLabel)}</span>
@@ -1845,6 +1827,24 @@
     if (mt) mt.textContent = `🔬 ${isHi ? `आधुनिक दृष्टि (माह ${m})` : `Modern Perspective (Month ${m})`}`;
   }
 
+  function buildFetusInfoInner(m) {
+    const isHi = S.lang === "hi";
+    const fm = DB.getFetalModern ? DB.getFetalModern(m) : null;
+    const fmText = fm ? (isHi ? fm.text_hi : (fm.text_en || fm.text_hi)) : "";
+    const recs = DB.getVerifiedRecords ? DB.getVerifiedRecords("fetus", m) : [];
+    const samText = recs.length
+      ? (isHi ? recs[0].hindi_summary : (recs[0].english_summary || recs[0].hindi_summary))
+      : "";
+    return `
+      <div class="row between">
+        <h4 class="mb0">🪷 ${isHi ? `माह ${m} — मुख्य जानकारी` : `Month ${m} — Key Information`}</h4>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="close-fetus-info">${isHi ? "बंद करें" : "Close"}</button>
+      </div>
+      ${samText ? `<p class="mt mb0"><b>${isHi ? "संहिता-सार:" : "Samhita Summary:"}</b> ${E(samText)}</p>` : ""}
+      ${fmText ? `<p class="mt mb0"><b>${isHi ? "आधुनिक दृष्टि:" : "Modern Perspective:"}</b> ${E(fmText)}</p>` : ""}
+    `;
+  }
+
   function secFetus() {
     const isHi = S.lang === "hi";
     const p = DB.getSelfProfile() || {};
@@ -1857,7 +1857,14 @@
       ${sectionHeader("fetus")}
       <div class="glass card">
         ${S.fetus3dOpen ? `
-          <div id="fetus3dContainer" class="fetus-3d-wrap"></div>
+          <div id="fetus3dContainer" class="fetus-3d-wrap">
+            <div id="fetus3dLoader" class="fetus-3d-loader">
+              <img id="fetus3dLoaderBg" class="fetus-3d-loader-bg" src="assets/fetus/month-${m}.webp" alt="" aria-hidden="true" />
+              <div class="f3d-spinner" aria-hidden="true"></div>
+              <span class="small" style="position:relative;z-index:1;font-weight:700;color:#92400e;">${isHi ? "3D लोड हो रही है…" : "Loading 3D…"}</span>
+            </div>
+            <div id="fetus3dMount" class="fetus-3d-mount"></div>
+          </div>
           ${S.fetus3dError ? `<p class="small muted mt mb0" style="text-align:center;">${isHi ? "3D इस उपकरण पर उपलब्ध नहीं।" : "3D is not available on this device."}</p>` : ""}
         ` : `
           <div class="illus-box">
@@ -1868,10 +1875,19 @@
           ${S.fetus3dError ? `<p class="small muted mt mb0" style="text-align:center;">${isHi ? "3D इस उपकरण पर उपलब्ध नहीं।" : "3D is not available on this device."}</p>` : ""}
         `}
 
-        <div class="row mt" style="justify-content:center;">
+        <div class="row mt" style="justify-content:center;gap:8px;">
           <button type="button" id="fetus3dToggleBtn" class="btn btn-ghost btn-sm" data-action="toggle-fetus-3d">
             ${S.fetus3dOpen ? (isHi ? "🖼️ चित्र पर लौटें" : "🖼️ Back to Image") : (isHi ? "🧬 3D में देखें" : "🧬 View in 3D")}
           </button>
+          ${S.fetus3dOpen ? `
+            <button type="button" id="fetusInfoToggleBtn" class="btn btn-ok btn-sm" data-action="toggle-fetus-info">
+              ℹ️ ${isHi ? "इस माह की जानकारी" : "This Month's Info"}
+            </button>
+          ` : ""}
+        </div>
+
+        <div id="fetus3dInfoCard" class="ok-card mt" ${S.fetus3dOpen && S.fetusInfoOpen ? "" : "hidden"}>
+          ${buildFetusInfoInner(m)}
         </div>
 
         <div class="fetus-stepper">
@@ -2212,6 +2228,109 @@
     } else {
       disposeFetus3D();
     }
+
+    const isHomeScreen = S.screen === "home" || !["splash", "consent", "acts", "form", "section", "help", "ask"].includes(S.screen);
+    if (isHomeScreen) {
+      const p = DB.getSelfProfile() || {};
+      scheduleMother3DMount(Math.max(1, Math.min(9, Number(p.month) || 1)));
+    } else {
+      disposeMother3D();
+    }
+
+    observeShlokaReveals();
+  }
+
+  function observeShlokaReveals() {
+    if (S.shlokaObserver) {
+      try { S.shlokaObserver.disconnect(); } catch (e) {}
+      S.shlokaObserver = null;
+    }
+    const els = $$(".shloka-reveal");
+    if (!els.length) return;
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("is-in"));
+      return;
+    }
+    S.shlokaObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: "0px 0px -12px 0px" });
+    els.forEach((el) => S.shlokaObserver.observe(el));
+  }
+
+  function disposeMother3D() {
+    if (S.mother3dViewer && typeof S.mother3dViewer.dispose === "function") {
+      try { S.mother3dViewer.dispose(); } catch (e) {}
+    }
+    S.mother3dViewer = null;
+  }
+
+  function scheduleMother3DMount(month) {
+    disposeMother3D();
+    const run = async () => {
+      const layer = $("#mother3dLayer");
+      if (!layer) return;
+      const cores = navigator.hardwareConcurrency || 4;
+      const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+      if (cores < 4 || saveData) {
+        S.mother3dFallback = true;
+        return;
+      }
+      const t0 = performance.now();
+      try {
+        const testCanvas = document.createElement("canvas");
+        const gl = testCanvas.getContext("webgl2") || testCanvas.getContext("webgl") || testCanvas.getContext("experimental-webgl");
+        if (!gl) throw new Error("WebGL unavailable");
+        const mod = await import("./mother-3d-viewer.js");
+        const initFn = mod.initMother3D || mod.default;
+        if (typeof initFn !== "function") throw new Error("initMother3D missing");
+        const curLayer = $("#mother3dLayer");
+        if (!curLayer) return;
+        curLayer.hidden = false;
+        S.mother3dViewer = initFn(curLayer, month);
+        S.mother3dLoadMs = Math.round(performance.now() - t0);
+        S.mother3dFallback = false;
+        requestAnimationFrame(() => {
+          curLayer.classList.add("ready");
+          const box = $("#motherStageBox");
+          if (box) box.classList.add("is-3d-ready");
+        });
+      } catch (e) {
+        S.mother3dFallback = true;
+        const curLayer = $("#mother3dLayer");
+        if (curLayer) {
+          curLayer.classList.remove("ready");
+          curLayer.hidden = true;
+        }
+      }
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(() => { run(); }, { timeout: 1200 });
+    } else {
+      setTimeout(run, 350);
+    }
+  }
+
+  function toggleFetusInfoCard(forceOpen, shouldScroll) {
+    const card = $("#fetus3dInfoCard");
+    if (!card) return;
+    S.fetusInfoOpen = typeof forceOpen === "boolean" ? forceOpen : !S.fetusInfoOpen;
+    if (S.fetusInfoOpen) {
+      const p = DB.getSelfProfile() || {};
+      const m = Math.max(1, Math.min(9, Number(S.fetusMonth || p.month || 1)));
+      card.innerHTML = buildFetusInfoInner(m);
+      card.hidden = false;
+      if (shouldScroll) {
+        setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "nearest" }), 40);
+      }
+    } else {
+      card.hidden = true;
+    }
   }
 
   function disposeFetus3D() {
@@ -2223,11 +2342,19 @@
 
   async function mountFetus3D() {
     const container = $("#fetus3dContainer");
-    if (!container) return;
+    const mountEl = $("#fetus3dMount") || container;
+    if (!container || !mountEl) return;
     disposeFetus3D();
     const p = DB.getSelfProfile() || {};
     const m = Math.max(1, Math.min(9, Number(S.fetusMonth || p.month || 1)));
     const t0 = performance.now();
+    const markReady = () => {
+      const loader = $("#fetus3dLoader");
+      const mEl = $("#fetus3dMount");
+      if (mEl) mEl.classList.add("ready");
+      if (loader) loader.classList.add("hidden-loader");
+    };
+    mountEl.addEventListener("f3d-ready", markReady, { once: true });
     try {
       const testCanvas = document.createElement("canvas");
       const gl = testCanvas.getContext("webgl2") || testCanvas.getContext("webgl") || testCanvas.getContext("experimental-webgl");
@@ -2236,9 +2363,14 @@
       const initFn = mod.initFetus3D || mod.default;
       if (typeof initFn !== "function") throw new Error("initFetus3D missing");
       if (!$("#fetus3dContainer") || !S.fetus3dOpen) return;
-      S.fetus3dViewer = initFn(container, m, S.lang);
+      S.fetus3dViewer = initFn(mountEl, m, S.lang, (info) => {
+        if (info && info.type === "fetus-tap") {
+          toggleFetusInfoCard(undefined, true);
+        }
+      });
       S.fetus3dLoadMs = Math.round(performance.now() - t0);
       S.fetus3dError = false;
+      setTimeout(markReady, 400);
     } catch (e) {
       S.fetus3dError = true;
       S.fetus3dOpen = false;
@@ -2426,12 +2558,53 @@
       render();
       window.scrollTo(0, 0);
     },
+    "open-fetus-month"(el) {
+      S.fetusMonth = Math.max(1, Math.min(9, Number(el.dataset.v) || 1));
+      S.activeSection = "fetus";
+      S.screen = "section";
+      S.fetusInfoOpen = false;
+      render();
+      window.scrollTo(0, 0);
+    },
+    "toggle-fetus-info"() {
+      toggleFetusInfoCard(undefined, true);
+    },
+    "close-fetus-info"() {
+      toggleFetusInfoCard(false, false);
+    },
     "fetus-prev"() {
       const p = DB.getSelfProfile() || {};
       const cur = Math.max(1, Math.min(9, Number(S.fetusMonth || p.month || 1)));
       if (cur > 1) {
         S.fetusMonth = cur - 1;
-        render();
+        if (S.fetus3dOpen && S.fetus3dViewer && typeof S.fetus3dViewer.setMonth === "function") {
+          S.fetus3dViewer.setMonth(S.fetusMonth);
+          const isHi = S.lang === "hi";
+          const lbl = $(".stepper-label");
+          if (lbl) lbl.textContent = isHi ? `माह ${S.fetusMonth} / 9` : `Month ${S.fetusMonth} / 9`;
+          const prevBtn = $("[data-action='fetus-prev']");
+          const nextBtn = $("[data-action='fetus-next']");
+          if (prevBtn) prevBtn.disabled = S.fetusMonth <= 1;
+          if (nextBtn) nextBtn.disabled = S.fetusMonth >= 9;
+          const st = $("#fetusSamhitaTitle");
+          const sb = $("#fetusSamhitaBody");
+          if (st) st.textContent = `📜 ${isHi ? `संहिता-वर्णन (माह ${S.fetusMonth})` : `Samhita Description (Month ${S.fetusMonth})`}`;
+          if (sb) { sb.innerHTML = renderVerifiedBlock("fetus", S.fetusMonth); observeShlokaReveals(); }
+          if (S.fetusInfoOpen) {
+            const ic = $("#fetus3dInfoCard");
+            if (ic) ic.innerHTML = buildFetusInfoInner(S.fetusMonth);
+          }
+          const mb = $("#fetusModernBox");
+          const fm = DB.getFetalModern ? DB.getFetalModern(S.fetusMonth) : null;
+          if (mb && fm) {
+            const mt = $("#fetusModernTitle");
+            if (mt) mt.textContent = `🔬 ${isHi ? `आधुनिक दृष्टि (माह ${S.fetusMonth}${fm.weeks ? ` · सप्ताह ${fm.weeks}` : ""})` : `Modern Perspective (Month ${S.fetusMonth}${fm.weeks ? ` · Weeks ${fm.weeks}` : ""})`}`;
+            const mp = mb.querySelector("p.mt");
+            if (mp) mp.textContent = isHi ? fm.text_hi : (fm.text_en || fm.text_hi);
+          }
+        } else {
+          render();
+        }
       }
     },
     "fetus-next"() {
@@ -2439,7 +2612,34 @@
       const cur = Math.max(1, Math.min(9, Number(S.fetusMonth || p.month || 1)));
       if (cur < 9) {
         S.fetusMonth = cur + 1;
-        render();
+        if (S.fetus3dOpen && S.fetus3dViewer && typeof S.fetus3dViewer.setMonth === "function") {
+          S.fetus3dViewer.setMonth(S.fetusMonth);
+          const isHi = S.lang === "hi";
+          const lbl = $(".stepper-label");
+          if (lbl) lbl.textContent = isHi ? `माह ${S.fetusMonth} / 9` : `Month ${S.fetusMonth} / 9`;
+          const prevBtn = $("[data-action='fetus-prev']");
+          const nextBtn = $("[data-action='fetus-next']");
+          if (prevBtn) prevBtn.disabled = S.fetusMonth <= 1;
+          if (nextBtn) nextBtn.disabled = S.fetusMonth >= 9;
+          const st = $("#fetusSamhitaTitle");
+          const sb = $("#fetusSamhitaBody");
+          if (st) st.textContent = `📜 ${isHi ? `संहिता-वर्णन (माह ${S.fetusMonth})` : `Samhita Description (Month ${S.fetusMonth})`}`;
+          if (sb) { sb.innerHTML = renderVerifiedBlock("fetus", S.fetusMonth); observeShlokaReveals(); }
+          if (S.fetusInfoOpen) {
+            const ic = $("#fetus3dInfoCard");
+            if (ic) ic.innerHTML = buildFetusInfoInner(S.fetusMonth);
+          }
+          const mb = $("#fetusModernBox");
+          const fm = DB.getFetalModern ? DB.getFetalModern(S.fetusMonth) : null;
+          if (mb && fm) {
+            const mt = $("#fetusModernTitle");
+            if (mt) mt.textContent = `🔬 ${isHi ? `आधुनिक दृष्टि (माह ${S.fetusMonth}${fm.weeks ? ` · सप्ताह ${fm.weeks}` : ""})` : `Modern Perspective (Month ${S.fetusMonth}${fm.weeks ? ` · Weeks ${fm.weeks}` : ""})`}`;
+            const mp = mb.querySelector("p.mt");
+            if (mp) mp.textContent = isHi ? fm.text_hi : (fm.text_en || fm.text_hi);
+          }
+        } else {
+          render();
+        }
       }
     },
     "open-breathing"() {
@@ -2732,7 +2932,16 @@
       const cur = DB.getWaterCount(d);
       DB.setWaterCount(d, cur + 1);
       const wrap = $("#waterGlassCard");
-      if (wrap) wrap.outerHTML = waterGlassCard();
+      if (wrap) {
+        wrap.outerHTML = waterGlassCard();
+        const svg = $("#waterGlassCard .water-svg");
+        if (svg) {
+          svg.classList.remove("splashing");
+          void svg.getBoundingClientRect();
+          svg.classList.add("splashing");
+          setTimeout(() => { if (svg) svg.classList.remove("splashing"); }, 480);
+        }
+      }
     },
     "water-sub"() {
       const d = todayStr();
@@ -2805,24 +3014,16 @@
     },
     "baby-kick"() {
       const isHi = S.lang === "hi";
-      const baby = $("#garbhiniBaby");
-      const ripple = $("#kickRipple");
-      const heart = $("#touchHeart");
+      const wrap2d = $("#mother2dWrap");
       const msg = $("#kickMsg");
-      if (baby) {
-        baby.classList.remove("kicking");
-        void baby.getBoundingClientRect();
-        baby.classList.add("kicking");
+      if (wrap2d) {
+        wrap2d.classList.remove("kicking");
+        void wrap2d.getBoundingClientRect();
+        wrap2d.classList.add("kicking");
+        setTimeout(() => { if (wrap2d) wrap2d.classList.remove("kicking"); }, 1250);
       }
-      if (ripple) {
-        ripple.classList.remove("active");
-        void ripple.getBoundingClientRect();
-        ripple.classList.add("active");
-      }
-      if (heart) {
-        heart.classList.remove("active");
-        void heart.getBoundingClientRect();
-        heart.classList.add("active");
+      if (S.mother3dViewer && typeof S.mother3dViewer.triggerKick === "function") {
+        try { S.mother3dViewer.triggerKick(); } catch (e) {}
       }
       if (msg) {
         msg.textContent = isHi ? "💛 शिशु ने हलचल की!" : "💛 Baby moved!";
