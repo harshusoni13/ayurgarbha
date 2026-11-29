@@ -43,10 +43,10 @@
   /* ------------------- Bilingual Translations (हिन्दी Default + English) ------------------- */
   const I18N = {
     hi: {
-      brandSub: "गर्भिणी परिचर्या मार्गदर्शन · चरक व सुश्रुत",
+      brandSub: "गर्भिणी परिचर्या मार्गदर्शन · आयुर्वेद अनुसार (चरक व सुश्रुत संहिता)",
       langBtn: "English (EN)",
       skip: "आगे बढ़ें / Skip →",
-      splashSub: "गर्भिणी परिचर्या · चरक व सुश्रुत संहिता आधारित मार्गदर्शन",
+      splashSub: "गर्भिणी परिचर्या · आयुर्वेद आधारित मार्गदर्शन (चरक व सुश्रुत संहिता)",
       consentTitle: "सहमति एवं गोपनीयता सूचना (Consent)",
       consentPoints: [
         "आपका सारा व्यक्तिगत डेटा (नाम, आयु, LMP, माह) केवल इसी फ़ोन के ब्राउज़र (localStorage) में सुरक्षित रहेगा।",
@@ -88,8 +88,8 @@
       homeGreeting: "नमस्ते",
       editProfile: "✏️ विवरण बदलें",
       backHome: "← होम पर लौटें",
-      askTitle: "पूछें (Ask AyurGarbha)",
-      askDesc: "गर्भावस्था से जुड़ा अपना प्रश्न पूछें (संहिता-आधारित मार्गदर्शन)।",
+      askTitle: "आयुर्वेद से पूछें (Ask AyurGarbha)",
+      askDesc: "गर्भावस्था से जुड़ा अपना प्रश्न पूछें (आयुर्वेद संहिता-आधारित मार्गदर्शन)।",
       askBtn: "प्रश्न पूछें →",
       emgStripTitle: "आपातकाल में तुरंत 108 पर कॉल करें",
       emgStripDesc: "रक्तस्राव, पानी छूटना, तेज़ सिरदर्द, दौरे या शिशु की हलचल कम होने पर तुरंत अस्पताल जाएँ।",
@@ -100,15 +100,15 @@
         { id: "psychology", num: "सेक्शन 3", ic: "🧘‍♀️", title: "साइकोलॉजी बूस्ट", desc: "दौहृद, मन की शांति, ब्रीदिंग और मानसिक स्वास्थ्य" },
         { id: "minor", num: "सेक्शन 4", ic: "🌿", title: "छोटी तकलीफ़ें", desc: "छर्दि, शोफ, कब्ज़, सिरदर्द, अनिद्रा, पीठ दर्द" },
         { id: "high_risk", num: "सेक्शन 5", ic: "🚨", title: "हाई-रिस्क लक्षण (उपद्रव)", desc: "तुरंत अस्पताल / 108 आपातकालीन संकेत" },
-        { id: "fetus", num: "सेक्शन 6", ic: "👶", title: "Know Your Fetus", desc: "माह 1–10 गर्भ का क्रमिक विकास" }
+        { id: "fetus", num: "सेक्शन 6", ic: "👶", title: "Know Your Fetus", desc: "माह 1–9 गर्भ का क्रमिक विकास" }
       ],
-      placeholderMsg: "यह सेक्शन Phase 3 में सत्यापित संहिता श्लोकों और सामग्री के साथ जोड़ा जाएगा।"
+      placeholderMsg: "यह सेक्शन सत्यापित संहिता श्लोकों और सामग्री के साथ है।"
     },
     en: {
-      brandSub: "Garbhini Paricharya Guidance · Charaka & Sushruta",
+      brandSub: "Pregnancy care guidance · As per Ayurveda (Charaka & Sushruta Samhitas)",
       langBtn: "हिन्दी (HI)",
       skip: "Skip →",
-      splashSub: "Garbhini Paricharya · Guidance from Charaka & Sushruta Samhita",
+      splashSub: "Garbhini Paricharya · Ayurveda Guidance (Charaka & Sushruta Samhitas)",
       consentTitle: "Consent & Privacy Notice",
       consentPoints: [
         "All your personal data (name, age, LMP, month) stays strictly on this phone in localStorage.",
@@ -150,8 +150,8 @@
       homeGreeting: "Namaste",
       editProfile: "✏️ Edit Details",
       backHome: "← Back to Home",
-      askTitle: "Ask (पूछें)",
-      askDesc: "Ask a pregnancy-related question grounded in Samhita texts.",
+      askTitle: "Ask Ayurveda (AyurGarbha)",
+      askDesc: "Ask a pregnancy-related question grounded in Ayurveda (Charaka & Sushruta Samhitas).",
       askBtn: "Open Ask →",
       emgStripTitle: "Call 108 Immediately in Emergency",
       emgStripDesc: "Seek urgent hospital care for bleeding, fluid leak, severe headache, seizures, or reduced fetal movement.",
@@ -162,7 +162,7 @@
         { id: "psychology", num: "Section 3", ic: "🧘‍♀️", title: "Psychology Boost", desc: "Dauhrida, calmness, breathing & mental wellbeing" },
         { id: "minor", num: "Section 4", ic: "🌿", title: "Minor Discomforts", desc: "Nausea, swelling, constipation, headache, backache" },
         { id: "high_risk", num: "Section 5", ic: "🚨", title: "High-Risk Signs (Upadrava)", desc: "Urgent hospital / 108 emergency indicators" },
-        { id: "fetus", num: "Section 6", ic: "👶", title: "Know Your Fetus", desc: "Month 1–10 sequential fetal development" }
+        { id: "fetus", num: "Section 6", ic: "👶", title: "Know Your Fetus", desc: "Month 1–9 sequential fetal development" }
       ],
       placeholderMsg: "This section will be populated with verified Samhita verses and guidance in Phase 3."
     }
@@ -666,6 +666,41 @@
     </div>`;
   }
 
+  function monthStageSVG(m) {
+    const isHi = S.lang === "hi";
+    let inner = "";
+    if (m <= 2) {
+      inner = `
+        <circle cx="40" cy="40" r="8" fill="#fda4af" stroke="#be123c" stroke-width="1.6"/>
+        <circle cx="40" cy="40" r="3.5" fill="#f59e0b"/>`;
+    } else if (m <= 4) {
+      inner = `
+        <path d="M36,28 C48,26 52,39 45,50 C39,57 30,52 33,43 C35,38 30,31 36,28 Z" fill="#fda4af" stroke="#be123c" stroke-width="1.6"/>
+        <circle cx="39" cy="31" r="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.3"/>`;
+    } else if (m <= 6) {
+      inner = `
+        <circle cx="41" cy="27" r="8.5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+        <path d="M38,35 C27,40 28,55 40,56 C51,57 53,43 44,35 Z" fill="#fda4af" stroke="#be123c" stroke-width="1.6"/>
+        <path d="M33,44 C28,47 30,52 35,51" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    } else {
+      inner = `
+        <circle cx="40" cy="27" r="9.5" fill="#fef3c7" stroke="#be123c" stroke-width="1.5"/>
+        <path d="M37,36 C24,41 25,58 39,60 C53,61 55,44 45,36 Z" fill="#fda4af" stroke="#be123c" stroke-width="1.6"/>
+        <path d="M32,45 C26,48 28,54 35,54" stroke="#f59e0b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M37,57 C33,63 40,66 46,61" stroke="#f59e0b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M42,26 Q45,28 47,26" stroke="#334155" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+    }
+    return `
+    <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+      <svg id="monthStageSvg" class="month-stage-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="button" tabindex="0" data-action="month-svg-tap" aria-label="${isHi ? `माह ${m} भ्रूण आकृति — टैप करें` : `Month ${m} fetal illustration — tap`}">
+        <circle class="ms-ring" cx="40" cy="40" r="35" fill="#fffbeb" stroke="#10b981" stroke-width="2.2"/>
+        <circle cx="40" cy="40" r="29" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <g class="ms-inner">${inner}</g>
+      </svg>
+      <span class="small muted" style="font-size:.7rem;text-align:center;max-width:96px;margin-top:4px;">${isHi ? "यह समझने के लिए सरलीकृत चित्र है।" : "Simplified educational illustration."}</span>
+    </div>`;
+  }
+
   function thisMonthCard(p) {
     const isHi = S.lang === "hi";
     const m = Math.max(1, Math.min(9, Number(p.month) || 1));
@@ -681,12 +716,8 @@
         <button type="button" class="btn btn-ghost btn-sm" data-action="open-section" data-v="dos_donts">${isHi ? "विस्तार देखें →" : "View Details →"}</button>
       </div>
       <div class="row mt" style="align-items:center;gap:14px;">
-        <svg width="64" height="64" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;">
-          <circle cx="40" cy="40" r="34" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
-          <circle cx="40" cy="30" r="10" fill="#f5d0b5" stroke="#be123c" stroke-width="1.5"/>
-          <path d="M36,40 C26,45 28,60 40,60 C52,60 54,45 44,40 Z" fill="#fda4af" stroke="#be123c" stroke-width="1.5"/>
-        </svg>
-        <p class="mb0" style="flex:1;min-width:200px;">${E(summary)}</p>
+        ${monthStageSVG(m)}
+        <p class="mb0" style="flex:1;min-width:190px;">${E(summary)}</p>
       </div>
     </div>`;
   }
@@ -750,6 +781,42 @@
     </div>`;
   }
 
+  function homeSadyoHeroCard() {
+    const isHi = S.lang === "hi";
+    const cfg = window.SECTIONS_API && window.SECTIONS_API.getSection ? window.SECTIONS_API.getSection("lakshana") : null;
+    const title = cfg ? (isHi ? cfg.name_hi : cfg.name_en) : (isHi ? "सद्योगृहीत गर्भा एवं व्यक्त गर्भा" : "Sadyogrihita & Vyakta Garbha");
+    const safeRecs = DB.getRecords ? DB.getRecords().filter((r) => {
+      const tags = Array.isArray(r.section_tags) ? r.section_tags : [];
+      return tags.includes("opening_sadyo") || tags.includes("opening_vyakta");
+    }) : [];
+    const bullets = safeRecs
+      .slice(0, 4)
+      .map((r) => {
+        const txt = isHi ? (r.hindi_summary || "") : (r.english_summary || r.hindi_summary || "");
+        const firstLine = txt.split(/[।.\n]/)[0].trim();
+        return firstLine;
+      })
+      .filter(Boolean);
+
+    return `
+    <div class="glass card" id="homeSadyoHeroCard" style="border-left:4px solid var(--emerald-d);">
+      <div class="row between">
+        <div>
+          <span class="chip chip-ok">${isHi ? "सेक्शन 1" : "Section 1"}</span>
+          <h2 class="mt mb0" style="margin-top:8px;">🌸 ${E(title)}</h2>
+        </div>
+        <button type="button" class="btn btn-ok btn-sm" data-action="open-section" data-v="lakshana">
+          ${isHi ? "सभी लक्षण देखें →" : "View All Signs →"}
+        </button>
+      </div>
+      ${bullets.length ? `
+        <ul class="clean mt mb0" style="padding-left:18px;line-height:1.55;">
+          ${bullets.map((b) => `<li style="margin:4px 0;">${E(b)}</li>`).join("")}
+        </ul>
+      ` : ""}
+    </div>`;
+  }
+
   function viewHome() {
     const p = DB.getSelfProfile() || {};
     const weeksText = p.weeks != null ? `${p.weeks}w ${p.days || 0}d` : "—";
@@ -763,18 +830,20 @@
       invest_immun: isHi ? "प्रसवपूर्व जाँचें, सोनोग्राफी व टीकाकरण सारणी" : "Antenatal tests, ultrasound & immunisation schedule",
       faq: isHi ? "गर्भावस्था के 140 सत्यापित प्रश्नोत्तर व संदर्भ" : "140 bilingual pregnancy FAQs & Samhita references"
     };
-    const sections = secCfg.map((sc) => ({
-      id: sc.id,
-      num: isHi ? `सेक्शन ${sc.num}` : `Section ${sc.num}`,
-      ic: sc.ic || sc.icon || "📖",
-      title: sc.name_hi ? (isHi ? sc.name_hi : sc.name_en) : sc.title,
-      desc: descById[sc.id] || extraDesc[sc.id] || ""
-    }));
+    const sections = secCfg
+      .filter((sc) => sc.id !== "lakshana")
+      .map((sc) => ({
+        id: sc.id,
+        num: isHi ? `सेक्शन ${sc.num}` : `Section ${sc.num}`,
+        ic: sc.ic || sc.icon || "📖",
+        title: sc.name_hi ? (isHi ? sc.name_hi : sc.name_en) : sc.title,
+        desc: descById[sc.id] || extraDesc[sc.id] || ""
+      }));
 
     return `
-    ${thisMonthCard(p)}
+    ${homeSadyoHeroCard()}
 
-    <div class="glass card">
+    <div class="glass card mt">
       <div class="garbhini-hero">
         <div style="flex:1;min-width:240px;">
           <h2 class="mb0">🪷 ${E(t("homeGreeting"))}${p.name ? `, ${E(p.name)}` : ""}</h2>
@@ -784,14 +853,17 @@
             ${p.firstPregnancy != null ? ` · ${p.firstPregnancy ? (S.lang === "hi" ? "पहली गर्भावस्था" : "First Pregnancy") : (S.lang === "hi" ? "अनुभवी माता" : "Subsequent Pregnancy")}` : ""}
           </p>
           ${lotusProgressSVG(p.month || 1)}
-          <div class="row mt">
-            <button class="btn btn-ghost btn-sm" data-action="edit-form">${E(t("editProfile"))}</button>
-            <button class="btn btn-danger btn-sm" data-action="delete-my-data">${E(t("deleteMyData"))}</button>
+          <div class="row mt" style="flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-ghost btn-sm" data-action="edit-form">${E(t("editProfile"))}</button>
+            <button type="button" class="btn btn-danger btn-sm" data-action="delete-my-data">${E(t("deleteMyData"))}</button>
+            <button type="button" class="btn btn-ok btn-sm" data-action="open-breathing" aria-label="${isHi ? "सीधे साँस अभ्यास खोलें" : "Open Breathing Practice directly"}">🌬️ ${isHi ? "साँस" : "Breathe"}</button>
           </div>
         </div>
         ${garbhiniIllustrationSVG()}
       </div>
     </div>
+
+    <div class="mt">${thisMonthCard(p)}</div>
 
     <div class="grid g2 mt">
       ${waterGlassCard()}
@@ -943,7 +1015,7 @@
         ${legacy.desc ? `<p class="small muted mb0">${E(legacy.desc)}</p>` : ""}
       </div>
     </div>
-    <button type="button" class="floating-home-btn no-print" data-action="go-home" aria-label="${isHi ? "होम पर लौटें" : "Back to Home"}">🏠 ${isHi ? "होम" : "Home"}</button>`;
+    <button type="button" class="floating-home-btn no-print" data-action="go-home" aria-label="${isHi ? "होम पर लौटें" : "Back to Home"}" title="${isHi ? "होम पर लौटें" : "Back to Home"}">🏠</button>`;
   }
 
   function secLakshana() {
@@ -1768,7 +1840,7 @@
   function secFetus() {
     const isHi = S.lang === "hi";
     const p = DB.getSelfProfile() || {};
-    const m = Math.max(1, Math.min(10, Number(S.fetusMonth || p.month || 1)));
+    const m = Math.max(1, Math.min(9, Number(S.fetusMonth || p.month || 1)));
     const fm = DB.getFetalModern ? DB.getFetalModern(m) : null;
     const fmText = fm ? (isHi ? fm.text_hi : (fm.text_en || fm.text_hi)) : "";
     return `
@@ -1778,8 +1850,8 @@
         ${fetusIllustrationSVG(m)}
         <div class="fetus-stepper">
           <button type="button" class="stepper-btn" data-action="fetus-prev" aria-label="${isHi ? "पिछला माह" : "Previous Month"}" ${m <= 1 ? "disabled" : ""}>−</button>
-          <div class="stepper-label">${isHi ? `माह ${m} / 10` : `Month ${m} / 10`}</div>
-          <button type="button" class="stepper-btn" data-action="fetus-next" aria-label="${isHi ? "अगला माह" : "Next Month"}" ${m >= 10 ? "disabled" : ""}>+</button>
+          <div class="stepper-label">${isHi ? `माह ${m} / 9` : `Month ${m} / 9`}</div>
+          <button type="button" class="stepper-btn" data-action="fetus-next" aria-label="${isHi ? "अगला माह" : "Next Month"}" ${m >= 9 ? "disabled" : ""}>+</button>
         </div>
 
         <div class="glass card mt">
@@ -2010,7 +2082,7 @@
         outHTML = `
         <div class="warn-card mt">
           <h3 class="mb0">📜 ${E(res.direct_answer)}</h3>
-          <p class="small muted mt mb0">${isHi ? "केवल सत्यापित चरक व सुश्रुत संहिता (Tier A) पाठ से उत्तर दिया जाता है।" : "Answers are grounded strictly in verified Charaka & Sushruta (Tier A) texts."}</p>
+          <p class="small muted mt mb0">${isHi ? "केवल सत्यापित आयुर्वेद (चरक व सुश्रुत संहिता, Tier A) पाठ से उत्तर दिया जाता है।" : "Answers are grounded strictly in verified Ayurveda (Charaka & Sushruta, Tier A) texts."}</p>
         </div>`;
       } else {
         const srcLabel =
@@ -2062,6 +2134,8 @@
     if (langBtn) langBtn.textContent = t("langBtn");
     const brandSub = $("#brandSubtitle");
     if (brandSub) brandSub.textContent = t("brandSub");
+    const apiChipMain = $("#apiChipMain");
+    if (apiChipMain) apiChipMain.textContent = S.lang === "hi" ? "आयुर्वेद" : "Ayurveda";
 
     if (S.screen === "splash") {
       app.innerHTML = viewSplash();
@@ -2092,6 +2166,11 @@
 
     if (S.screen === "section" && S.activeSection === "psychology") {
       mountLotusBreathing();
+      if (S.scrollToBreathing) {
+        S.scrollToBreathing = false;
+        const bc = $("#breathingCard");
+        if (bc) setTimeout(() => bc.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      }
     } else {
       disposeLotusBreathing();
     }
@@ -2279,7 +2358,7 @@
     },
     "fetus-prev"() {
       const p = DB.getSelfProfile() || {};
-      const cur = Math.max(1, Math.min(10, Number(S.fetusMonth || p.month || 1)));
+      const cur = Math.max(1, Math.min(9, Number(S.fetusMonth || p.month || 1)));
       if (cur > 1) {
         S.fetusMonth = cur - 1;
         render();
@@ -2287,11 +2366,25 @@
     },
     "fetus-next"() {
       const p = DB.getSelfProfile() || {};
-      const cur = Math.max(1, Math.min(10, Number(S.fetusMonth || p.month || 1)));
-      if (cur < 10) {
+      const cur = Math.max(1, Math.min(9, Number(S.fetusMonth || p.month || 1)));
+      if (cur < 9) {
         S.fetusMonth = cur + 1;
         render();
       }
+    },
+    "open-breathing"() {
+      S.activeSection = "psychology";
+      S.screen = "section";
+      S.scrollToBreathing = true;
+      render();
+    },
+    "month-svg-tap"() {
+      const el = $("#monthStageSvg");
+      if (!el) return;
+      el.classList.remove("pulsing");
+      void el.getBoundingClientRect();
+      el.classList.add("pulsing");
+      setTimeout(() => { if (el) el.classList.remove("pulsing"); }, 1250);
     },
     "faq-month"(el) {
       S.faqMonth = el.dataset.v || "all";

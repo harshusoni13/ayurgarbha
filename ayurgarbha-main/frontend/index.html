@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AyurGarbha — AI Care Companion for Garbhini Paricharya</title>
+  <title>AyurGarbha — Ayurveda Pregnancy Care Companion (Charaka &amp; Sushruta)</title>
   <meta name="description" content="Ayurvedic guidance for Garbhini Paricharya based on Charaka Samhita &amp; Sushruta Samhita. Deterministic red-flag triage." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>" />
   <link rel="stylesheet" href="css/styles.css" />
@@ -14,10 +14,13 @@
   <header class="topbar" id="topbar">
     <a class="brand" href="#" data-action="home" aria-label="AyurGarbha home">
       <span class="brand-mark">🪷</span>
-      <span class="brand-text"><b>AyurGarbha</b><small id="brandSubtitle">Garbhini Paricharya · Charaka &amp; Sushruta</small></span>
+      <span class="brand-text"><b>AyurGarbha</b><small id="brandSubtitle">गर्भिणी परिचर्या मार्गदर्शन · आयुर्वेद अनुसार (चरक व सुश्रुत संहिता)</small></span>
     </a>
     <div class="top-actions">
-      <span class="chip chip-api chip-ok" id="apiChip" title="Charaka &amp; Sushruta Hybrid Retrieval">📖 Charaka &amp; Sushruta RAG</span>
+      <span class="chip chip-api chip-ok api-chip-stack" id="apiChip" title="Ayurveda · Charaka &amp; Sushruta RAG">
+        <span class="api-chip-main" id="apiChipMain">आयुर्वेद</span>
+        <small class="api-chip-sub">Charaka &amp; Sushruta RAG</small>
+      </span>
       <button class="btn btn-ghost btn-sm" data-action="toggle-lang" id="langBtn" aria-label="Toggle language English or Hindi">हिन्दी (HI)</button>
     </div>
   </header>
@@ -37,7 +40,7 @@
   <main id="app" class="container" aria-live="polite"></main>
 
   <footer class="footer no-print">
-    <p><b>AyurGarbha</b> — Garbhini Paricharya Guidance from Charaka Samhita &amp; Sushruta Samhita. DPDP Act 2023 aligned.</p>
+    <p><b>AyurGarbha</b> — Ayurveda Garbhini Paricharya Guidance (Charaka &amp; Sushruta Samhitas). DPDP Act 2023 aligned.</p>
   </footer>
 
   <!-- Generic modal host -->
