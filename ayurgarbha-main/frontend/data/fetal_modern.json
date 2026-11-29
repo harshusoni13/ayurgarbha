@@ -1,0 +1,72 @@
+[
+  {
+    "month": 1,
+    "weeks": "1–4",
+    "text_hi": "सामान्यतः इस अवधि में निषेचित डिंबाणु गर्भाशय की दीवार में स्थापित होता है। भ्रूण के तीन प्राथमिक स्तर बनते हैं और न्यूरल ट्यूब तथा प्रारंभिक हृदय नलिका का निर्माण शुरू होता है।",
+    "text_en": "Usually during this period, the fertilized ovum implants in the uterine wall, the three primary germ layers form, and the neural tube and primitive heart tube begin developing.",
+    "source": "DC Dutta Standard"
+  },
+  {
+    "month": 2,
+    "weeks": "5–8",
+    "text_hi": "सामान्यतः अल्ट्रासाउंड पर हृदय की धड़कन दिखाई देने लगती है। मस्तिष्क, रीढ़ की हड्डी, आँखों, कानों और हाथ-पैरों के सूक्ष्म अंकुर विकसित होते हैं और प्रमुख अंगों की आधारशिला बनती है।",
+    "text_en": "Usually cardiac activity becomes visible on ultrasound; the brain, spinal cord, eyes, ears, and limb buds develop, laying the foundation for major organs.",
+    "source": "DC Dutta Standard"
+  },
+  {
+    "month": 3,
+    "weeks": "9–12",
+    "text_hi": "सामान्यतः अब भ्रूण को फ़ीटस कहा जाता है। हाथ-पैरों की उंगलियाँ, नाखून और बाह्य अंग स्पष्ट होने लगते हैं; गुर्दे कार्य शुरू करते हैं और अपरा (Placenta) सक्रिय हो जाती है।",
+    "text_en": "Usually the embryo is now termed a fetus; fingers, toes, nails, and external features become distinct, kidneys begin functioning, and the placenta becomes active.",
+    "source": "DC Dutta Standard"
+  },
+  {
+    "month": 4,
+    "weeks": "13–16",
+    "text_hi": "सामान्यतः शिशु की लंबाई तेज़ी से बढ़ती है, हड्डियाँ सख्त होने लगती हैं और चेहरे की मांसपेशियों की हलचल शुरू होती है। गर्भनाल से पोषण प्रवाह सुदृढ़ होता है।",
+    "text_en": "Usually fetal length increases rapidly, bones begin to ossify, facial muscle movements start, and umbilical cord nourishment strengthens.",
+    "source": "DC Dutta Standard"
+  },
+  {
+    "month": 5,
+    "weeks": "17–20",
+    "text_hi": "सामान्यतः माता को पहली बार शिशु की हलचल (आमतौर पर 18–20वें सप्ताह में) महसूस हो सकती है। त्वचा पर सुरक्षात्मक मोमी परत और महीन रोएँ बनते हैं।",
+    "text_en": "Usually the mother may first feel fetal movements (often around 18–20 weeks), and a protective waxy coating and fine hair form on the skin.",
+    "source": "DC Dutta Standard"
+  },
+  {
+    "month": 6,
+    "weeks": "21–24",
+    "text_hi": "सामान्यतः शिशु आवाज़ और बाहरी ध्वनियों के प्रति प्रतिक्रिया देने लगता है तथा फेफड़ों में वायुकोष व सर्फ़ेक्टेंट का निर्माण प्रारंभ होता है।",
+    "text_en": "Usually the fetus begins responding to sounds and external voices, and alveoli and surfactant production begin in the lungs.",
+    "source": "DC Dutta Standard"
+  },
+  {
+    "month": 7,
+    "weeks": "25–28",
+    "text_hi": "सामान्यतः मस्तिष्क और तंत्रिका तंत्र का तेज़ विकास होता है; शिशु आँखें खोलता-बंद करता है और सोने-जागने का चक्र विकसित करता है।",
+    "text_en": "Usually rapid brain and nervous system development occurs; the fetus opens and closes its eyes and develops sleep-wake cycles.",
+    "source": "DC Dutta Standard"
+  },
+  {
+    "month": 8,
+    "weeks": "29–32",
+    "text_hi": "सामान्यतः त्वचा के नीचे वसा जमा होने से शरीर सुडौल होने लगता है और अधिकांश शिशु जन्म के लिए सिर नीचे की स्थिति में आने लगते हैं।",
+    "text_en": "Usually subcutaneous fat accumulates making the body plumper, and most fetuses begin turning head-down for birth.",
+    "source": "DC Dutta Standard"
+  },
+  {
+    "month": 9,
+    "weeks": "33–36",
+    "text_hi": "सामान्यतः फेफड़े परिपक्वता की ओर बढ़ते हैं, माता से प्राप्त प्रतिरक्षा मज़बूत होती है और शिशु श्रोणि की ओर नीचे खिसकना शुरू करता है।",
+    "text_en": "Usually the lungs near maturity, maternal antibodies strengthen fetal immunity, and the fetus begins descending toward the pelvis.",
+    "source": "DC Dutta Standard"
+  },
+  {
+    "month": 10,
+    "weeks": "37–40",
+    "text_hi": "सामान्यतः शिशु पूर्ण विकसित (Full-term) अवस्था में होता है; सभी अंग स्वतंत्र रूप से कार्य करने के लिए तैयार रहते हैं।",
+    "text_en": "Usually the fetus is full-term, with organs ready to function independently at birth.",
+    "source": "DC Dutta Standard"
+  }
+]

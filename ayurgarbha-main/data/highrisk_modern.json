@@ -1,0 +1,81 @@
+{
+  "danger_signs_title_hi": "तुरंत अस्पताल जाने योग्य खतरे के 7 लक्षण",
+  "danger_signs_title_en": "7 Warning Signs Requiring Immediate Hospital Care",
+  "danger_signs": [
+    {
+      "hi": "योनि से रक्तस्राव या भूरा स्राव दिखना",
+      "en": "Vaginal bleeding or spotting at any stage of pregnancy"
+    },
+    {
+      "hi": "गंभीर सिरदर्द और आँखों के आगे धुँधलापन या चमक दिखना",
+      "en": "Severe headache with blurred vision or visual disturbances"
+    },
+    {
+      "hi": "चेहरे, हाथों या पूरे शरीर में अचानक सूजन आना",
+      "en": "Sudden swelling of the face, hands, or whole body"
+    },
+    {
+      "hi": "तेज़ पेट दर्द या लगातार कमर दर्द होना",
+      "en": "Severe abdominal pain or persistent lower back pain"
+    },
+    {
+      "hi": "शिशु की हलचल सामान्य से कम महसूस होना या बंद होना",
+      "en": "Reduced or absent fetal movements"
+    },
+    {
+      "hi": "योनि से अचानक पानी जैसा रिसाव होना",
+      "en": "Sudden leaking of watery fluid from the vagina"
+    },
+    {
+      "hi": "तेज़ बुखार, दौरे पड़ना या लगातार उल्टी (कुछ भी न पचना)",
+      "en": "High fever, convulsions, or persistent vomiting"
+    }
+  ],
+  "risk_factors_title_hi": "जोखिम कारक (चिकित्सक के आकलन के लिए)",
+  "risk_factors_title_en": "Risk Factors (For Physician Assessment)",
+  "risk_factors_note_hi": "इनमें से कोई भी आप पर लागू हो तो चिकित्सक से नियमित जाँच कराएँ।",
+  "risk_factors_note_en": "If any of these apply to you, consult your physician for regular check-ups.",
+  "risk_factors": [
+    {
+      "hi": "उम्र 18 वर्ष से कम या 35 वर्ष से अधिक होना",
+      "en": "Maternal age under 18 or over 35 years"
+    },
+    {
+      "hi": "कद 145 सेमी से कम होना",
+      "en": "Maternal height below 145 cm"
+    },
+    {
+      "hi": "पिछला गर्भपात, मृत शिशु, सिज़ेरियन ऑपरेशन या अधिक रक्तस्राव का इतिहास",
+      "en": "History of recurrent miscarriage, stillbirth, previous Caesarean, or heavy bleeding"
+    },
+    {
+      "hi": "गंभीर एनीमिया (ख़ून की कमी)",
+      "en": "Severe anaemia"
+    },
+    {
+      "hi": "गर्भावस्था का उच्च रक्तचाप (PIH / Pre-eclampsia)",
+      "en": "Pregnancy-induced hypertension / Pre-eclampsia"
+    },
+    {
+      "hi": "गर्भावस्था का मधुमेह (GDM)",
+      "en": "Gestational diabetes mellitus (GDM)"
+    },
+    {
+      "hi": "Rh-नेगेटिव रक्त समूह",
+      "en": "Rh-negative blood group"
+    },
+    {
+      "hi": "जुड़वाँ या बहु-गर्भ",
+      "en": "Multiple pregnancy (twins or more)"
+    },
+    {
+      "hi": "Placenta Previa (अपरा का नीचे होना)",
+      "en": "Placenta Previa"
+    },
+    {
+      "hi": "शिशु की उल्टी या आड़ी स्थिति (Malpresentation)",
+      "en": "Malpresentation (breech / transverse lie)"
+    }
+  ],
+  "source": "DC Dutta Ch.10; MoHFW/NHM (PMSMA)"
+}

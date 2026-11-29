@@ -64,11 +64,36 @@
     लक्षण: ["लिङ्ग", "सद्योगृहीत"]
   };
 
+  function normalizeSanskrit(text) {
+    if (!text) return "";
+    let s = String(text)
+      .replace(/[०-९]/g, (d) => String("०१२३४५६७८९".indexOf(d)))
+      // Anusvara -> class fifth consonant (e.g. संमूर्च्छित == सम्मूर्च्छित, संपद्यते == सम्पद्यते)
+      .replace(/ं([कखगघङ])/g, "ङ्$1")
+      .replace(/ं([चछजझञ])/g, "ञ्$1")
+      .replace(/ं([टठडढण])/g, "ण्$1")
+      .replace(/ं([तथदधन])/g, "न्$1")
+      .replace(/ं([पफबभम])/g, "म्$1")
+      // Remove dandas, visarga, digits, avagraha, and spaces
+      .replace(/[।॥\|ःऽ0-9\s\-—,\.;:()\[\]'"]+/g, "");
+    return s.toLowerCase();
+  }
+
   function tokenize(text) {
     if (!text) return [];
-    const matches = String(text).toLowerCase().match(TOKEN_REGEX);
+    const raw = String(text).toLowerCase();
+    const matches = raw.match(TOKEN_REGEX);
     if (!matches) return [];
-    return matches.filter((w) => !STOP_WORDS.has(w) && w.length > 1);
+    const out = [];
+    matches.forEach((w) => {
+      if (STOP_WORDS.has(w) || w.length <= 1) return;
+      out.push(w);
+      if (/[\u0900-\u097f]/.test(w)) {
+        const norm = normalizeSanskrit(w);
+        if (norm && norm !== w) out.push(norm);
+      }
+    });
+    return out;
   }
 
   function expandQueryTokens(tokens) {
@@ -115,7 +140,7 @@
       r.hindi_summary || "",
       r.english_summary || "",
       r.sanskrit || "",
-      (r.section_tag || []).join(" "),
+      (r.section_tags || r.section_tag || []).join(" "),
       r.month != null ? `month ${r.month} माह ${r.month}` : ""
     ].join(" ");
   }
@@ -127,9 +152,14 @@
   let avgDocLength = 0;
 
   function setRecords(records) {
-    verifiedRecords = (Array.isArray(records) ? records : []).filter(
-      (r) => r && r.text_verified === true && r.tier === "A"
-    );
+    verifiedRecords = (Array.isArray(records) ? records : [])
+      .filter((r) => r && r.tier === "A" && r.ui_blocked !== true && (r.text_verified === true || r.display_mode === "summary_only"))
+      .map((r) => {
+        if (r.text_verified === true && r.display_mode !== "summary_only") return r;
+        const copy = Object.assign({}, r);
+        delete copy.sanskrit;
+        return copy;
+      });
 
     const N = verifiedRecords.length;
     const df = {};
@@ -415,6 +445,7 @@
     detectQueryInfo,
     buildAyurParamPrompt,
     validateCitations,
+    normalizeSanskrit,
     getEndpoint,
     setEndpoint,
     getDocCount() {

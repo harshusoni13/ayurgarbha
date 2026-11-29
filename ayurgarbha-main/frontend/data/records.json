@@ -1,5 +1,23 @@
 [
   {
+    "id": "CH-SHA-2-23",
+    "samhita": "charaka",
+    "sthana": "शारीर",
+    "adhyaya": 2,
+    "verse": "23",
+    "section_tags": [
+      "opening_sadyo"
+    ],
+    "month": null,
+    "tier": "A",
+    "text_verified": true,
+    "summary_reviewed": true,
+    "sanskrit": "निष्ठीविका गौरवमङ्गमर्दस्तन्द्राप्रहर्षौ हृदये व्यथा च|\nतृप्तिश्च बीजग्रहणं च योन्यां गर्भस्य सद्योऽनुगतस्य लिङ्गम्||२३||",
+    "hindi_summary": "गर्भ के तुरंत प्रवेश करने पर ये लक्षण होते हैं: मुँह में लार या थूक आना, शरीर में भारीपन, अंगों में दर्द, तंद्रा, उत्साह की कमी, हृदय क्षेत्र में पीड़ा या बेचैनी, तृप्ति का अनुभव और योनि द्वारा बीज का ग्रहण।",
+    "english_summary": "Signs right after conception: salivation, heaviness, body ache, drowsiness, lack of cheerfulness, discomfort in the cardiac region, a feeling of satiety, and the receiving of the seed through the vagina.",
+    "source": "Investigations v2 docx (चरक संहिता शारीरस्थान २/२३)"
+  },
+  {
     "id": "CH-SHA-4-9",
     "sthana": "शारीर",
     "adhyaya": 4,
@@ -7,9 +25,6 @@
     "samhita": "charaka",
     "sanskrit": "स सर्वगुणवान् गर्भत्वमापन्नः प्रथमे मासि सम्मूर्च्छितः सर्वधातुकलुषीकृतः खेटभूतो भवत्यव्यक्तविग्रहः सदसद्भूताङ्गावयवः",
     "hindi_summary": "पहले महीने में गर्भ सभी गुणों से युक्त होकर घुल-मिल जाता है और कफ/लसदार बूंद (कलल) जैसा अव्यक्त रूप धारण करता है, जिसमें अंग स्पष्ट नहीं दिखते।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 1,
     "tier": "A",
     "tier_reason": "प्रथम मास के गर्भ-विकास का सामान्य शास्त्रीय वर्णन।",
@@ -17,7 +32,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the first month, the fertilized embryo blends together and takes an unmanifest, jelly-like (Kalala) form without distinct limbs."
+    "english_summary": "In the first month, the fertilized embryo blends together and takes an unmanifest, jelly-like (Kalala) form without distinct limbs.",
+    "section_tags": [
+      "fetus"
+    ]
   },
   {
     "id": "CH-SHA-4-10",
@@ -27,16 +45,17 @@
     "samhita": "charaka",
     "sanskrit": "द्वितीये मासि घनः सम्पद्यते पिण्डः पेश्यर्बुदं वा|\nतत्र घनः पुरुषः, पेशी स्त्री, अर्बुदं नपुंसकम्",
     "hindi_summary": "दूसरे महीने में गर्भ ठोस रूप (पिण्ड, पेशी या अर्बुद) लेता है। इसमें लिंग-निर्धारण से जुड़ा पारंपरिक मत भी दिया गया है।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 2,
     "tier": "C",
     "tier_reason": "द्वितीय मास के विकास के साथ लिंग-निर्धारण (पुरुष/स्त्री/नपुंसक) का वर्णन है।",
     "conflict_note": "",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "fetus"
+    ],
+    "ui_blocked": true
   },
   {
     "id": "CH-SHA-4-11",
@@ -46,9 +65,6 @@
     "samhita": "charaka",
     "sanskrit": "तृतीये मासि सर्वेन्द्रियाणि सर्वाङ्गावयवाश्च यौगपद्येनाभिनिर्वर्तन्ते",
     "hindi_summary": "तीसरे महीने में गर्भ की सभी इंद्रियाँ और शरीर के सभी अंग एक साथ बनना शुरू हो जाते हैं।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 3,
     "tier": "A",
     "tier_reason": "तृतीय मास के गर्भ-विकास का सामान्य शास्त्रीय वर्णन।",
@@ -56,7 +72,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the third month, all sense faculties and body parts of the fetus begin to form simultaneously."
+    "english_summary": "In the third month, all sense faculties and body parts of the fetus begin to form simultaneously.",
+    "section_tags": [
+      "fetus"
+    ]
   },
   {
     "id": "CH-SHA-4-15",
@@ -66,9 +85,6 @@
     "samhita": "charaka",
     "sanskrit": "तस्य यत्कालमेवेन्द्रियाणि सन्तिष्ठन्ते, तत्कालमेव चेतसि वेदना निर्बन्धं प्राप्नोति; तस्मात्तदा प्रभृति गर्भः स्पन्दते, प्रार्थयते च जन्मान्तरानुभूतं यत् किञ्चित्, तद्द्वैहृदय्यमाचक्षते वृद्धाः|\nमातृजं चास्य हृदयं मातृहृदयेनाभिसम्बद्धं भवति रसवाहिनीभिः संवाहिनीभिः; तस्मात्तयोस्ताभिर्भक्तिः संस्पन्दते|\nतच्चैव कारणमवेक्षमाणा न द्वैहृदय्यस्य विमानितं गर्भमिच्छन्ति कर्तुम्|\nविमानने ह्यस्य दृश्यते विनाशो विकृतिर्वा|\nसमानयोगक्षेमा हि तदा भवति गर्भेण केषुचिदर्थेषु माता|\nतस्मात् प्रियहिताभ्यां गर्भिणीं विशेषेणोपचरन्ति कुशलाः",
     "hindi_summary": "जब गर्भ में इंद्रियाँ बनती हैं, तब उसका हृदय रस-वाहिनियों से माता के हृदय से जुड़ता है। इसे दौहृद (दो हृदय) कहते हैं। माता की उचित इच्छाओं का अनादर करने से हानि मानी गई है, इसलिए गर्भिणी को प्रिय और हितकर व्यवहार से प्रसन्न रखना चाहिए।",
-    "section_tag": [
-      "psychology"
-    ],
     "month": null,
     "tier": "A",
     "tier_reason": "दौहृद और गर्भिणी की मानसिक प्रसन्नता से जुड़ा सामान्य मार्गदर्शन।",
@@ -76,7 +92,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "Once the sense organs form, the fetal heart connects with the mother's heart through nourishing channels (Dauhrida). Disregarding her wholesome desires is said to cause harm, so she should be kept happy with pleasant and beneficial care."
+    "english_summary": "Once the sense organs form, the fetal heart connects with the mother's heart through nourishing channels (Dauhrida). Disregarding her wholesome desires is said to cause harm, so she should be kept happy with pleasant and beneficial care.",
+    "section_tags": [
+      "psychology"
+    ]
   },
   {
     "id": "CH-SHA-4-16",
@@ -85,10 +104,7 @@
     "shloka_no_niimh": "16",
     "samhita": "charaka",
     "sanskrit": "तस्या गर्भापत्तेर्द्वैहृदय्यस्य च विज्ञानार्थं लिङ्गानि समासेनोपदेक्ष्यामः|\nउपचारसाधनं ह्यस्य ज्ञाने, ज्ञानं च लिङ्गतः, तस्मादिष्टो लिङ्गोपदेशः|\nतद्यथा- आर्तवादर्शनमास्यसंस्रवणमनन्नाभिलाषश्छर्दिररोचकोऽम्लकामता च विशेषेण श्रद्धाप्रणयनमुच्चावचेषु भावेषु गुरुगात्रत्वं चक्षुषोर्ग्लानिः स्तनयोः स्तन्यमोष्ठयोः स्तनमण्डलयोश्च कार्ष्ण्यमत्यर्थं श्वयथुः पादयोरीषल्लोमराज्युद्गमो योन्याश्चाटालत्वमिति गर्भे पर्यागते रूपाणि भवन्ति",
-    "hindi_summary": "गर्भधारण के सामान्य लक्षणों में मासिक धर्म रुकना, मुँह में लार आना, भूख न लगना, उल्टी/जी मिचलाना, खट्टी चीज़ों की इच्छा, शरीर में भारीपन, आँखों में थकान, स्तनों में दूध व रंग गहरा होना, पैरों में हल्की सूजन और हल्की रोमराजि का दिखना शामिल हैं।",
-    "section_tag": [
-      "lakshana"
-    ],
+    "hindi_summary": "मासिक धर्म का न दिखना, मुँह से लार का स्राव, अन्न की इच्छा न होना, उल्टी, अरुचि, खट्टे की इच्छा, भिन्न-भिन्न वस्तुओं की इच्छा, शरीर में भारीपन, आँखों में थकान, स्तनों में दूध आना, होंठों और स्तन मंडल का अत्यधिक काला पड़ना, पैरों में सूजन, हल्की रोमराजि का उभरना और योनि का 'चाटालत्व' (विस्तृत/फैला हुआ होना) (अर्थ टीका से पुष्ट करें)।",
     "month": null,
     "tier": "A",
     "tier_reason": "सद्योगृहीत गर्भ और गर्भिणी के सामान्य शारीरिक लक्षण।",
@@ -96,7 +112,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "Common signs of conception include missed menstruation, salivation, loss of appetite, nausea or vomiting, craving for sour foods, heaviness of the body, eye fatigue, darkening of breasts/areolae, mild swelling of feet, and fine abdominal hair."
+    "english_summary": "Absence of menstruation, salivation, lack of desire for food, vomiting, anorexia, craving for sour things and varied objects, heaviness of body, eye fatigue, milk in breasts, marked darkening of lips and areolae, swelling of feet, slight appearance of fine hair, and 'chatalatva' (widening/expansion) of the vagina.",
+    "section_tags": [
+      "opening_vyakta"
+    ]
   },
   {
     "id": "CH-SHA-4-17",
@@ -106,10 +125,6 @@
     "samhita": "charaka",
     "sanskrit": "सा यद्यदिच्छेत्तत्तदस्यै दद्यादन्यत्र गर्भोपघातकरेभ्यो भावेभ्यः",
     "hindi_summary": "गर्भिणी की जो भी इच्छा हो, उसे पूरा करना चाहिए — सिवाय उन चीज़ों के जो गर्भ को नुकसान पहुँचाने वाली हों।",
-    "section_tag": [
-      "dos_donts",
-      "psychology"
-    ],
     "month": null,
     "tier": "A",
     "tier_reason": "दौहृद की पूर्ति और हानिकारक चीज़ों से बचाव का सामान्य नियम।",
@@ -117,7 +132,11 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "Whatever the pregnant woman desires should be fulfilled, except for things that could harm the fetus."
+    "english_summary": "Whatever the pregnant woman desires should be fulfilled, except for things that could harm the fetus.",
+    "section_tags": [
+      "dos_donts",
+      "psychology"
+    ]
   },
   {
     "id": "CH-SHA-4-18",
@@ -126,11 +145,7 @@
     "shloka_no_niimh": "18",
     "samhita": "charaka",
     "sanskrit": "गर्भोपघातकरास्त्विमे भावा भवन्तिः;तद्यथा- सर्वमतिगुरूष्णतीक्ष्णं दारुणाश्च चेष्टाः; इमांश्चान्यानुपदिशन्ति वृद्धाः- देवतारक्षोऽनुचरपरिरक्षणार्थं न रक्तानि वासांसि बिभृयान्न मदकराणि मद्यान्यभ्यवहरेन्न यानमधिरोहेन्न मांसमश्नीयात् सर्वेन्द्रियप्रतिकूलांश्च भावान् दूरतः परिवर्जयेत्, यच्चान्यदपि किञ्चित् स्त्रियो विद्युः",
-    "hindi_summary": "गर्भ को हानि पहुँचाने वाले भावों से बचना चाहिए: अत्यधिक भारी, गर्म और तीखे भोजन, कठिन शारीरिक चेष्टाएँ, नशीले पेय, अधिक सवारी/झटके और इंद्रियों को कष्ट देने वाले वातावरण से दूर रहना चाहिए।",
-    "section_tag": [
-      "dos_donts",
-      "high_risk"
-    ],
+    "hindi_summary": "गर्भ को हानि पहुँचाने वाले भावों से बचना चाहिए: अत्यधिक भारी, गर्म व तीखा भोजन और कठोर चेष्टाएँ; तथा वृद्धों के अनुसार नशीले पेय न लेना, सवारी पर न चढ़ना और इंद्रियों को कष्ट देने वाले भावों से दूर रहना।",
     "month": null,
     "tier": "A",
     "tier_reason": "गर्भोपघातकर आहार-विहार से बचाव का सामान्य नियम (श्लोक में 'देवतारक्षोऽनुचरपरिरक्षणार्थं' वाक्यांश भी है, पर मुख्य विषय सामान्य परिहार है)।",
@@ -138,7 +153,11 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "Avoid factors harmful to the fetus: overly heavy, hot, and pungent foods, strenuous physical exertion, intoxicants, bumpy rides, and harsh sensory environments."
+    "english_summary": "Avoid factors harmful to the fetus: overly heavy, hot, and pungent foods and harsh exertions; and as advised by elders, avoid intoxicants, riding vehicles, and factors distressing to the senses.",
+    "section_tags": [
+      "dos_donts",
+      "highrisk"
+    ]
   },
   {
     "id": "CH-SHA-4-19",
@@ -148,11 +167,6 @@
     "samhita": "charaka",
     "sanskrit": "तीव्रायां तु खलु प्रार्थनायां काममहितमप्यस्यै हितेनोपहितं दद्यात् प्रार्थनाविनयनार्थम्|\nप्रार्थनासन्धारणाद्धि वायुः प्रकुपितोऽन्तःशरीरमनुचरन् गर्भस्यापद्यमानस्य विनाशं वैरूप्यं वा कुर्यात्",
     "hindi_summary": "यदि किसी चीज़ की इच्छा बहुत तीव्र हो और वह अहितकर हो, तो उसे हितकर चीज़ के साथ मिलाकर थोड़ा देकर शांत करना चाहिए; तीव्र इच्छा को पूरी तरह दबाने से वात कुपित होकर गर्भ को हानि पहुँचा सकता है।",
-    "section_tag": [
-      "lakshana_opposite",
-      "psychology",
-      "high_risk"
-    ],
     "month": null,
     "tier": "A",
     "tier_reason": "तीव्र इच्छा दबाने से होने वाले जोखिम का सामान्य वर्णन।",
@@ -160,7 +174,12 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "If an intense craving is unwholesome, gently satisfy a small part of it mixed with something beneficial; completely suppressing strong cravings can aggravate Vata and harm the fetus."
+    "english_summary": "If an intense craving is unwholesome, gently satisfy a small part of it mixed with something beneficial; completely suppressing strong cravings can aggravate Vata and harm the fetus.",
+    "section_tags": [
+      "opening_abnormal",
+      "psychology",
+      "highrisk"
+    ]
   },
   {
     "id": "CH-SHA-4-20",
@@ -170,9 +189,6 @@
     "samhita": "charaka",
     "sanskrit": "चतुर्थे मासि स्थिरत्वमापद्यते गर्भः, तस्मात्तदा गर्भिणी गुरुगात्रत्वमधिकमापद्यते विशेषेण",
     "hindi_summary": "चौथे महीने में गर्भ में स्थिरता आती है, जिसके कारण माता को शरीर में अधिक भारीपन महसूस होता है।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 4,
     "tier": "A",
     "tier_reason": "चतुर्थ मास के गर्भ-विकास का सामान्य शास्त्रीय वर्णन।",
@@ -180,7 +196,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the fourth month, the fetus attains stability, and the mother feels noticeable heaviness in her body."
+    "english_summary": "In the fourth month, the fetus attains stability, and the mother feels noticeable heaviness in her body.",
+    "section_tags": [
+      "fetus"
+    ]
   },
   {
     "id": "CH-SHA-4-21",
@@ -190,9 +209,6 @@
     "samhita": "charaka",
     "sanskrit": "पञ्चमे मासि गर्भस्य मांसशोणितोपचयो भवत्यधिकमन्येभ्यो मासेभ्यः, तस्मात्तदा गर्भिणी कार्श्यमापद्यते विशेषेण",
     "hindi_summary": "पाँचवें महीने में अन्य महीनों की तुलना में गर्भ के मांस और रक्त की वृद्धि अधिक होती है, जिससे माता कुछ दुबली हो सकती है।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 5,
     "tier": "A",
     "tier_reason": "पंचम मास के गर्भ-विकास का सामान्य शास्त्रीय वर्णन।",
@@ -200,7 +216,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the fifth month, fetal muscle and blood tissue grow more than in other months, which may make the mother look slightly lean."
+    "english_summary": "In the fifth month, fetal muscle and blood tissue grow more than in other months, which may make the mother look slightly lean.",
+    "section_tags": [
+      "fetus"
+    ]
   },
   {
     "id": "CH-SHA-4-22",
@@ -210,9 +229,6 @@
     "samhita": "charaka",
     "sanskrit": "षष्ठे मासि गर्भस्य बलवर्णोपचयो भवत्यधिकमन्येभ्यो मासेभ्यः, तस्मात्तदा गर्भिणी बलवर्णहानिमापद्यते विशेषेण",
     "hindi_summary": "छठे महीने में गर्भ के बल और वर्ण की वृद्धि अधिक होती है, जिससे माता में कुछ कमज़ोरी या कांति की कमी दिख सकती है।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 6,
     "tier": "A",
     "tier_reason": "षष्ठ मास के गर्भ-विकास का सामान्य शास्त्रीय वर्णन।",
@@ -220,7 +236,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the sixth month, fetal strength and complexion grow the most, so the mother may experience some loss of strength or glow."
+    "english_summary": "In the sixth month, fetal strength and complexion grow the most, so the mother may experience some loss of strength or glow.",
+    "section_tags": [
+      "fetus"
+    ]
   },
   {
     "id": "CH-SHA-4-23",
@@ -230,9 +249,6 @@
     "samhita": "charaka",
     "sanskrit": "सप्तमे मासि गर्भः सर्वैर्भावैराप्याय्यते, तस्मात्तदा गर्भिणी सर्वाकारैः क्लान्ततमा भवति",
     "hindi_summary": "सातवें महीने में गर्भ सभी अंगों और भावों से पुष्ट होता है, जिसके कारण माता हर तरह से अधिक थकान महसूस करती है।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 7,
     "tier": "A",
     "tier_reason": "सप्तम मास के गर्भ-विकास का सामान्य शास्त्रीय वर्णन।",
@@ -240,7 +256,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the seventh month, the fetus is nourished in all aspects and limbs, causing the mother to feel more fatigued overall."
+    "english_summary": "In the seventh month, the fetus is nourished in all aspects and limbs, causing the mother to feel more fatigued overall.",
+    "section_tags": [
+      "fetus"
+    ]
   },
   {
     "id": "CH-SHA-4-24",
@@ -250,9 +269,6 @@
     "samhita": "charaka",
     "sanskrit": "अष्टमे मासि गर्भश्च मातृतो गर्भतश्च माता रसहारिणीभिः संवाहिनीभिर्मुहुर्मुहुरोजः परस्परत आददाते गर्भस्यासम्पूर्णत्वात् |\nतस्मात्तदा गर्भिणीमुहुर्महुर्मुदा युक्ता भवति मुहुर्मुहुश्च म्लाना, तथा गर्भः; तस्मात्तदा गर्भस्य जन्म व्यापत्तिमद्भवत्योजसोऽनवस्थितत्वात् |\nतं चैवार्थमभिसमीक्ष्याष्टमं मासमगण्यमित्याचक्षते कुशलाः",
     "hindi_summary": "आठवें महीने में ओज (जीवन-शक्ति) माता और गर्भ के बीच बार-बार आता-जाता रहता है। इसलिए माता कभी प्रसन्न और कभी थकी हुई रहती है। इस अस्थिरता के कारण आठवें माह में प्रसव को जोखिमपूर्ण ('अगण्य') माना गया है।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 8,
     "tier": "A",
     "tier_reason": "अष्टम मास में ओज के संचरण का सामान्य शास्त्रीय वर्णन।",
@@ -260,7 +276,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the eighth month, Ojas (vital essence) moves back and forth between mother and fetus, making her feel alternately cheerful and fatigued; delivery in this month is classically considered risky."
+    "english_summary": "In the eighth month, Ojas (vital essence) moves back and forth between mother and fetus, making her feel alternately cheerful and fatigued; delivery in this month is classically considered risky.",
+    "section_tags": [
+      "fetus"
+    ]
   },
   {
     "id": "CH-SHA-4-25",
@@ -270,9 +289,6 @@
     "samhita": "charaka",
     "sanskrit": "तस्मिन्नेकदिवसातिक्रान्तेऽपि नवमं मासमुपादाय प्रसवकालमित्याहुरादशमान्मासात्|\nएतावान् प्रसवकालः, वैकारिकमतः परं कुक्षाववस्थानं गर्भस्य",
     "hindi_summary": "नौवें महीने की शुरुआत से लेकर दसवें महीने तक प्रसव का सामान्य समय माना जाता है; इसके बाद गर्भ का गर्भाशय में रुकना असामान्य माना गया है।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 9,
     "tier": "A",
     "tier_reason": "नवम व दशम मास में प्रसव काल का सामान्य शास्त्रीय वर्णन।",
@@ -280,7 +296,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "From the ninth month through the tenth month is considered the normal window for delivery; remaining in the womb beyond this is considered abnormal."
+    "english_summary": "From the ninth month through the tenth month is considered the normal window for delivery; remaining in the womb beyond this is considered abnormal.",
+    "section_tags": [
+      "fetus"
+    ]
   },
   {
     "id": "CH-SHA-4-26",
@@ -290,9 +309,6 @@
     "samhita": "charaka",
     "sanskrit": "एवमनयाऽऽनुपूर्व्याऽभिनिर्वर्तते कुक्षौ",
     "hindi_summary": "इस प्रकार क्रमशः महीने-दर-महीने गर्भ का गर्भाशय में विकास होता है।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 10,
     "tier": "A",
     "tier_reason": "मासिक गर्भ-विकास क्रम का समापन सार।",
@@ -300,7 +316,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In this sequential manner, the fetus develops month by month within the womb."
+    "english_summary": "In this sequential manner, the fetus develops month by month within the womb.",
+    "section_tags": [
+      "fetus"
+    ]
   },
   {
     "id": "CH-SHA-8-21-a",
@@ -309,11 +328,7 @@
     "shloka_no_niimh": "21",
     "samhita": "charaka",
     "sanskrit": "गर्भोपघातकरास्त्विमे भावा भवन्ति; तद्यथा- उत्कटविषमकठिनासनसेविन्या वातमूत्रपुरीषवेगानुपरुन्धत्या दारुणानुचितव्यायामसेविन्यास्तीक्ष्णोष्णातिमात्रसेविन्याः प्रमिताशनसेविन्या गर्भो म्रियतेऽन्तः कुक्षेः, अकाले वा स्रंसते, शोषी वा भवति; तथाऽभिघातप्रपीडनैः श्वभ्रकूपप्रपातदेशावलोकनैर्वाऽभीक्ष्णं मातुः प्रपतत्यकालेगर्भः, तथाऽतिमात्रसङ्क्षोभिभिर्यानैर्यानेन, अप्रियातिमात्रश्रवणैर्वा|",
-    "hindi_summary": "ऊँचे-नीचे या कठोर आसन पर बैठने, मल-मूत्र-वायु के वेग रोकने, कठिन व्यायाम, बहुत तीखे-गर्म या बहुत कम भोजन, चोट लगने, गड्ढे-कुएँ की ओर झुकने, झटकेदार सवारी और बहुत अप्रिय बातें सुनने से गर्भ को गंभीर हानि या समय से पहले पतन का खतरा हो सकता है।",
-    "section_tag": [
-      "dos_donts",
-      "high_risk"
-    ],
+    "hindi_summary": "ऊँचे-नीचे या कठोर आसन पर बैठने, मल, मूत्र और अधो वायु (अपान वायु) के वेग रोकने, कठिन व्यायाम, बहुत तीखे-गर्म या बहुत कम भोजन, चोट लगने, गड्ढे-कुएँ की ओर झुकने, झटकेदार सवारी और बहुत अप्रिय बातें सुनने से गर्भ को गंभीर हानि या समय से पहले पतन का खतरा हो सकता है।",
     "month": null,
     "tier": "A",
     "tier_reason": "गर्भोपघातकर आहार-विहार और शारीरिक सावधानियों का सामान्य वर्णन।",
@@ -321,7 +336,11 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "Uneven or hard seating, suppressing natural urges, harsh exercise, excessive pungent/hot or scanty food, trauma, peering into deep pits, jerky travel, and distressing sounds can harm the fetus or cause premature loss."
+    "english_summary": "Sitting on uneven or hard seats, suppressing urges of stool, urine and flatus, harsh exercise, overly pungent/hot or scanty food, trauma, peering into deep pits, jerky rides, and hearing harsh/unpleasant things can seriously harm the fetus or cause premature loss.",
+    "section_tags": [
+      "dos_donts",
+      "highrisk"
+    ]
   },
   {
     "id": "CH-SHA-8-21-b",
@@ -331,16 +350,17 @@
     "samhita": "charaka",
     "sanskrit": "प्रततोत्तानशायिन्याः पुनर्गर्भस्य नाभ्याश्रया नाडी कण्ठमनुवेष्टयति, विवृतशायिनी नक्तञ्चारिणी चोन्मत्तं जनयति, अपस्मारिणं पुनः कलिकलहशीला, व्यवायशीला दुर्वपुषमह्रीकं स्त्रैणं वा, शोकनित्या भीतमपचितमल्पायुषं वा, अभिध्यात्री परोपतापिनमीर्ष्युं स्त्रैणं वा, स्तेना त्वायासबहुलमतिद्रोहिणमकर्मशीलं वा, अमर्षिणी चण्डमौपधिकमसूयकं वा स्वप्ननित्या तन्द्रालुमबुधमल्पाग्निं वा, मद्यनित्या पिपासालुमल्पस्मृतिमनवस्थितचित्तं वा, गोधामांसप्राया शार्करिणमश्मरिणं शनैर्मेहिणं वा, वराहमांसप्राया रक्ताक्षं क्रथनमतिपरुषरोमाणं वा, मत्स्यमांसनित्या चिरनिमेषं स्तब्धाक्षं वा, मधुरनित्या प्रमेहिणं मूकमतिस्थूलं वा, अम्लनित्या रक्तपित्तिनं त्वगक्षिरोगिणं वा, लवणनित्या शीघ्रवलीपलितं खालित्यरोगिणं वा, कटुकनित्या दुर्बलमल्पशुक्रमनपत्यं वा, तिक्तनित्या शोषिणमबलमनुपचितं वा, कषायनित्या श्यावमानाहिनमुदावर्तिनं वा, यद्यच्च यस्य यस्य व्याधेर्निदानमुक्तं तत्तदासेवमानाऽन्तर्वत्नी तन्निमित्तविकारबहुलमपत्यं जनयति|",
     "hindi_summary": "लगातार पीठ के बल सोने से गर्भनाल गले में लिपटने की मान्यता और विभिन्न खान-पान व स्वभाव (जैसे मांस, मधुर, अम्ल, लवण, कटु, तिक्त, कषाय या शोक/क्रोध आदि) से संतान के गुण व रोग जुड़ने का वर्णन है।",
-    "section_tag": [
-      "dos_donts"
-    ],
     "month": null,
     "tier": "C",
     "tier_reason": "खाने की आदत, आचरण व शयन से संतान के गुण/रोग जुड़ने तथा पीठ के बल सोने से गर्भनाल संबंधी मान्यता का वर्णन है।",
     "conflict_note": "शास्त्रीय मान्यता; आधुनिक मत भिन्न",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "dos_donts"
+    ],
+    "ui_blocked": true
   },
   {
     "id": "CH-SHA-8-21-c",
@@ -350,9 +370,6 @@
     "samhita": "charaka",
     "sanskrit": "पितृजास्तु शुक्रदोषा मातृजैरपचारैर्व्याख्याताः|\nइति गर्भोपघातकरा भावा भवन्त्युक्ताः|\nतस्मादहितानाहारविहारान् प्रजासम्पदमिच्छन्ती स्त्री विशेषेण वर्जयेत्|\nसाध्वाचारा चात्मानमुपचरेद्धिताभ्यामाहारविहाराभ्यामिति",
     "hindi_summary": "संतान के स्वास्थ्य के लिए माता को अहितकर आहार-विहार छोड़कर सदाचार और हितकर आहार-विहार का पालन करना चाहिए।",
-    "section_tag": [
-      "dos_donts"
-    ],
     "month": null,
     "tier": "A",
     "tier_reason": "हितकर आहार-विहार अपनाने का सामान्य उपदेश।",
@@ -360,7 +377,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "For healthy progeny, the mother should avoid unwholesome diet and habits and follow wholesome conduct, diet, and lifestyle."
+    "english_summary": "For healthy progeny, the mother should avoid unwholesome diet and habits and follow wholesome conduct, diet, and lifestyle.",
+    "section_tags": [
+      "dos_donts"
+    ]
   },
   {
     "id": "CH-SHA-8-22",
@@ -370,17 +390,18 @@
     "samhita": "charaka",
     "sanskrit": "व्याधींश्चास्या मृदुमधुरशिशिरसुखसुकुमारप्रायैरौषधाहारोपचारैरुपचरेत्, न चास्या वमनविरेचनशिरोविरेचनानि प्रयोजयेत्, न रक्तमवसेचयेत्, सर्वकालं च नास्थापनमनुवासनं वा कुर्यादन्यत्रात्ययिकाद्व्याधेः|\nअष्टमं मासमुपादाय वमनादिसाध्येषु पुनर्विकारेष्वात्ययिकेषु मृदुभिर्वमनादिभिस्तदर्थकारिभिर्वोपचारः स्यात्|\nपूर्णमिव तैलपात्रमसङ्क्षोभयताऽन्तर्वत्नी भवत्युपचर्या|",
     "hindi_summary": "गर्भिणी के रोगों में कोमल, मधुर और शीतल उपचार करना चाहिए तथा वमन, विरेचन, शिरोविरेचन, रक्तमोक्षण और सामान्य अवस्था में बस्ति का निषेध है। तेल से भरे पात्र की तरह गर्भिणी की बहुत संभालकर देखभाल करनी चाहिए।",
-    "section_tag": [
-      "dos_donts",
-      "minor_general"
-    ],
     "month": null,
     "tier": "B",
     "tier_reason": "इसमें वमन, विरेचन, रक्तमोक्षण और आस्थापन/अनुवासन बस्ति जैसी प्रक्रियाओं के नियम दिए गए हैं।",
     "conflict_note": "",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "dos_donts",
+      "minor"
+    ],
+    "ui_blocked": true
   },
   {
     "id": "CH-SHA-8-23",
@@ -389,11 +410,7 @@
     "shloka_no_niimh": "23",
     "samhita": "charaka",
     "sanskrit": "सा चेदपचाराद् द्वयोस्त्रिषु वा मासेषु पुष्पं पश्येन्नास्या गर्भः स्थास्यतीति विद्यात्; अजातसारो हि तस्मिन् काले भवति गर्भः",
-    "hindi_summary": "यदि दूसरे या तीसरे महीने में योनि से रक्तस्राव दिखाई दे, तो उस समय गर्भ के अपरिपक्व होने के कारण गर्भ स्थिर न रहने का खतरा रहता है — तुरंत चिकित्सकीय जाँच आवश्यक है।",
-    "section_tag": [
-      "lakshana_opposite",
-      "high_risk"
-    ],
+    "hindi_summary": "यदि अनुचित आचरण (अपचार) के कारण दूसरे या तीसरे महीने में रक्तस्राव दिखे, तो गर्भ के टिकने में कठिनाई समझनी चाहिए, क्योंकि उस समय गर्भ अजातसार (अपरिपक्व, सार-रहित) होता है। तुरंत चिकित्सीय जाँच आवश्यक है।",
     "month": null,
     "tier": "A",
     "tier_reason": "गर्भावस्था में रक्तस्राव के जोखिम का सामान्य चेतावनी वर्णन।",
@@ -401,7 +418,11 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "If bleeding appears in the second or third month, the fetus is still immature and may not remain stable—prompt medical evaluation is essential."
+    "english_summary": "If bleeding is seen in the second or third month due to improper conduct, the pregnancy may struggle to sustain as the fetus is still immature (ajatasara). Prompt medical evaluation is essential.",
+    "section_tags": [
+      "opening_abnormal",
+      "highrisk"
+    ]
   },
   {
     "id": "CH-SHA-8-24-a",
@@ -410,11 +431,7 @@
     "shloka_no_niimh": "24",
     "samhita": "charaka",
     "sanskrit": "सा चेच्चतुष्प्रभृतिषु मासेषु क्रोधशोकासूयेर्ष्याभयत्रासव्यवायव्यायामसङ्क्षोभसन्धारणविषमाशनशयनस्थानक्षुत्पिपासातियोगात् कदाहाराद्वा पुष्पं पश्येत्, तस्या गर्भस्थापनविधिमुपदेक्ष्यामः|\nपुष्पदर्शनादेवैनां ब्रूयात्- शयनं तावन्मृदुसुखशिशिरास्तरणसंस्तीर्णमीषदवनतशिरस्कं प्रतिपद्यस्वेति|",
-    "hindi_summary": "यदि चौथे या उसके बाद के महीनों में क्रोध, शोक, भय, श्रम, चोट, वेग रोकने या गलत खान-पान से रक्तस्राव दिखे, तो तुरंत कोमल और शीतल बिस्तर पर विश्राम करना चाहिए (और चिकित्सक से संपर्क करें)।",
-    "section_tag": [
-      "lakshana_opposite",
-      "high_risk"
-    ],
+    "hindi_summary": "गर्भावस्था में (चौथे माह के बाद) क्रोध, शोक, ईर्ष्या-असूया, भय, त्रास, अधिक व्यायाम, संक्षोभ (झटके/उथल-पुथल), प्राकृत वेग रोकने, असमान खान-पान और बैठने-सोने की आदतों, या अधिक भूख-प्यास और गलत आहार के कारण यदि रक्तस्राव दिखे, तो तुरंत कोमल और शीतल बिस्तर पर विश्राम करना चाहिए।",
     "month": null,
     "tier": "A",
     "tier_reason": "रक्तस्राव दिखने पर विश्राम और चिकित्सकीय मूल्यांकन की सामान्य चेतावनी।",
@@ -422,7 +439,15 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "If bleeding occurs from the fourth month onward due to anger, grief, fear, exertion, trauma, or improper diet, the mother should immediately rest on a soft, cool bed and seek medical care."
+    "english_summary": "If bleeding appears (after the fourth month) due to anger, grief, envy, fear, fright, excessive exercise, jolts/agitation, suppressing natural urges, uneven diet/posture, or excessive hunger/thirst and improper diet, one should immediately rest on a soft, cool bed.",
+    "section_tags": [
+      "opening_abnormal",
+      "highrisk"
+    ],
+    "summary_hi": "गर्भावस्था में (चौथे माह के बाद) क्रोध, शोक, ईर्ष्या-असूया, भय, त्रास, अधिक व्यायाम, संक्षोभ (झटके/उथल-पुथल), प्राकृत वेग रोकने, असमान खान-पान और बैठने-सोने की आदतों, या अधिक भूख-प्यास और गलत आहार के कारण यदि रक्तस्राव दिखे, तो तुरंत कोमल और शीतल बिस्तर पर विश्राम करना चाहिए।",
+    "app_advice_hi": "और चिकित्सक से संपर्क करें। तुरंत चिकित्सीय जाँच आवश्यक है।",
+    "summary_en": "If bleeding appears (after the fourth month) due to anger, grief, envy, fear, fright, excessive exercise, jolts/agitation, suppressing natural urges, uneven diet/posture, or excessive hunger/thirst and improper diet, one should immediately rest on a soft, cool bed.",
+    "app_advice_en": "And contact a physician. Prompt medical evaluation is essential."
   },
   {
     "id": "CH-SHA-8-24-b",
@@ -432,16 +457,17 @@
     "samhita": "charaka",
     "sanskrit": "ततो यष्टीमधुकसर्पिर्भ्यां परमशिशिरवारिणी संस्थिताभ्यां पिचुमाप्लाव्योपस्थसमीपे स्थापयेत्तस्याः, तथा शतधौतसहस्रधौताभ्यां सर्पिर्भ्यामधोनाभेः सर्वतः प्रदिह्यात्, सर्वतश्च गव्येन चैनां पयसा सुशीतेन मधुकाम्बुना वा न्यग्रोधादिकषायेण वा परिषेचयेदधो नाभेः, उदकं वा सुशीतमवगाहयेत्, क्षीरिणां कषायद्रुमाणां च स्वरसपरिपीतानि चेलानि ग्राहयेत्, न्यग्रोधादिशुङ्गासिद्धयोर्वाक्षीरसर्पिषोः पिचुं ग्राहयेत्, अतश्चैवाक्षमात्रं प्राशयेत्, प्राशयेद्वा केवलं क्षीरसर्पिः, पद्मोत्पलकुमुदकिञ्जल्कांश्चास्यै समधुशर्करान् लेहार्थं दद्यात्, शृङ्गाटकपुष्करबीजकशेरुकान् भक्ष्णार्थं, गन्धप्रियङ्ग्वसितोत्पलशालूकोदुम्बरशलाटुन्यग्रोधशुङ्गानि वा पाययेदेनामाजेन पयसा, पयसा चैनां बलातिबलाशालिषष्टिकेक्षुमूलकाकोलीशृतेन समधुशर्करं रक्तशालीनामोदनं मृदुसुरभिशीतलं भोजयेत्, लावकपिञ्जलकुरङ्गशम्बरशशहरिणैणकालपुच्छकरसेन वा घृतसुसंस्कृतेन सुखशिशिरोपवातदेशस्थां भोजयेत्, क्रोधशोकायासव्यवायव्यायामेभ्यश्चाभिरक्षेत्, सौम्याभिश्चैनां कथाभिर्मनोनुकूलाभिरुपासीत; तथाऽस्या गर्भस्तिष्ठति",
     "hindi_summary": "चौथे माह के बाद रक्तस्राव होने पर चिकित्सक की देखरेख में यष्टिमधु-घृत पिचु, शतधौत घृत लेप, शीतल दुग्ध/कषाय परिषेक और बला-अतिबला आदि से सिद्ध आहार व शांत मन रखने के उपाय बताए गए हैं।",
-    "section_tag": [
-      "high_risk"
-    ],
     "month": null,
     "tier": "B",
     "tier_reason": "इसमें पिचु, परिषेक, कषाय और अनेक औषधीय नुस्ख़े बताए गए हैं।",
     "conflict_note": "",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "highrisk"
+    ],
+    "ui_blocked": true
   },
   {
     "id": "CH-SHA-8-25",
@@ -450,11 +476,7 @@
     "shloka_no_niimh": "25",
     "samhita": "charaka",
     "sanskrit": "यस्याः पुनरामान्वयात् पुष्पदर्शनं स्यात्, प्रायस्तस्यास्तद्गर्भोपघातकरं भवति,\nविरुद्धोपक्रमत्वात्तयोः",
-    "hindi_summary": "यदि अजीर्ण (आम दोष) के साथ रक्तस्राव हो, तो वह गर्भ के लिए अधिक हानिकारक माना गया है क्योंकि दोनों के उपचार परस्पर विपरीत होते हैं।",
-    "section_tag": [
-      "lakshana_opposite",
-      "high_risk"
-    ],
+    "hindi_summary": "अजीर्ण/आम के साथ रक्तस्राव गर्भ के लिए अधिक हानिकारक है, क्योंकि दोनों के उपचार परस्पर विरुद्ध हैं। तुरंत चिकित्सीय जाँच आवश्यक है।",
     "month": null,
     "tier": "A",
     "tier_reason": "अजीर्ण-जन्य रक्तस्राव की जटिलता का सामान्य चेतावनी वर्णन।",
@@ -462,7 +484,11 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "Bleeding accompanied by indigestion (Ama) is considered particularly harmful because their management approaches conflict."
+    "english_summary": "Bleeding accompanied by indigestion (ama) is more harmful to the fetus because the treatments for both are mutually opposing. Prompt medical evaluation is essential.",
+    "section_tags": [
+      "opening_abnormal",
+      "highrisk"
+    ]
   },
   {
     "id": "CH-SHA-8-29-a",
@@ -471,11 +497,7 @@
     "shloka_no_niimh": "29",
     "samhita": "charaka",
     "sanskrit": "यस्याः पुनरुदावर्तविबन्धः स्यादष्टमे मासे न चानुवासनसाध्यं मन्येत ततस्तस्यास्तद्विकारप्रशमनमुपकल्पयेन्निरूहम्|\nउदावर्तो ह्युपेक्षितः सहसा सगर्भां गर्भिणीं गर्भमथवाऽतिपातयेत्|",
-    "hindi_summary": "आठवें महीने में यदि कठिन कब्ज़ या गैस ऊपर चढ़ने (उदावर्त) की समस्या हो और उसकी उपेक्षा की जाए, तो यह माता और गर्भ दोनों के लिए अचानक बड़ा खतरा बन सकती है।",
-    "section_tag": [
-      "lakshana_opposite",
-      "high_risk"
-    ],
+    "hindi_summary": "आठवें महीने में कठिन कब्ज़ या उदावर्त (गैस का ऊपर चढ़ना) की उपेक्षा करने पर वह अचानक गर्भिणी या गर्भ के लिए बड़ा खतरा बन सकता है। तुरंत चिकित्सीय जाँच आवश्यक है।",
     "month": 8,
     "tier": "A",
     "tier_reason": "अष्टम मास में कठिन मलबद्धता के जोखिम की सामान्य चेतावनी।",
@@ -483,7 +505,11 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the eighth month, severe constipation or upward-moving gas (Udavarta), if neglected, can suddenly endanger both mother and fetus."
+    "english_summary": "In the eighth month, neglecting severe constipation or upward-moving gas (udavarta) can suddenly pose a serious danger to the pregnant woman or the fetus. Prompt medical evaluation is essential.",
+    "section_tags": [
+      "opening_abnormal",
+      "highrisk"
+    ]
   },
   {
     "id": "CH-SHA-8-29-b",
@@ -493,16 +519,17 @@
     "samhita": "charaka",
     "sanskrit": "तत्र वीरणशालिषष्टिककुशकाशेक्षुवालिकावेतसपरिव्याधमूलानां भूतीकानन्ताकाश्मर्यपरूषकमधुकमृद्वीकानां च पयसाऽर्धोदकेनोद्गमय्य रसं प्रियालबिभीतकमज्जतिलकल्कसम्प्रयुक्तमीषल्लवणमनत्युष्णं च निरूहं दद्यात्|\nव्यपगतविबन्धां चैनां सुखसलिलपरिषिक्ताङ्गीं स्थैर्यकरमविदाहिनमाहारं भुक्तवतीं सायं मधुरकसिद्धेन तैलेनानुवासयेत्|\nन्युब्जां त्वेनामास्थापनानुवासनाभ्यामुपचरेत्",
     "hindi_summary": "आठवें माह में अनुवासन से ठीक न होने वाले कठिन उदावर्त/कब्ज़ में चिकित्सक द्वारा निरूह और अनुवासन बस्ति के प्रयोग का विधान बताया गया है।",
-    "section_tag": [
-      "high_risk"
-    ],
     "month": 8,
     "tier": "B",
     "tier_reason": "इसमें निरूह (आस्थापन) और अनुवासन बस्ति की प्रक्रिया और औषधीय क्वाथ का वर्णन है।",
     "conflict_note": "",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "highrisk"
+    ],
+    "ui_blocked": true
   },
   {
     "id": "CH-SHA-8-32-m1",
@@ -511,11 +538,7 @@
     "shloka_no_niimh": "32",
     "samhita": "charaka",
     "sanskrit": "परमतो निर्विकारमाप्याय्यमानस्य गर्भस्य मासे मासे कर्मोपदेक्ष्यामः|\nप्रथमे मासे शङ्किता चेद्गर्भमापन्ना क्षीरमनुपस्कृतं मात्रावच्छीतं काले काले पिबेत्, सात्म्यमेव च भोजनं सायं प्रातश्च भुञ्जीत;",
-    "hindi_summary": "पहले महीने में गर्भ की शंका होने पर सादा, ठंडा किया हुआ दूध समय-समय पर पीना चाहिए और सुबह-शाम अपने शरीर के अनुकूल सात्विक भोजन लेना चाहिए।",
-    "section_tag": [
-      "masanumasika",
-      "dos_donts"
-    ],
+    "hindi_summary": "पहले महीने में गर्भ की पुष्टि होने पर सादा, ठंडा किया हुआ दूध समय-समय पर पीना चाहिए और सुबह-शाम अपने शरीर के अनुकूल सात्विक भोजन लेना चाहिए।",
     "month": 1,
     "tier": "A",
     "tier_reason": "प्रथम मास का सामान्य आहार (सादा दूध व अनुकूल भोजन)।",
@@ -523,7 +546,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the first month, take plain, cooled milk at regular intervals and eat simple, wholesome meals suited to your body morning and evening."
+    "english_summary": "In the first month, take plain, cooled milk at regular intervals and eat simple, wholesome meals suited to your body morning and evening.",
+    "section_tags": [
+      "dos_donts"
+    ]
   },
   {
     "id": "CH-SHA-8-32-m2",
@@ -533,16 +559,17 @@
     "samhita": "charaka",
     "sanskrit": "द्वितीये मासे क्षीरमेव च मधुरौषधसिद्धं;",
     "hindi_summary": "दूसरे महीने में मधुर वर्ग की औषधियों से सिद्ध किया हुआ दूध (चिकित्सक से पूछकर) लेने का निर्देश है।",
-    "section_tag": [
-      "masanumasika"
-    ],
     "month": 2,
     "tier": "B",
     "tier_reason": "इसमें मधुर औषधियों से सिद्ध दूध (औषधीय नुस्ख़ा) बताया गया है।",
     "conflict_note": "",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "dos_donts"
+    ],
+    "ui_blocked": true
   },
   {
     "id": "CH-SHA-8-32-m3",
@@ -552,10 +579,6 @@
     "samhita": "charaka",
     "sanskrit": "तृतीये मासे क्षीरं मधुसर्पिर्भ्यामुपसंसृज्य;",
     "hindi_summary": "तीसरे महीने में दूध में शहद और घी (असमान मात्रा में, चिकित्सक की सलाह अनुसार) मिलाकर लेने का निर्देश है।",
-    "section_tag": [
-      "masanumasika",
-      "dos_donts"
-    ],
     "month": 3,
     "tier": "A",
     "tier_reason": "तृतीय मास का सामान्य आहार (दूध, मधु और घृत)।",
@@ -563,7 +586,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the third month, take milk mixed with honey and ghee (consult a qualified physician regarding preparation)."
+    "english_summary": "In the third month, take milk mixed with honey and ghee (consult a qualified physician regarding preparation).",
+    "section_tags": [
+      "dos_donts"
+    ]
   },
   {
     "id": "CH-SHA-8-32-m4",
@@ -573,10 +599,6 @@
     "samhita": "charaka",
     "sanskrit": "चतुर्थे मासे क्षीरनवनीतमक्षमात्रमश्नीयात्;",
     "hindi_summary": "चौथे महीने में दूध के साथ ताज़ा मक्खन (नवनीत) लेने का निर्देश है।",
-    "section_tag": [
-      "masanumasika",
-      "dos_donts"
-    ],
     "month": 4,
     "tier": "A",
     "tier_reason": "चतुर्थ मास का सामान्य आहार (दूध व मक्खन)।",
@@ -584,7 +606,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the fourth month, take milk along with fresh butter (Navanita)."
+    "english_summary": "In the fourth month, take milk along with fresh butter (Navanita).",
+    "section_tags": [
+      "dos_donts"
+    ]
   },
   {
     "id": "CH-SHA-8-32-m5",
@@ -594,10 +619,6 @@
     "samhita": "charaka",
     "sanskrit": "पञ्चमे मासे क्षीरसर्पिः;",
     "hindi_summary": "पाँचवें महीने में दूध से निकाला हुआ घी (क्षीर-सर्पि) दूध के साथ लेने का निर्देश है।",
-    "section_tag": [
-      "masanumasika",
-      "dos_donts"
-    ],
     "month": 5,
     "tier": "A",
     "tier_reason": "पंचम मास का सामान्य आहार (क्षीर-सर्पि)।",
@@ -605,7 +626,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the fifth month, take ghee extracted from milk (Ksheera-Sarpi) with milk."
+    "english_summary": "In the fifth month, take ghee extracted from milk (Ksheera-Sarpi) with milk.",
+    "section_tags": [
+      "dos_donts"
+    ]
   },
   {
     "id": "CH-SHA-8-32-m6",
@@ -615,16 +639,17 @@
     "samhita": "charaka",
     "sanskrit": "षष्ठे मासे क्षीरसर्पिर्मधुरौषधसिद्धं;",
     "hindi_summary": "छठे महीने में मधुर औषधियों से सिद्ध क्षीर-सर्पि (चिकित्सक की सलाह से) लेने का निर्देश है।",
-    "section_tag": [
-      "masanumasika"
-    ],
     "month": 6,
     "tier": "B",
     "tier_reason": "इसमें मधुर औषधियों से सिद्ध घृत/क्षीर का नुस्ख़ा है।",
     "conflict_note": "",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "dos_donts"
+    ],
+    "ui_blocked": true
   },
   {
     "id": "CH-SHA-8-32-m7",
@@ -634,16 +659,17 @@
     "samhita": "charaka",
     "sanskrit": "तदेव सप्तमे मासे|",
     "hindi_summary": "सातवें महीने में भी छठे महीने की तरह मधुर औषधियों से सिद्ध क्षीर-सर्पि (चिकित्सक से पूछकर) जारी रखने का निर्देश है।",
-    "section_tag": [
-      "masanumasika"
-    ],
     "month": 7,
     "tier": "B",
     "tier_reason": "छठे मास के समान औषधीय सिद्ध घृत/क्षीर का नुस्ख़ा है।",
     "conflict_note": "",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "dos_donts"
+    ],
+    "ui_blocked": true
   },
   {
     "id": "CH-SHA-8-32-kikkisa",
@@ -653,17 +679,18 @@
     "samhita": "charaka",
     "sanskrit": "तत्र गर्भस्य केशा जायमाना मातुर्विदाहं जनयन्तीति स्त्रियो भाषन्ते; तन्नेति भगवानात्रेयः, किन्तु गर्भोत्पीडनाद्वातपित्तश्लेष्माण उरः प्राप्य विदाहं जनयन्ति, ततः कण्डूरुपजायते, कण्डूमूला च किक्किसावाप्तिर्भवति|\nतत्र कोलोदकेन नवनीतस्य मधुरौषधसिद्धस्य पाणितलमात्रं काले कालेऽस्यै पानार्थं दद्यात्, चन्दनमृणालकल्कैश्चास्याः स्तनोदरं विमृद्गीयात्, शिरीषधातकीसर्षपमधुकचूर्णैर्वा, कुटजार्जकबीजमुस्तहरिद्राकल्कैर्वा, निम्बकोलसुरसमञ्जिष्ठाकल्कैर्वा, पृषतहरिणशशरुधिरयुतया त्रिफलया वा; करवीरपत्रसिद्धेन तैलेनाभ्यङ्गः; परिषेकः पुनर्मालतीमधुकसिद्धेनाम्भसा; जातकण्डूश्च कण्डूयनं वर्जयेत्त्वग्भेदवैरूप्यपरिहारार्थम्, असह्यायां तु कण्ड्वामुन्मर्दनोद्धर्षणाभ्यां परिहारः स्यात्; मधुरमाहारजातं वातहरमल्पमस्नेहलवणमल्पोदकानुपानं च भुञ्जीत|",
     "hindi_summary": "सातवें माह के आसपास गर्भ के दबाव से दोषों के कारण सीने में जलन, खुजली और पेट पर रेखाएँ (किक्किस) हो सकती हैं। खुजलाने से बचना चाहिए; लेप, अभ्यंग और हल्के मीठे आहार आदि के चिकित्सकीय उपाय बताए गए हैं।",
-    "section_tag": [
-      "minor_general",
-      "dos_donts"
-    ],
     "month": 7,
     "tier": "B",
     "tier_reason": "इसमें कोलोदक पान, चंदन-निम्ब-करवीर लेप और तैल अभ्यंग जैसे औषधीय उपाय शामिल हैं।",
     "conflict_note": "",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "minor",
+      "dos_donts"
+    ],
+    "ui_blocked": true
   },
   {
     "id": "CH-SHA-8-32-m8",
@@ -673,10 +700,6 @@
     "samhita": "charaka",
     "sanskrit": "अष्टमे तु मासे क्षीरयवागूं सर्पिष्मतीं काले काले पिबेत्; तन्नेति भद्रकाप्यः, पैङ्गल्याबाधो ह्यस्या गर्भमागच्छेदिति; अस्त्वत्र पैङ्गल्याबाध इत्याह भगवान् पुनर्वसुरात्रेयः, न त्वेवैतन्न कार्यम्; एवं कुर्वती ह्यरोगाऽऽरोग्यबलवर्णस्वरसंहननसम्पदुपेतं ज्ञातीनामपि श्रेष्ठमपत्यं जनयति|",
     "hindi_summary": "आठवें महीने में घी युक्त दूध की यवागू (दलिया/खीर जैसा पतला आहार) समय-समय पर पीनी चाहिए; इससे माता और संतान को बल व आरोग्य मिलता है।",
-    "section_tag": [
-      "masanumasika",
-      "dos_donts"
-    ],
     "month": 8,
     "tier": "A",
     "tier_reason": "अष्टम मास का सामान्य आहार (घृतयुक्त क्षीर-यवागू)।",
@@ -684,7 +707,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the eighth month, take warm milk gruel (Ksheera-Yavagu) with ghee at regular intervals to support strength and wellbeing."
+    "english_summary": "In the eighth month, take warm milk gruel (Ksheera-Yavagu) with ghee at regular intervals to support strength and wellbeing.",
+    "section_tags": [
+      "dos_donts"
+    ]
   },
   {
     "id": "CH-SHA-8-32-m9",
@@ -694,16 +720,17 @@
     "samhita": "charaka",
     "sanskrit": "नवमे तु खल्वेनां मासे मधुरौषधसिद्धेन तैलेनानुवासयेत्|\nअतश्चैवास्यास्तैलात् पिचुं योनौ प्रणयेद्गर्भस्थानमार्गस्नेहनार्थम्|\nयदिदं कर्म प्रथमं मासं समुपादायोपदिष्टमानवमान्मासात्तेन गर्भिण्या गर्भसमये गर्भधारिणीकुक्षिकटीपार्श्वपृष्ठं मृदूभवति, वातश्चानुलोमः सम्पद्यते, मूत्रपुरीषे च प्रकृतिभूते सुखेन मार्गमनुपद्येते, चर्मनखानि च मार्दवमुपयान्ति, बलवर्णौ चोपचीयेते; पुत्रं चेष्टं सम्पदुपेतं सुखिनं सुखेनैषा काले प्रजायत इति|",
     "hindi_summary": "नौवें महीने में चिकित्सक द्वारा मधुर औषधियों से सिद्ध तैल की अनुवासन बस्ति और योनि-पिचु से प्रसव मार्ग को स्निग्ध बनाने का निर्देश है, जिससे वात शांत रहे और मल-मूत्र तथा प्रसव सुगमता से हो।",
-    "section_tag": [
-      "masanumasika"
-    ],
     "month": 9,
     "tier": "B",
     "tier_reason": "इसमें अनुवासन बस्ति और योनि-पिचु की चिकित्सकीय प्रक्रिया वर्णित है।",
     "conflict_note": "",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "dos_donts"
+    ],
+    "ui_blocked": true
   },
   {
     "id": "SU-SHA-3-13",
@@ -711,11 +738,8 @@
     "adhyaya": 3,
     "shloka_no_niimh": "13",
     "samhita": "sushruta",
-    "sanskrit": "तत्र सद्योगृहीतगर्भाया लिङ्गानि- श्रमो ग्लानिः पिपासा सक्थिसदनं शुक्रशोणितयोरवबन्धः स्फुरणं च योनेः",
-    "hindi_summary": "गर्भधारण के तुरंत बाद दिखने वाले लक्षण: थकान, मन में सुस्ती, प्यास लगना, जाँघों में कमज़ोरी/भारीपन, शुक्र-आर्तव का रुकना और योनि में हल्का स्पंदन।",
-    "section_tag": [
-      "lakshana"
-    ],
+    "sanskrit": "तत्र सद्यो गृहीतगर्भाया लिङ्गानि- श्रमो ग्लानिः पिपासा सक्थिसदनं शुक्रशोणितयोरवबन्धः स्फुरणं च योनेः||१३||",
+    "hindi_summary": "थकान, ग्लानि (सुस्ती), प्यास, जाँघों में शिथिलता/कमज़ोरी, शुक्र और शोणित की अप्रवृत्ति (उनका प्रवृत्त न होना), और योनि में स्फुरण (फड़कन/स्पंदन)।",
     "month": null,
     "tier": "A",
     "tier_reason": "सद्योगृहीत गर्भ के सामान्य प्रारंभिक लक्षण।",
@@ -723,7 +747,12 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "Immediate signs after conception include fatigue, languor, thirst, heaviness in the thighs, retention of reproductive fluids, and gentle pulsation."
+    "english_summary": "Fatigue, languor, thirst, laxity/weakness in the thighs, non-emission (absence of flow) of shukra and shonita, and pulsation in the vagina.",
+    "section_tags": [
+      "opening_sadyo"
+    ],
+    "bhavartha": "निषेचित डिंबाणु का स्थापित होना; योनि में स्पंदन की अनुभूति।",
+    "bhavartha_en": "Retention of fertilized egg; sensation of pulsation in the vagina."
   },
   {
     "id": "SU-SHA-3-14",
@@ -731,11 +760,8 @@
     "adhyaya": 3,
     "shloka_no_niimh": "14",
     "samhita": "sushruta",
-    "sanskrit": "स्तनयोः कृष्णमुखता रोमराज्युद्गमस्तथा |\nअक्षिपक्ष्माणि चाप्यस्याः सम्मील्यन्ते विशेषतः",
-    "hindi_summary": "गर्भिणी के लक्षणों में स्तनों के अग्रभाग का काला पड़ना, पेट पर रोमराजि का उभरना और पलकों का विशेष रूप से झुकना/बंद होना शामिल हैं।",
-    "section_tag": [
-      "lakshana"
-    ],
+    "sanskrit": "स्तनयोः कृष्णमुखता रोमराज्युद्गमस्तथा|\nअक्षिपक्ष्माणि चाप्यस्याः संमील्यन्ते विशेषतः||१४||",
+    "hindi_summary": "चुचुक (स्तन के अग्रभाग) का काला पड़ना (स्तन मंडल का कालापन भी, चरक शारीर 4/16 के अनुसार), रोमराजि का उभरना, और पलकों का विशेष रूप से बंद होना/मुँदना।",
     "month": null,
     "tier": "A",
     "tier_reason": "गर्भिणी के सामान्य शारीरिक लक्षण।",
@@ -743,7 +769,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "Signs of pregnancy include darkening around the nipples, appearance of fine abdominal hair, and heaviness/closing of the eyelids."
+    "english_summary": "Darkening of the nipple (areola as well, per Charaka Sharira 4/16), appearance of a line of fine hair, and especially the closing (drooping) of the eyelids.",
+    "section_tags": [
+      "opening_vyakta"
+    ]
   },
   {
     "id": "SU-SHA-3-15",
@@ -751,12 +780,8 @@
     "adhyaya": 3,
     "shloka_no_niimh": "15",
     "samhita": "sushruta",
-    "sanskrit": "अकामतश्छर्दयति गन्धादुद्विजते शुभात् |\nप्रसेकः सदनं चापि गर्भिण्या लिङ्गमुच्यते",
-    "hindi_summary": "बिना किसी स्पष्ट कारण के उल्टी होना, अच्छी गंध से भी घबराहट/जी मिचलाना, मुँह में पानी भरना और शिथिलता महसूस होना गर्भिणी के लक्षण हैं।",
-    "section_tag": [
-      "lakshana",
-      "minor_chhardi"
-    ],
+    "sanskrit": "अकामतोऽथ छर्दिश्च गन्धादुद्विजते शुभात्|\nप्रसेकः सदनं चापि गर्भिण्या लिङ्गमुच्यते||१५||",
+    "hindi_summary": "बिना इच्छा उल्टी, अच्छी गंध से भी घबराहट/जी मिचलाना, मुँह में पानी भरना और शिथिलता।",
     "month": null,
     "tier": "A",
     "tier_reason": "गर्भिणी में छर्दि (जी मिचलाना) का सामान्य लक्षण।",
@@ -764,7 +789,11 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "Unprovoked vomiting, aversion even to pleasant scents, excessive salivation, and fatigue are described as signs of pregnancy."
+    "english_summary": "Unprovoked vomiting, aversion even to pleasant scents, excessive salivation, and languor are signs of a pregnant woman.",
+    "section_tags": [
+      "opening_vyakta",
+      "minor"
+    ]
   },
   {
     "id": "SU-SHA-3-16",
@@ -774,10 +803,6 @@
     "samhita": "sushruta",
     "sanskrit": "तदा प्रभृति व्यवायं व्यायाममतितर्पणमतिकर्शनं दिवास्वप्नं रात्रिजागरणं शोकं यानारोहणं भयमुत्कुटुकासनं चैकान्ततः स्नेहादिक्रियां शोणितमोक्षणं चाकाले वेगविधारणं च न सेवेत",
     "hindi_summary": "गर्भधारण के बाद से अत्यधिक परिश्रम, बहुत अधिक खाना या उपवास, दिन में सोना, रात में जागना, शोक, भय, सवारी, उकड़ूँ बैठना और मल-मूत्र के वेग रोकना नहीं चाहिए।",
-    "section_tag": [
-      "dos_donts",
-      "psychology"
-    ],
     "month": null,
     "tier": "A",
     "tier_reason": "गर्भिणी के लिए सामान्य जीवनशैली व मानसिक निषेध (श्लोक में असमय स्नेह/रक्तमोक्षण का भी संक्षिप्त निषेध है)।",
@@ -785,7 +810,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "From conception onward, avoid overexertion, overeating or fasting, daytime sleeping, night vigil, grief, fear, riding, squatting postures, and suppressing natural urges."
+    "english_summary": "From conception onward, avoid overexertion, overeating or fasting, daytime sleeping, night vigil, grief, fear, riding, squatting postures, and suppressing natural urges.",
+    "section_tags": [
+      "dos_donts"
+    ]
   },
   {
     "id": "SU-SHA-3-17",
@@ -795,9 +823,6 @@
     "samhita": "sushruta",
     "sanskrit": "दोषाभिघातैर्गर्भिण्या यो यो भागः प्रपीड्यते |\nस स भागः शिशोस्तस्य गर्भस्थस्य प्रपीड्यते",
     "hindi_summary": "दोषों या आघात से गर्भिणी के शरीर के जिस भाग को पीड़ा पहुँचती है, गर्भस्थ शिशु के भी उस भाग पर बुरा प्रभाव पड़ सकता है — इसलिए चोट और प्रकोप से बचना चाहिए।",
-    "section_tag": [
-      "high_risk"
-    ],
     "month": null,
     "tier": "A",
     "tier_reason": "माता को चोट या दोष-पीड़ा से गर्भ पर प्रभाव का सामान्य वर्णन।",
@@ -805,7 +830,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "Whichever part of the pregnant woman's body is afflicted by doshas or injury may affect the corresponding part of the fetus—avoid trauma and aggravation."
+    "english_summary": "Whichever part of the pregnant woman's body is afflicted by doshas or injury may affect the corresponding part of the fetus—avoid trauma and aggravation.",
+    "section_tags": [
+      "highrisk"
+    ]
   },
   {
     "id": "SU-SHA-3-18-m1",
@@ -815,9 +843,6 @@
     "samhita": "sushruta",
     "sanskrit": "तत्र प्रथमे मासि कललं जायते;",
     "hindi_summary": "पहले महीने में गर्भ तरल/जेली जैसे 'कलल' रूप में बनता है।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 1,
     "tier": "A",
     "tier_reason": "प्रथम मास के गर्भ-विकास का सामान्य वर्णन।",
@@ -825,7 +850,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the first month, the embryo forms as a soft, jelly-like Kalala."
+    "english_summary": "In the first month, the embryo forms as a soft, jelly-like Kalala.",
+    "section_tags": [
+      "fetus"
+    ]
   },
   {
     "id": "SU-SHA-3-18-m2",
@@ -835,16 +863,17 @@
     "samhita": "sushruta",
     "sanskrit": "द्वितीये शीतोष्मानिलैरभिप्रपच्यमानानां महाभूतानां सङ्घातो घनः सञ्जायते, यदि पिण्डः पुमान्, स्त्री चेत् पेशी, नपुंसकं चेदर्बुदमिति;",
     "hindi_summary": "दूसरे महीने में पंचमहाभूतों का संघात ठोस रूप लेता है। इसमें पिण्ड, पेशी और अर्बुद से लिंग-निर्धारण का मत दिया गया है।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 2,
     "tier": "C",
     "tier_reason": "द्वितीय मास के अंतर्गत लिंग-निर्धारण (पुमान्/स्त्री/नपुंसक) का वर्णन है।",
     "conflict_note": "",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "fetus"
+    ],
+    "ui_blocked": true
   },
   {
     "id": "SU-SHA-3-18-m3",
@@ -854,9 +883,6 @@
     "samhita": "sushruta",
     "sanskrit": "तृतीये हस्तपादशिरसां पञ्चपिण्डका निर्वर्तन्तेऽङ्गप्रत्यङ्गविभागश्च सूक्ष्मो भवति;",
     "hindi_summary": "तीसरे महीने में हाथ, पैर और सिर के पाँच उभार (पञ्चपिण्डका) बनते हैं और सूक्ष्म अंग-विभाग प्रारंभ होता है।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 3,
     "tier": "A",
     "tier_reason": "तृतीय मास के गर्भ-विकास का सामान्य वर्णन।",
@@ -864,7 +890,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the third month, five buds (for head, two arms, and two legs) appear and subtle differentiation of limbs begins."
+    "english_summary": "In the third month, five buds (for head, two arms, and two legs) appear and subtle differentiation of limbs begins.",
+    "section_tags": [
+      "fetus"
+    ]
   },
   {
     "id": "SU-SHA-3-18-m4",
@@ -874,10 +903,6 @@
     "samhita": "sushruta",
     "sanskrit": "चतुर्थे सर्वाङ्गप्रत्यङ्गविभागः प्रव्यक्तो भवति, गर्भहृदयप्रव्यक्तिभावाच्चेतनाधातुरभिव्यक्तो भवति, कस्मात्? तत्स्थानत्वात् |\nतस्माद्गर्भश्चतुर्थे मास्यभिप्रायमिन्द्रियार्थेषु करोति, द्विहृदयां च नारीं दौहृदिनीमाचक्षते |\nदौहृदविमाननात् कुब्जं कुणिं खञ्जं जडं वामनं विकृताक्षमनक्षं वा नारी सुतं जनयति, तस्मात् सा यद्यदिच्छेत्तत्तस्यै दापयेत्, लब्धदौहृदा हि वीर्यवन्तं चिरायुषं च पुत्रं जनयति",
     "hindi_summary": "चौथे महीने में सभी अंग स्पष्ट होने लगते हैं और हृदय के व्यक्त होने से चेतना प्रकट होती है। माता 'द्विहृदया' (दो हृदय वाली) कहलाती है और उसकी उचित इच्छाओं (दौहृद) की पूर्ति करना हितकर माना गया है।",
-    "section_tag": [
-      "fetus",
-      "psychology"
-    ],
     "month": 4,
     "tier": "A",
     "tier_reason": "चतुर्थ मास का विकास और दौहृद का सामान्य वर्णन (श्लोक के अंतिम भाग में लब्धदौहृदा से बलवान संतान का उल्लेख है)।",
@@ -885,7 +910,11 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the fourth month, all body parts become distinct and consciousness manifests with the fetal heart; the mother is called Dvihridaya (two-hearted), and fulfilling her wholesome cravings (Dauhrida) is beneficial."
+    "english_summary": "In the fourth month, all body parts become distinct and consciousness manifests with the fetal heart; the mother is called Dvihridaya (two-hearted), and fulfilling her wholesome cravings (Dauhrida) is beneficial.",
+    "section_tags": [
+      "fetus",
+      "psychology"
+    ]
   },
   {
     "id": "SU-SHA-3-19",
@@ -895,9 +924,6 @@
     "samhita": "sushruta",
     "sanskrit": "भवन्ति चात्र- इन्द्रियार्थांस्तु यान् यान् सा भोक्तुमिच्छति गर्भिणी । गर्भाबाधभयात्तांस्तान् भिषगाहृत्य दापयेत् ॥",
     "hindi_summary": "गर्भिणी जिन इंद्रिय-विषयों की इच्छा करे, गर्भ को कष्ट न हो इसलिए योग्य देखभाल के साथ उन्हें पूरा कराना चाहिए।",
-    "section_tag": [
-      "psychology"
-    ],
     "month": null,
     "tier": "A",
     "tier_reason": "दौहृद की पूर्ति और मानसिक संतोष का सामान्य नियम।",
@@ -905,7 +931,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "Whatever sensory objects the pregnant woman desires should be provided with proper care to avoid distress to the fetus."
+    "english_summary": "Whatever sensory objects the pregnant woman desires should be provided with proper care to avoid distress to the fetus.",
+    "section_tags": [
+      "psychology"
+    ]
   },
   {
     "id": "SU-SHA-3-20",
@@ -915,9 +944,6 @@
     "samhita": "sushruta",
     "sanskrit": "सा प्राप्तदौहृदा पुत्रं जनयेत गुणान्वितम् |\nअलब्धदौहृदा गर्भे लभेतात्मनि वा भयम्",
     "hindi_summary": "इच्छाएँ पूरी होने पर माता और गर्भ प्रसन्न व स्वस्थ रहते हैं, जबकि इच्छाओं के अधूरे रहने पर गर्भ या माता के स्वास्थ्य में संकट की आशंका मानी गई है।",
-    "section_tag": [
-      "psychology"
-    ],
     "month": null,
     "tier": "A",
     "tier_reason": "दौहृद पूर्ति के मानसिक व स्वास्थ्य प्रभाव का सामान्य वर्णन।",
@@ -925,7 +951,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "When wholesome cravings are fulfilled, mother and fetus stay happy and healthy; when unfulfilled, risk to the fetus or mother is feared."
+    "english_summary": "When wholesome cravings are fulfilled, mother and fetus stay happy and healthy; when unfulfilled, risk to the fetus or mother is feared.",
+    "section_tags": [
+      "psychology"
+    ]
   },
   {
     "id": "SU-SHA-3-30-m5",
@@ -935,9 +964,6 @@
     "samhita": "sushruta",
     "sanskrit": "पञ्चमे मनः प्रतिबुद्धतरं भवति,",
     "hindi_summary": "पाँचवें महीने में गर्भ का मन अधिक जागृत होता है।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 5,
     "tier": "A",
     "tier_reason": "पंचम मास के गर्भ-विकास का सामान्य वर्णन।",
@@ -945,7 +971,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the fifth month, the fetal mind becomes more awakened."
+    "english_summary": "In the fifth month, the fetal mind becomes more awakened.",
+    "section_tags": [
+      "fetus"
+    ]
   },
   {
     "id": "SU-SHA-3-30-m6",
@@ -955,9 +984,6 @@
     "samhita": "sushruta",
     "sanskrit": "षष्ठे बुद्धिः,",
     "hindi_summary": "छठे महीने में गर्भ में बुद्धि का विकास प्रकट होता है।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 6,
     "tier": "A",
     "tier_reason": "षष्ठ मास के गर्भ-विकास का सामान्य वर्णन।",
@@ -965,7 +991,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the sixth month, fetal intellect (Buddhi) develops."
+    "english_summary": "In the sixth month, fetal intellect (Buddhi) develops.",
+    "section_tags": [
+      "fetus"
+    ]
   },
   {
     "id": "SU-SHA-3-30-m7",
@@ -975,9 +1004,6 @@
     "samhita": "sushruta",
     "sanskrit": "सप्तमे सर्वाङ्गप्रत्यङ्गविभागः प्रव्यक्ततरः;",
     "hindi_summary": "सातवें महीने में शरीर के सभी छोटे-बड़े अंग और भी अधिक स्पष्ट हो जाते हैं।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 7,
     "tier": "A",
     "tier_reason": "सप्तम मास के गर्भ-विकास का सामान्य वर्णन।",
@@ -985,7 +1011,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the seventh month, all major and minor limbs become even more clearly differentiated."
+    "english_summary": "In the seventh month, all major and minor limbs become even more clearly differentiated.",
+    "section_tags": [
+      "fetus"
+    ]
   },
   {
     "id": "SU-SHA-3-30-m8",
@@ -994,17 +1023,22 @@
     "shloka_no_niimh": "30",
     "samhita": "sushruta",
     "sanskrit": "अष्टमेऽस्थिरीभवत्योजः , तत्र जातश्चेन्न जीवेन्निरोजस्त्वान्नैरृतभागत्वाच्च , ततो बलिं मांसौदनमस्मै दापयेत्;",
-    "hindi_summary": "आठवें महीने में ओज अस्थिर रहता है। श्लोक में नैरृत भाग और बलि (मांसौदन) देने का अनुष्ठान भी कहा गया है।",
-    "section_tag": [
-      "fetus"
-    ],
+    "hindi_summary": "आठवें महीने में ओज अस्थिर रहता है; इसलिए इस माह में विशेष देखभाल और सावधानी रखनी चाहिए।",
     "month": 8,
-    "tier": "C",
+    "tier": "A",
     "tier_reason": "इसमें नैरृत भाग तथा बलि (मांसौदन) देने का अनुष्ठान वर्णित है।",
     "conflict_note": "शास्त्रीय मान्यता; आधुनिक मत भिन्न",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "fetus"
+    ],
+    "ui_blocked": false,
+    "display_mode": "summary_only",
+    "english_summary": "In the eighth month ojas is unsteady; hence special care and caution are advised this month.",
+    "reference_label_hi": "सुश्रुत संहिता शारीर 3/30 (श्लोक का केवल सुरक्षित अंश, सार रूप में)",
+    "reference_label_en": "Sushruta Samhita Sharira 3/30 (safe summary excerpt only)"
   },
   {
     "id": "SU-SHA-3-30-m9",
@@ -1014,9 +1048,6 @@
     "samhita": "sushruta",
     "sanskrit": "नवमदशमैकादशद्वादशानामन्यतमस्मिञ्जायते, अतोऽन्यथा विकारी भवति",
     "hindi_summary": "श्लोक के अनुसार नौवें, दसवें, ग्यारहवें या बारहवें महीने में जन्म होता है और इससे भिन्न समय में विकार की आशंका कही गई है।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": 9,
     "tier": "A",
     "tier_reason": "प्रसव काल संबंधी सामान्य शास्त्रीय वर्णन।",
@@ -1024,7 +1055,13 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "Classically, birth occurs between the ninth and twelfth months; delivery outside this window is considered prone to complications."
+    "english_summary": "Classically, birth occurs between the ninth and twelfth months; delivery outside this window is considered prone to complications.",
+    "section_tags": [
+      "fetus"
+    ],
+    "ui_blocked": false,
+    "conflict_note_hi": "आधुनिक प्रसूति में प्रसव की संभावित तिथि (EDD) अंतिम मासिक धर्म से लगभग 40 सप्ताह मानी जाती है। प्रसव के समय के बारे में अपने चिकित्सक से परामर्श लें।",
+    "conflict_note_en": "In modern obstetrics the expected date of delivery (EDD) is about 40 weeks from the last menstrual period. Please consult your doctor about the timing of delivery."
   },
   {
     "id": "SU-SHA-3-32",
@@ -1034,9 +1071,6 @@
     "samhita": "sushruta",
     "sanskrit": "गर्भस्य खलु सम्भवतः पूर्वं शिरः सम्भवतीत्याह शौनकः, शिरोमूलत्वात् प्रधानेन्द्रियाणां; हृदयमिति कृतवीर्यो, बुद्धेर्मनसश्च स्थानत्वात्; नाभिरिति पाराशर्यः, ततो हि वर्धते देहो देहिनः; पाणिपादमिति मार्कण्डेयः, तन्मूलत्वाच्चेष्टाया गर्भस्य; मध्यशरीरमिति सुभूतिर्गौतमः, तन्निबद्धत्वात् सर्वगात्रसम्भवस्य |\nतत्तु न सम्यक्, सर्वाण्यङ्गप्रत्यङ्गानि युगपत् सम्भवन्तीत्याह धन्वन्तरिः, गर्भस्य सूक्ष्मत्वान्नोपलभ्यन्ते वंशाङ्कुरवच्चूतफलवच्च; तद्यथा- चूतफले परिपक्वे केशरमांसास्थिमज्जानः पृथक् पृथग्दृश्यन्ते कालप्रकर्षात्, तान्येव तरुणे नोपलभ्यन्ते सूक्ष्मत्वात्; तेषां सूक्ष्माणां केशरादीनां कालः प्रव्यक्ततां करोति; एतेनैव वंशाङ्कुरोऽपि व्याख्यातः |\nएवं गर्भस्य तारुण्ये सर्वेष्वङ्गप्रत्यङ्गेषु सत्स्वपि सौक्ष्म्यादनुपलब्धिः, तान्येव कालप्रकर्षात् प्रव्यक्तानि भवन्ति",
     "hindi_summary": "गर्भ में कौन-सा अंग सबसे पहले बनता है इस पर विभिन्न आचार्यों के मत हैं, पर धन्वंतरि का सिद्धांत है कि सभी अंग सूक्ष्म रूप से एक साथ उत्पन्न होते हैं और समय के साथ स्पष्ट दिखाई देते हैं (जैसे आम के फल में गुठली आदि)।",
-    "section_tag": [
-      "fetus"
-    ],
     "month": null,
     "tier": "A",
     "tier_reason": "गर्भ के अंग-विकास का दार्शनिक/शारीरिक शास्त्रीय सिद्धांत।",
@@ -1044,7 +1078,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "While sages debated which organ forms first, Dhanvantari concluded that all organs form simultaneously in subtle form and become visible over time (like parts inside a ripening mango)."
+    "english_summary": "While sages debated which organ forms first, Dhanvantari concluded that all organs form simultaneously in subtle form and become visible over time (like parts inside a ripening mango).",
+    "section_tags": [
+      "fetus"
+    ]
   },
   {
     "id": "SU-SHA-10-3-a",
@@ -1054,17 +1091,18 @@
     "samhita": "sushruta",
     "sanskrit": "गर्भिणी प्रथमदिवसात् प्रभृति नित्यं प्रहृष्टा शुच्यलङ्कृता शुक्लवसना शान्तिमङ्गलदेवताब्राह्मणगुरुपरा च भवेत्, मलिनविकृतहीनगात्राणि न स्पृशेत्, दुर्गन्धदुर्दर्शनानि परिहरेत्, उद्वेजनीयाश्च कथाः, शुष्कं पर्युषितं कुथितं क्लिन्नं चान्नं नोपभुञ्जीत, बहिर्निष्क्रमणं शून्यागारचैत्यश्मशानवृक्षाश्रयान् क्रोधमयशस्करांश्च भावानुच्चैर्भाष्यादिकं च परिहरेद्यानि च गर्भं व्यापादयन्ति,",
     "hindi_summary": "गर्भिणी के लिए शुभ वस्त्र, शांति-मंगल, देवता-ब्राह्मण-गुरु परायणता तथा सूने घर, चैत्य, श्मशान, वृक्ष आदि से जुड़े पारंपरिक/धार्मिक आचरण के नियम बताए गए हैं।",
-    "section_tag": [
-      "dos_donts",
-      "psychology"
-    ],
     "month": null,
     "tier": "C",
     "tier_reason": "इसमें देवता-ब्राह्मण पूजन, शांतिमंगल और चैत्य/श्मशान परिहार जैसे धार्मिक-अनुष्ठानिक आचरण वर्णित हैं।",
     "conflict_note": "",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "dos_donts",
+      "psychology"
+    ],
+    "ui_blocked": true
   },
   {
     "id": "SU-SHA-10-3-b",
@@ -1073,12 +1111,7 @@
     "shloka_no_niimh": "3",
     "samhita": "sushruta",
     "sanskrit": "न चाभीक्ष्णं तैलाभ्यङ्गोत्सादनादीनि सेवेत, न चायासयेच्छरीरं, पूर्वोक्तानि च परिहरेत्, शयनासनं मृद्वास्तरणं नात्युच्चमपाश्रयोपेतमसम्बाधं च विदध्यात्, हृद्यं द्रवमधुरप्रायं स्निग्धं दीपनीयसंस्कृतं च भोजनं भोजयेत्, सामान्यमेतदाप्रसवात्",
-    "hindi_summary": "गर्भिणी को अधिक परिश्रम या बार-बार तेज़ मालिश से बचना चाहिए; बिस्तर और आसन कोमल, न बहुत ऊँचा और सहारे वाला होना चाहिए। प्रसव तक मन के अनुकूल, तरल, मधुर, स्निग्ध और हल्का पाचक भोजन लेना चाहिए।",
-    "section_tag": [
-      "dos_donts",
-      "ahara",
-      "vihara"
-    ],
+    "hindi_summary": "गर्भिणी को अधिक परिश्रम से बचना चाहिए; बिस्तर और आसन कोमल, न बहुत ऊँचा और सहारे वाला होना चाहिए। प्रसव तक मन के अनुकूल, तरल, मधुर, स्निग्ध और हल्का पाचक भोजन लेना चाहिए।",
     "month": null,
     "tier": "A",
     "tier_reason": "प्रसव तक गर्भिणी के सामान्य आहार, शयन-आसन और विश्राम का वर्णन।",
@@ -1086,7 +1119,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "Avoid overexertion and frequent vigorous massage; use a soft, comfortable, low bed with back support, and eat pleasant, liquid, sweet, unctuous, and easily digestible food until delivery."
+    "english_summary": "A pregnant woman should avoid overexertion; use a soft, comfortable, low bed with back support, and take pleasant, liquid, sweet, unctuous, and easily digestible food until delivery.",
+    "section_tags": [
+      "dos_donts"
+    ]
   },
   {
     "id": "SU-SHA-10-4-m1_3",
@@ -1096,10 +1132,6 @@
     "samhita": "sushruta",
     "sanskrit": "विशेषतस्तु गर्भिणी प्रथमद्वितीयतृतीयमासेषु मधुरशीतद्रवप्रायमाहारमुपसेवेत; विशेषतस्तु तृतीये षष्टिकौदनं पयसा भोजयेत्,",
     "hindi_summary": "पहले, दूसरे और तीसरे महीने में गर्भिणी को विशेष रूप से मधुर, शीतल और तरल आहार लेना चाहिए; तीसरे महीने में साठी चावल दूध के साथ लेना बताया गया है।",
-    "section_tag": [
-      "masanumasika",
-      "dos_donts"
-    ],
     "month": 1,
     "tier": "A",
     "tier_reason": "प्रथम तीन महीनों का सामान्य आहार (मधुर-शीत-द्रव एवं षष्टिक-दुग्ध)।",
@@ -1107,7 +1139,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "During the first three months, favor sweet, cooling, and liquid foods; in the third month, Shashtika rice with milk is advised."
+    "english_summary": "During the first three months, favor sweet, cooling, and liquid foods; in the third month, Shashtika rice with milk is advised.",
+    "section_tags": [
+      "dos_donts"
+    ]
   },
   {
     "id": "SU-SHA-10-4-m4",
@@ -1117,10 +1152,6 @@
     "samhita": "sushruta",
     "sanskrit": "चतुर्थे दध्ना, पञ्चमे पयसा, षष्ठे सर्पिषेत्येके; चतुर्थे पयोनवनीतसंसृष्टमाहारयेज्जाङ्गलमांससहितं हृद्यमन्नं च भोजयेत्,",
     "hindi_summary": "चौथे महीने में दही या दूध-मक्खन मिला हुआ मन के अनुकूल, पौष्टिक भोजन लेने का वर्णन है।",
-    "section_tag": [
-      "masanumasika",
-      "dos_donts"
-    ],
     "month": 4,
     "tier": "A",
     "tier_reason": "चतुर्थ मास का सामान्य आहार।",
@@ -1128,7 +1159,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the fourth month, pleasant, nourishing food with curd or milk and fresh butter is described."
+    "english_summary": "In the fourth month, pleasant, nourishing food with curd or milk and fresh butter is described.",
+    "section_tags": [
+      "dos_donts"
+    ]
   },
   {
     "id": "SU-SHA-10-4-m5",
@@ -1138,10 +1172,6 @@
     "samhita": "sushruta",
     "sanskrit": "पञ्चमे क्षीरसर्पिःसंसृष्टं ,",
     "hindi_summary": "पाँचवें महीने में दूध और घी (क्षीर-सर्पि) से युक्त आहार लेने का निर्देश है।",
-    "section_tag": [
-      "masanumasika",
-      "dos_donts"
-    ],
     "month": 5,
     "tier": "A",
     "tier_reason": "पंचम मास का सामान्य आहार (क्षीर-सर्पि)।",
@@ -1149,7 +1179,10 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "In the fifth month, food enriched with milk and ghee (Ksheera-Sarpi) is advised."
+    "english_summary": "In the fifth month, food enriched with milk and ghee (Ksheera-Sarpi) is advised.",
+    "section_tags": [
+      "dos_donts"
+    ]
   },
   {
     "id": "SU-SHA-10-4-m6",
@@ -1159,16 +1192,17 @@
     "samhita": "sushruta",
     "sanskrit": "षष्ठे श्वदंष्ट्रासिद्धस्य सर्पिषो मात्रां पाययेद् यवागूं वा,",
     "hindi_summary": "छठे महीने में गोक्षुर (श्वदंष्ट्रा) से सिद्ध घृत या यवागू (चिकित्सक से पूछकर) लेने का निर्देश है।",
-    "section_tag": [
-      "masanumasika"
-    ],
     "month": 6,
     "tier": "B",
     "tier_reason": "इसमें गोक्षुर (श्वदंष्ट्रा) औषधि से सिद्ध घृत का नुस्ख़ा है।",
     "conflict_note": "",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "dos_donts"
+    ],
+    "ui_blocked": true
   },
   {
     "id": "SU-SHA-10-4-m7",
@@ -1178,16 +1212,17 @@
     "samhita": "sushruta",
     "sanskrit": "सप्तमे सर्पिः पृथक्पर्ण्यादिसिद्धम्, एवमाप्यायते गर्भः;",
     "hindi_summary": "सातवें महीने में पृथक्पर्ण्यादि औषधीय गण से सिद्ध घृत (चिकित्सक की देखरेख में) लेने से गर्भ पुष्ट होता है।",
-    "section_tag": [
-      "masanumasika"
-    ],
     "month": 7,
     "tier": "B",
     "tier_reason": "इसमें पृथक्पर्ण्यादि औषधियों से सिद्ध घृत का नुस्ख़ा है।",
     "conflict_note": "",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "dos_donts"
+    ],
+    "ui_blocked": true
   },
   {
     "id": "SU-SHA-10-4-m8",
@@ -1197,16 +1232,17 @@
     "samhita": "sushruta",
     "sanskrit": "अष्टमे बदरोदकेन बलातिबलाशतपुष्पापललपयोदधिमस्तुतैललवणमदनफलमधुघृतमिश्रेणास्थापयेत् पुराणपुरीषशुद्ध्यर्थमनुलोमनार्थं च वायोः, ततः पयोमधुरकषायसिद्धेन तैलेनानुवासयेत्, अनुलोमे हि वायौ सुखं प्रसूयते निरुपद्रवा च भवति,",
     "hindi_summary": "आठवें महीने में चिकित्सक द्वारा पुराने मल की शुद्धि और वात के अनुलोमन हेतु आस्थापन बस्ति और मधुर कषाय से सिद्ध तैल की अनुवासन बस्ति का विधान बताया गया है।",
-    "section_tag": [
-      "masanumasika"
-    ],
     "month": 8,
     "tier": "B",
     "tier_reason": "इसमें आस्थापन और अनुवासन बस्ति की चिकित्सकीय प्रक्रिया तथा औषधीय मिश्रण है।",
     "conflict_note": "",
     "text_verified": false,
     "summary_reviewed": false,
-    "expert_approved": false
+    "expert_approved": false,
+    "section_tags": [
+      "dos_donts"
+    ],
+    "ui_blocked": true
   },
   {
     "id": "SU-SHA-10-4-m9",
@@ -1216,10 +1252,6 @@
     "samhita": "sushruta",
     "sanskrit": "अत ऊर्ध्वं स्निग्धाभिर्यवागूभिर्जाङ्गलरसैश्चोपक्रमेदाप्रसवकालात्; एवमुपक्रान्ता स्निग्धा बलवती सुखमनुपद्रवा प्रसूयते",
     "hindi_summary": "आठवें महीने के बाद प्रसव काल तक स्निग्ध यवागू और पौष्टिक रस के आहार से गर्भिणी बलवान रहती है और प्रसव बिना उपद्रव के सुखपूर्वक होता है।",
-    "section_tag": [
-      "masanumasika",
-      "dos_donts"
-    ],
     "month": 9,
     "tier": "A",
     "tier_reason": "नवम मास तक स्निग्ध यवागू आदि का सामान्य आहार।",
@@ -1227,6 +1259,296 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "After the eighth month until delivery, unctuous gruels (Yavagu) and nourishing broths keep the mother strong for an uncomplicated birth."
+    "english_summary": "After the eighth month until delivery, unctuous gruels (Yavagu) and nourishing broths keep the mother strong for an uncomplicated birth.",
+    "section_tags": [
+      "dos_donts"
+    ]
+  },
+  {
+    "id": "CH-SHA-6-23",
+    "samhita": "charaka",
+    "sthana": "शारीर",
+    "adhyaya": 6,
+    "verse": "23",
+    "section_tags": [
+      "faq"
+    ],
+    "month": 6,
+    "tier": "A",
+    "text_verified": true,
+    "summary_reviewed": false,
+    "sanskrit": "व्यपगतपिपासाबुभुक्षस्तु खलु गर्भः परतन्त्रवृत्तिर्मातरमाश्रित्य वर्तयत्युपस्नेहोपस्वेदाभ्यां गर्भाशये सदसद्भूताङ्गावयवः, तदनन्तरं ह्यस्य कश्चिल्लोमकूपायनैरुपस्नेहः कश्चिन्नाभिनाड्ययनैः|\nनाभ्यां ह्यस्य नाडी प्रसक्ता, नाड्यां चापरा, अपरा चास्य मातुः प्रसक्ता हृदये, मातृहृदयं ह्यस्य तामपरामभिसम्प्लवते सिराभिः स्यन्दमानाभिः; स तस्य रसो बलवर्णकरः सम्पद्यते, स च सर्वरसवानाहारः|\nस्त्रिया ह्यापन्नगर्भायास्त्रिधा रसः प्रतिपद्यते- स्वशरीरपुष्टये, स्तन्याय, गर्भवृद्धये च|\nस तेनाहारेणोपष्टब्धः (परतन्त्रवृत्तिर्मातरमाश्रित्य) वर्तयत्यन्तर्गतः||२३||",
+    "hindi_summary": "गर्भ भूख-प्यास से रहित होकर माता पर निर्भर रहता हुआ गर्भाशय में रहता है। उसकी नाभि में नाड़ी जुड़ी होती है, नाड़ी से अपरा, और अपरा माता के हृदय से जुड़ी होती है; माता के हृदय का रस सिराओं से बहकर अपरा में पहुँचता है और बल व वर्ण देने वाला आहार बनता है। गर्भवती स्त्री का आहार-रस तीन भागों में बँटता है: अपने शरीर के पोषण के लिए, स्तन्य (दूध) के लिए और गर्भ की वृद्धि के लिए।",
+    "english_summary": "The fetus, free of hunger and thirst and dependent on the mother, stays in the womb. The umbilical cord is attached to its navel, the placenta to the cord, and the placenta to the mother's heart; the mother's essence flows through vessels to the placenta and becomes the nourishment that gives strength and complexion. In a pregnant woman the nutrient essence is divided in three: for her own body, for lactation, and for the growth of the fetus.",
+    "source": "NIIMH e-Samhita (user-verified)",
+    "ui_blocked": false
+  },
+  {
+    "id": "CH-SHA-8-36",
+    "samhita": "charaka",
+    "sthana": "शारीर",
+    "adhyaya": 8,
+    "verse": "36",
+    "section_tags": [
+      "faq"
+    ],
+    "month": null,
+    "tier": "A",
+    "text_verified": true,
+    "summary_reviewed": false,
+    "sanskrit": "तस्यास्तु खल्विमानि लिङ्गानि प्रजननकालमभितो भवन्ति; तद्यथा- क्लमो गात्राणां, ग्लानिराननस्य, अक्ष्णोः शैथिल्यं, विमुक्तबन्धनत्वमिव वक्षसः, कुक्षेरवस्रंसनम्, अधोगुरुत्वं, वङ्क्षणबस्तिकटीकुक्षिपार्श्वपृष्ठनिस्तोदः, योनेः प्रस्रवणम्, अनन्नाभिलाषश्चेति; ततोऽनन्तरमावीनां प्रादुर्भावः, प्रसेकश्च गर्भोदकस्य||३६||",
+    "hindi_summary": "प्रसव-काल के निकट ये लक्षण होते हैं: शरीर में थकान, मुख पर ग्लानि, आँखों में शिथिलता, छाती का बंधन-मुक्त जैसा (हल्का) लगना, पेट का नीचे की ओर सरकना, नीचे भारीपन, कमर, पेड़ू, पेट, पार्श्व और पीठ में चुभने जैसी पीड़ा, योनि से स्राव, भोजन की इच्छा न होना; इसके बाद प्रसव-वेदना (आवी) का आरंभ और गर्भोदक (पानी) का निकलना।",
+    "english_summary": "Near the time of delivery these signs appear: fatigue of the limbs, languor of the face, laxity of the eyes, a feeling as if the chest is released from a bond, descent of the abdomen, heaviness below, pricking pain in the groin, pelvis, waist, abdomen, sides and back, vaginal discharge, loss of appetite; thereafter labour pains begin and the amniotic fluid is discharged.",
+    "source": "NIIMH e-Samhita (user-verified)",
+    "ui_blocked": false,
+    "safety_note_hi": "ये लक्षण प्रसव की संभावित तिथि से पहले दिखें, या रक्त/पानी का स्राव हो, तो तुरंत अस्पताल/चिकित्सक से संपर्क करें।",
+    "safety_note_en": "If these signs appear before your expected delivery date, or if there is bleeding or watery discharge, contact a hospital/physician immediately."
+  },
+  {
+    "id": "CH-SHA-8-38",
+    "samhita": "charaka",
+    "sthana": "शारीर",
+    "adhyaya": 8,
+    "verse": "38",
+    "section_tags": [
+      "faq"
+    ],
+    "month": null,
+    "tier": "B",
+    "text_verified": false,
+    "summary_reviewed": false,
+    "sanskrit": "",
+    "hindi_summary": "",
+    "english_summary": "",
+    "source": "FAQ docx",
+    "ui_blocked": true
+  },
+  {
+    "id": "SU-SHA-10-8",
+    "samhita": "sushruta",
+    "sthana": "शारीर",
+    "adhyaya": 10,
+    "verse": "8",
+    "section_tags": [
+      "faq"
+    ],
+    "month": null,
+    "tier": "B",
+    "text_verified": false,
+    "summary_reviewed": false,
+    "sanskrit": "",
+    "hindi_summary": "",
+    "english_summary": "",
+    "source": "FAQ docx",
+    "ui_blocked": true
+  },
+  {
+    "id": "CH-SHA-8-39",
+    "samhita": "charaka",
+    "sthana": "शारीर",
+    "adhyaya": 8,
+    "verse": "39",
+    "section_tags": [
+      "faq"
+    ],
+    "month": null,
+    "tier": "B",
+    "text_verified": false,
+    "summary_reviewed": false,
+    "sanskrit": "",
+    "hindi_summary": "",
+    "english_summary": "",
+    "source": "FAQ docx",
+    "ui_blocked": true
+  },
+  {
+    "id": "SU-SHA-10-9",
+    "samhita": "sushruta",
+    "sthana": "शारीर",
+    "adhyaya": 10,
+    "verse": "9",
+    "section_tags": [
+      "faq"
+    ],
+    "month": null,
+    "tier": "B",
+    "text_verified": false,
+    "summary_reviewed": false,
+    "sanskrit": "",
+    "hindi_summary": "",
+    "english_summary": "",
+    "source": "FAQ docx",
+    "ui_blocked": true
+  },
+  {
+    "id": "CH-SHA-8-41",
+    "samhita": "charaka",
+    "sthana": "शारीर",
+    "adhyaya": 8,
+    "verse": "41",
+    "section_tags": [
+      "faq"
+    ],
+    "month": null,
+    "tier": "B",
+    "text_verified": false,
+    "summary_reviewed": false,
+    "sanskrit": "",
+    "hindi_summary": "",
+    "english_summary": "",
+    "source": "FAQ docx",
+    "ui_blocked": true
+  },
+  {
+    "id": "SU-SHA-10-11",
+    "samhita": "sushruta",
+    "sthana": "शारीर",
+    "adhyaya": 10,
+    "verse": "11",
+    "section_tags": [
+      "faq"
+    ],
+    "month": null,
+    "tier": "B",
+    "text_verified": false,
+    "summary_reviewed": false,
+    "sanskrit": "",
+    "hindi_summary": "",
+    "english_summary": "",
+    "source": "FAQ docx",
+    "ui_blocked": true
+  },
+  {
+    "id": "CH-SHA-8-42",
+    "samhita": "charaka",
+    "sthana": "शारीर",
+    "adhyaya": 8,
+    "verse": "42",
+    "section_tags": [
+      "faq"
+    ],
+    "month": null,
+    "tier": "B",
+    "text_verified": false,
+    "summary_reviewed": false,
+    "sanskrit": "",
+    "hindi_summary": "",
+    "english_summary": "",
+    "source": "FAQ docx",
+    "ui_blocked": true
+  },
+  {
+    "id": "SU-SHA-10-12",
+    "samhita": "sushruta",
+    "sthana": "शारीर",
+    "adhyaya": 10,
+    "verse": "12",
+    "section_tags": [
+      "faq"
+    ],
+    "month": null,
+    "tier": "B",
+    "text_verified": false,
+    "summary_reviewed": false,
+    "sanskrit": "",
+    "hindi_summary": "",
+    "english_summary": "",
+    "source": "FAQ docx",
+    "ui_blocked": true
+  },
+  {
+    "id": "CH-SHA-8-43",
+    "samhita": "charaka",
+    "sthana": "शारीर",
+    "adhyaya": 8,
+    "verse": "43",
+    "section_tags": [
+      "faq"
+    ],
+    "month": null,
+    "tier": "B",
+    "text_verified": false,
+    "summary_reviewed": false,
+    "sanskrit": "",
+    "hindi_summary": "",
+    "english_summary": "",
+    "source": "FAQ docx",
+    "ui_blocked": true
+  },
+  {
+    "id": "CH-SHA-8-44",
+    "samhita": "charaka",
+    "sthana": "शारीर",
+    "adhyaya": 8,
+    "verse": "44",
+    "section_tags": [
+      "faq"
+    ],
+    "month": null,
+    "tier": "B",
+    "text_verified": false,
+    "summary_reviewed": false,
+    "sanskrit": "",
+    "hindi_summary": "",
+    "english_summary": "",
+    "source": "FAQ docx",
+    "ui_blocked": true
+  },
+  {
+    "id": "CH-SHA-8-45",
+    "samhita": "charaka",
+    "sthana": "शारीर",
+    "adhyaya": 8,
+    "verse": "45",
+    "section_tags": [
+      "faq"
+    ],
+    "month": null,
+    "tier": "B",
+    "text_verified": false,
+    "summary_reviewed": false,
+    "sanskrit": "",
+    "hindi_summary": "",
+    "english_summary": "",
+    "source": "FAQ docx",
+    "ui_blocked": true
+  },
+  {
+    "id": "CH-SHA-8-46",
+    "samhita": "charaka",
+    "sthana": "शारीर",
+    "adhyaya": 8,
+    "verse": "46",
+    "section_tags": [
+      "faq"
+    ],
+    "month": null,
+    "tier": "B",
+    "text_verified": false,
+    "summary_reviewed": false,
+    "sanskrit": "",
+    "hindi_summary": "",
+    "english_summary": "",
+    "source": "FAQ docx",
+    "ui_blocked": true
+  },
+  {
+    "id": "SU-SHA-10-15",
+    "samhita": "sushruta",
+    "sthana": "शारीर",
+    "adhyaya": 10,
+    "verse": "15",
+    "section_tags": [
+      "faq"
+    ],
+    "month": null,
+    "tier": "B",
+    "text_verified": false,
+    "summary_reviewed": false,
+    "sanskrit": "",
+    "hindi_summary": "",
+    "english_summary": "",
+    "source": "FAQ docx",
+    "ui_blocked": true
   }
 ]

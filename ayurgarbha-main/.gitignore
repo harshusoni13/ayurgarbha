@@ -36,3 +36,10 @@ build/
 
 *.key
 .vercel
+
+# Raw Reference & Input Files (do not commit)
+*.docx
+*.pdf
+round5_inputs/
+*.mp3
+!frontend/assets/audio/om-chant.mp3

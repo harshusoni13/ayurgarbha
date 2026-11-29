@@ -51,7 +51,7 @@
       consentPoints: [
         "आपका सारा व्यक्तिगत डेटा (नाम, आयु, LMP, माह) केवल इसी फ़ोन के ब्राउज़र (localStorage) में सुरक्षित रहेगा।",
         "जब आप कोई प्रश्न पूछेंगी, तो केवल पूछे गए सवाल का पाठ सर्वर पर जाएगा (नाम, आयु या LMP कभी नहीं जाएँगे)।",
-        "यह ऐप केवल शैक्षिक एवं स्वास्थ्य संवर्धन मार्गदर्शन है — यह चिकित्सा सलाह या निदान नहीं है।"
+        "यह ऐप केवल जानकारी, शैक्षिक एवं स्वास्थ्य संवर्धन हेतु मार्गदर्शन है — यह चिकित्सा सलाह या निदान नहीं है।"
       ],
       consentAgree: "सहमत हूँ — मैंने उपरोक्त सभी बिंदु पढ़ और समझ लिए हैं।",
       consentNext: "आगे बढ़ें →",
@@ -60,23 +60,24 @@
       dpdpTitle: "🔒 DPDP Act 2023 (डेटा गोपनीयता)",
       dpdpText: "भारत के डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम 2023 के अनुरूप: आपका डेटा आपके डिवाइस पर ही रहता है और आप किसी भी समय 'मेरा डेटा मिटाएँ' से इसे स्थायी रूप से हटा सकती हैं।",
       medTitle: "⚕️ चिकित्सा अस्वीकरण (Medical Disclaimer)",
-      medText: "यहाँ दी गई जानकारी केवल सामान्य शैक्षिक मार्गदर्शन हेतु है। किसी भी औषधि, काढ़ा, बस्ति या आहार परिवर्तन से पूर्व योग्य आयुर्वेदिक/प्रसूति चिकित्सक से परामर्श अवश्य लें।",
+      medText: "यहाँ दी गई जानकारी सामान्य जानकारी, शैक्षिक मार्गदर्शन हेतु है। किसी भी औषधि, उपचार, काढ़ा, बस्ति या आहार परिवर्तन से पूर्व योग्य आयुर्वेदिक/प्रसूति चिकित्सक से परामर्श अवश्य लें।",
       emgTitle: "🚨 आपातकालीन सेवा — 108",
       emgText: "योनि से रक्तस्राव, पानी छूटना, तेज़ सिरदर्द, धुँधला दिखना, दौरे या शिशु की हलचल कम होने पर बिना देरी किए 108 पर कॉल करें या तुरंत अस्पताल जाएँ।",
       actsNext: "समझ लिया, आगे बढ़ें →",
       formTitle: "गर्भिणी विवरण फ़ॉर्म",
       formDesc: "आपका डेटा केवल इसी फ़ोन में सेव होगा। कृपया अपनी जानकारी भरें:",
-      nameLabel: "नाम (वैकल्पिक)",
+      nameLabel: "नाम",
       namePh: "जैसे: प्रिया",
       ageLabel: "आयु (वर्ष) *",
       agePh: "जैसे: 26",
-      modeLmp: "LMP तिथि से गणना करें",
+      modeLmp: "गर्भकाल की गणना",
       modeMonth: "वर्तमान माह (1–9) चुनें",
-      lmpLabel: "अंतिम मासिक धर्म की तिथि (LMP) *",
+      lmpLabel: "अंतिम मासिक धर्म के प्रथम दिवस (LMP) *",
       monthLabel: "वर्तमान गर्भ माह (1–9) *",
       langLabel: "पसंदीदा भाषा (Language)",
       firstPregLabel: "क्या यह आपकी पहली गर्भावस्था है?",
-      yes: "हाँ (पहली गर्भावस्था)",
+      pregTestLabel: "क्या आपने प्रेगनेंसी टेस्ट किया?",
+      yes: "हाँ",
       no: "नहीं",
       calcTitle: "गणना परिणाम",
       calcWeeks: "गर्भ सप्ताह",
@@ -112,7 +113,7 @@
       consentPoints: [
         "All your personal data (name, age, LMP, month) stays strictly on this phone in localStorage.",
         "When you ask a question, only the question text goes to the server (never your name, age, or LMP).",
-        "This app provides educational & wellness guidance only — it is not medical advice."
+        "This app provides guidance for information, educational and health-promotion purposes only — it is not medical advice or diagnosis."
       ],
       consentAgree: "I Agree — I have read and understood the above points.",
       consentNext: "Continue →",
@@ -121,23 +122,24 @@
       dpdpTitle: "🔒 DPDP Act 2023 (Data Privacy)",
       dpdpText: "Aligned with India's Digital Personal Data Protection Act 2023: your records stay on your device, and you can permanently erase them anytime using 'Delete My Data'.",
       medTitle: "⚕️ Medical Disclaimer",
-      medText: "Information here is for educational & wellness support only. Always consult a qualified physician before taking any herb, formulation, or changing your diet.",
+      medText: "Information here is for general information and educational guidance only. Always consult a qualified physician before taking any medicine, treatment, herb, basti, or changing your diet.",
       emgTitle: "🚨 Emergency Helpline — 108",
       emgText: "In case of vaginal bleeding, fluid leak, severe headache, blurred vision, seizures, or reduced fetal movement, call 108 or go to the nearest hospital immediately.",
       actsNext: "Understood, Continue →",
       formTitle: "Maternal Details Form",
       formDesc: "Your details stay only on this device. Please fill in your information:",
-      nameLabel: "Name (Optional)",
+      nameLabel: "Name",
       namePh: "e.g. Priya",
       ageLabel: "Age (Years) *",
       agePh: "e.g. 26",
-      modeLmp: "Calculate from LMP Date",
+      modeLmp: "Gestational Age Calculation",
       modeMonth: "Select Current Month (1–9)",
-      lmpLabel: "Last Menstrual Period (LMP) *",
+      lmpLabel: "First Day of Last Menstrual Period (LMP) *",
       monthLabel: "Current Pregnancy Month (1–9) *",
       langLabel: "Preferred Language",
       firstPregLabel: "Is this your first pregnancy?",
-      yes: "Yes (First Pregnancy)",
+      pregTestLabel: "Have you taken a pregnancy test?",
+      yes: "Yes",
       no: "No",
       calcTitle: "Calculated Summary",
       calcWeeks: "Gestational Weeks",
@@ -170,11 +172,13 @@
     lang: localStorage.getItem("ayur_lang") || "hi",
     screen: "splash", // splash | consent | acts | form | home | section | ask | help
     activeSection: null,
-    lakshanaTab: "signs", // signs | opposite
-    dosTab: "monthly", // ahara | vihara | monthly
+    lakshanaTab: "sadyo", // sadyo | vyakta | abnormal
+    dosTab: "monthly", // ahara_vihara | monthly
     dosMonth: null,
     minorSym: "chhardi",
     fetusMonth: null,
+    faqMonth: "all",
+    faqQuery: "",
     highRiskSelected: [],
     epdsAnswers: {},
     epdsResult: null,
@@ -487,12 +491,21 @@
         </div>
       </div>
 
-      <div class="field">
-        <label>${E(t("firstPregLabel"))}</label>
-        <select id="f_first">
-          <option value="yes" ${saved.firstPregnancy !== false ? "selected" : ""}>${E(t("yes"))}</option>
-          <option value="no" ${saved.firstPregnancy === false ? "selected" : ""}>${E(t("no"))}</option>
-        </select>
+      <div class="grid g2">
+        <div class="field">
+          <label>${E(t("firstPregLabel"))}</label>
+          <select id="f_first">
+            <option value="yes" ${saved.firstPregnancy !== false ? "selected" : ""}>${E(t("yes"))}</option>
+            <option value="no" ${saved.firstPregnancy === false ? "selected" : ""}>${E(t("no"))}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>${E(t("pregTestLabel"))}</label>
+          <select id="f_preg_test">
+            <option value="yes" ${saved.pregnancyTest === "yes" ? "selected" : ""}>${E(t("yes"))}</option>
+            <option value="no" ${saved.pregnancyTest !== "yes" ? "selected" : ""}>${E(t("no"))}</option>
+          </select>
+        </div>
       </div>
 
       <div id="calcPreview" class="ok-card mt" ${calc ? "" : "hidden"}>
@@ -639,13 +652,16 @@
         ${petals.map((d, idx) => {
           const pm = idx + 1;
           const cls = pm < m ? "lp-petal bloomed" : pm === m ? "lp-petal current" : "lp-petal";
-          return `<path class="${cls}" d="${d}"/>`;
+          return `<path class="${cls}" d="${d}" style="cursor:pointer;" data-action="open-month-card" data-v="${pm}" title="${isHi ? `माह ${pm}` : `Month ${pm}`}"/>`;
         }).join("")}
         <circle cx="60" cy="64" r="7" fill="#fbbf24"/>
       </svg>
       <div>
         <b class="small">${isHi ? `कमल-प्रगति: ${m} / 9 माह खिले` : `Lotus Progress: ${m} / 9 Months Bloomed`}</b>
-        <p class="small muted mb0">${isHi ? "हर पूर्ण माह के साथ एक और पंखुड़ी खिलती है।" : "Each month blooms one more lotus petal."}</p>
+        <p class="small muted mb0">${isHi ? "माह की पंखुड़ी या अंक दबाकर उस माह का आहार-विहार देखें।" : "Tap a petal or month pill to view that month's regimen."}</p>
+        <div class="pillbar mt" style="margin-top:6px;">
+          ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((pm) => `<button type="button" class="pill ${pm === m ? "active" : ""}" style="padding:3px 9px;font-size:.78rem;" data-action="open-month-card" data-v="${pm}">${isHi ? `माह ${pm}` : `M${pm}`}</button>`).join("")}
+        </div>
       </div>
     </div>`;
   }
@@ -653,7 +669,7 @@
   function thisMonthCard(p) {
     const isHi = S.lang === "hi";
     const m = Math.max(1, Math.min(9, Number(p.month) || 1));
-    let recs = DB.getVerifiedRecords("masanumasika", m);
+    let recs = DB.getVerifiedRecords("dos_donts", m).filter((r) => Number(r.month) === m);
     if (!recs.length) recs = DB.getVerifiedRecords("fetus", m);
     const summary = recs.length
       ? (isHi ? recs[0].hindi_summary : (recs[0].english_summary || recs[0].hindi_summary))
@@ -707,18 +723,16 @@
 
   function getTodaysTip() {
     const isHi = S.lang === "hi";
-    const recs = DB.getVerifiedRecords(null, null);
-    if (!recs.length) {
+    const r = DB.getRecordById ? DB.getRecordById("SU-SHA-10-3-b") : null;
+    if (r && r.text_verified === true && r.ui_blocked !== true) {
       return {
-        text: isHi ? "संतुलित, ताज़ा आहार लें और मन को प्रसन्न रखें।" : "Eat fresh, balanced meals and keep your mind calm.",
-        ref: "AyurGarbha"
+        text: isHi ? "गर्भिणी को अधिक परिश्रम से बचना चाहिए।" : "A pregnant woman should avoid overexertion.",
+        ref: `${formatSamhita(r.samhita)} · ${formatSthana(r.sthana)} 10/3 (${r.id})`
       };
     }
-    const dayIdx = Math.floor(Date.now() / 86400000) % recs.length;
-    const r = recs[dayIdx];
     return {
-      text: isHi ? r.hindi_summary : (r.english_summary || r.hindi_summary),
-      ref: `${formatSamhita(r.samhita)} · ${formatSthana(r.sthana)} ${r.adhyaya}/${r.shloka_no_niimh} (${r.id})`
+      text: isHi ? "गर्भिणी को अधिक परिश्रम से बचना चाहिए।" : "A pregnant woman should avoid overexertion.",
+      ref: isHi ? "सुश्रुत संहिता · शारीर 10/3 (SU-SHA-10-3-b)" : "Sushruta Samhita · Sharira 10/3 (SU-SHA-10-3-b)"
     };
   }
 
@@ -741,9 +755,21 @@
     const weeksText = p.weeks != null ? `${p.weeks}w ${p.days || 0}d` : "—";
     const monthText = p.month ? (S.lang === "hi" ? `माह ${p.month}` : `Month ${p.month}`) : "—";
     const eddText = p.edd ? fmtDate(p.edd) : "—";
-    const sections = t("sections");
     const isHi = S.lang === "hi";
-    const waPhone = DB.getWaPhone ? DB.getWaPhone() : "";
+    const secCfg = window.SECTIONS || t("sections");
+    const descById = {};
+    (t("sections") || []).forEach((s) => { descById[s.id] = s.desc; });
+    const extraDesc = {
+      invest_immun: isHi ? "प्रसवपूर्व जाँचें, सोनोग्राफी व टीकाकरण सारणी" : "Antenatal tests, ultrasound & immunisation schedule",
+      faq: isHi ? "गर्भावस्था के 140 सत्यापित प्रश्नोत्तर व संदर्भ" : "140 bilingual pregnancy FAQs & Samhita references"
+    };
+    const sections = secCfg.map((sc) => ({
+      id: sc.id,
+      num: isHi ? `सेक्शन ${sc.num}` : `Section ${sc.num}`,
+      ic: sc.ic || sc.icon || "📖",
+      title: sc.name_hi ? (isHi ? sc.name_hi : sc.name_en) : sc.title,
+      desc: descById[sc.id] || extraDesc[sc.id] || ""
+    }));
 
     return `
     ${thisMonthCard(p)}
@@ -798,30 +824,6 @@
       </div>
     </div>
 
-    <div class="glass card mt" id="weeklyReminderCard">
-      <h3 class="mb0">🔔 ${isHi ? "साप्ताहिक मार्गदर्शन रिमाइंडर (Weekly Reminder)" : "Weekly Guidance Reminder"}</h3>
-      <p class="small muted mt mb0">${isHi
-        ? "अपने या परिवार के WhatsApp पर इस माह का सत्यापित आहार-विहार सार भेजें, या फ़ोन कैलेंडर में साप्ताहिक रिमाइंडर जोड़ें।"
-        : "Send this month's verified diet & lifestyle summary via WhatsApp, or add a weekly reminder to your phone calendar."}</p>
-
-      <div class="grid g2 mt">
-        <div>
-          <label for="waPhone">${isHi ? "10-अंकीय मोबाइल नंबर (वैकल्पिक)" : "10-Digit Mobile Number (Optional)"}</label>
-          <div class="row">
-            <input id="waPhone" type="tel" maxlength="10" value="${E(waPhone)}" placeholder="${isHi ? "जैसे: 9876543210" : "e.g. 9876543210"}" style="flex:1;" />
-            <button type="button" class="btn btn-ok btn-sm" data-action="open-wa">💬 ${isHi ? "WhatsApp पर भेजें" : "Send on WhatsApp"}</button>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;justify-content:flex-end;">
-          <button type="button" class="btn btn-ghost" data-action="download-ics">📅 ${isHi ? "कैलेंडर रिमाइंडर (.ics) डाउनलोड करें" : "Download Calendar Reminder (.ics)"}</button>
-        </div>
-      </div>
-
-      <p class="small muted mt mb0">🔒 ${isHi
-        ? "मोबाइल नंबर केवल आपके फ़ोन में सुरक्षित रहता है; अपने-आप हर सप्ताह संदेश भेजने वाला ऑटो-सिस्टम अगले चरण (WhatsApp Business API) में जुड़ेगा।"
-        : "Your mobile number stays only on your phone; automated weekly messaging will be added in the next stage (WhatsApp Business API)."}</p>
-    </div>
-
     <div class="emergency-108-strip" role="alert">
       <div>
         <b style="color:var(--crimson-d);">🚨 ${E(t("emgStripTitle"))}</b>
@@ -852,97 +854,149 @@
     return note;
   }
 
-  function renderRecordList(recs) {
+  function renderRecordList(recs, opts) {
     const isHi = S.lang === "hi";
-    if (!recs.length) {
+    const o = opts || {};
+    const safeRecs = (recs || []).filter((r) => r && r.tier === "A" && r.ui_blocked !== true);
+    if (!safeRecs.length) {
+      if (o.emptyMsg) {
+        return `<div class="placeholder-box"><p class="mb0">${E(o.emptyMsg)}</p></div>`;
+      }
       return `
       <div class="placeholder-box">
-        <p class="mb0">📜 <b>${isHi ? "संहिता-पाठ जुड़ रहा है" : "Samhita text is being added"}</b></p>
+        <p class="mb0">📜 <b>${isHi ? "संहिता-स्रोत उपलब्ध नहीं / सामान्य सलाह" : "Samhita source not available / General advice"}</b></p>
       </div>`;
     }
-    return recs.map((r) => {
-      const mainText = isHi ? (r.hindi_summary || "") : (r.english_summary || r.hindi_summary || "");
+    return safeRecs.map((r) => {
+      const mainText = r.id === "CH-SHA-8-24-a"
+        ? (isHi ? (r.summary_hi || r.hindi_summary || "") : (r.summary_en || r.english_summary || r.hindi_summary || ""))
+        : (isHi ? (r.hindi_summary || "") : (r.english_summary || r.hindi_summary || ""));
+      const appAdvice = r.id === "CH-SHA-8-24-a"
+        ? (isHi ? (r.app_advice_hi || "") : (r.app_advice_en || ""))
+        : "";
+      const bhavarthaText = r.bhavartha
+        ? (isHi ? r.bhavartha : (r.bhavartha_en || r.bhavartha))
+        : "";
       const commText = isHi ? (r.english_summary || "") : (r.hindi_summary || "");
       const commLabel = isHi ? "💬 English commentary" : "💬 हिंदी टिप्पणी";
       const shlokaLabel = isHi ? "📜 श्लोक देखें" : "📜 View Shloka";
-      const cNote = formatConflictNote(r.conflict_note);
+      const isSummaryOnly = r.display_mode === "summary_only";
+      const canShowShloka = !isSummaryOnly && r.text_verified === true && r.tier === "A" && r.ui_blocked !== true && Boolean(r.sanskrit);
+      const cNote = (isHi ? r.conflict_note_hi : (r.conflict_note_en || r.conflict_note_hi)) || formatConflictNote(r.conflict_note);
+      const sNote = isHi ? (r.safety_note_hi || "") : (r.safety_note_en || r.safety_note_hi || "");
+      const verseNo = r.shloka_no_niimh || r.verse || "";
+      const refLine = (isHi ? r.reference_label_hi : (r.reference_label_en || r.reference_label_hi))
+        || `${formatSamhita(r.samhita)} · ${formatSthana(r.sthana)} ${r.adhyaya || ""}/${verseNo}`;
+      const extraTag = o.cardBadgeById && o.cardBadgeById[r.id] ? o.cardBadgeById[r.id] : "";
+      const showUrgent = Boolean(o.showUrgentNote) && !mainText.includes("तुरंत चिकित्सीय जाँच आवश्यक है") && !appAdvice.includes("तुरंत चिकित्सीय जाँच आवश्यक है");
       return `
       <div class="shloka">
+        ${extraTag ? `<div class="mb0" style="margin-bottom:6px;"><span class="chip chip-ok">${E(extraTag)}</span></div>` : ""}
         <p class="mb0">${E(mainText)}</p>
+        ${bhavarthaText ? `<div class="bhavartha-box"><b>${isHi ? "आधुनिक भावार्थ:" : "Modern Interpretation:"}</b> ${E(bhavarthaText)}</div>` : ""}
+        ${appAdvice ? `<div class="app-advice-box">⚕️ ${E(isHi ? "ऐप की सलाह:" : "App Advice:")} ${E(appAdvice)}</div>` : ""}
+        ${sNote ? `<div class="app-advice-box">🚨 ${E(sNote)}</div>` : ""}
+        ${showUrgent ? `<div class="app-advice-box">⚕️ ${isHi ? "तुरंत चिकित्सीय जाँच आवश्यक है।" : "Prompt medical evaluation is essential."}</div>` : ""}
         <div class="row mt" style="gap:8px;">
-          ${r.sanskrit ? `<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-shloka">${shlokaLabel}</button>` : ""}
+          ${canShowShloka ? `<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-shloka">${shlokaLabel}</button>` : `<span class="chip small">${isHi ? "संदर्भ मात्र" : "Reference Only"}</span>`}
           ${commText ? `<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-commentary">${commLabel}</button>` : ""}
         </div>
-        ${r.sanskrit ? `<div class="shloka-body mt" aria-hidden="true"><div class="sa">${E(r.sanskrit)}</div></div>` : ""}
+        ${canShowShloka ? `<div class="shloka-body mt" aria-hidden="true"><div class="sa">${E(r.sanskrit)}</div></div>` : ""}
         ${commText ? `<div class="commentary-body mt small muted" hidden style="padding:8px 10px;background:var(--glass);border-radius:8px;border:1px solid var(--line);">${E(commText)}</div>` : ""}
-        ${cNote ? `<div class="mt"><span class="chip chip-warn">⚠️ ${E(cNote)}</span></div>` : ""}
-        <div class="ref">${E(formatSamhita(r.samhita))} · ${E(formatSthana(r.sthana))} ${E(r.adhyaya || "")}/${E(r.shloka_no_niimh || "")} · <code>${E(r.id)}</code></div>
+        ${cNote ? `<div class="warn-card mt mb0" style="padding:8px 12px;"><p class="small mb0">⚠️ ${E(cNote)} <b>${isHi ? "चिकित्सक से परामर्श लें।" : "Consult your physician."}</b></p></div>` : ""}
+        <div class="ref">${E(refLine)} · <code>${E(r.id)}</code></div>
       </div>`;
     }).join("");
   }
 
-  function renderVerifiedBlock(tag, month) {
+  function renderVerifiedBlock(tag, month, opts) {
     const recs = DB.getVerifiedRecords(tag, month);
-    return renderRecordList(recs);
+    return renderRecordList(recs, opts);
+  }
+
+  function renderSectionRecordsByTag(tag, opts) {
+    const all = DB.getRecords ? DB.getRecords() : [];
+    const recs = all.filter((r) => {
+      if (!r || r.tier !== "A" || r.ui_blocked === true) return false;
+      const tags = Array.isArray(r.section_tags) ? r.section_tags : (Array.isArray(r.section_tag) ? r.section_tag : []);
+      return tags.includes(tag);
+    });
+    return renderRecordList(recs, opts);
   }
 
   function sectionHeader(secId) {
     const isHi = S.lang === "hi";
+    const cfg = window.SECTIONS_API && window.SECTIONS_API.getSection ? window.SECTIONS_API.getSection(secId) : null;
     const sections = t("sections");
-    const sec = sections.find((s) => s.id === secId) || { ic: "📖", num: "", title: "", desc: "" };
+    const legacy = sections.find((s) => s.id === secId) || { ic: "📖", num: "", title: "", desc: "" };
+    const ic = (cfg && cfg.icon) || legacy.ic || "📖";
+    const numLabel = cfg ? (isHi ? `सेक्शन ${cfg.num}` : `Section ${cfg.num}`) : legacy.num;
+    const titleLabel = cfg ? (isHi ? cfg.name_hi : cfg.name_en) : legacy.title;
     return `
     <div class="glass card">
       <div class="row between">
-        <button class="btn btn-ghost btn-sm" data-action="go-home">${E(t("backHome"))}</button>
-        <span class="chip chip-ok">${E(sec.num)}</span>
+        <button type="button" class="btn-home-top" data-action="go-home">🏠 ${isHi ? "होम पर लौटें" : "Back to Home"}</button>
+        <span class="chip chip-ok">${E(numLabel)}</span>
       </div>
       <div class="mt">
-        <h2 class="mb0">${sec.ic} ${E(sec.title)}</h2>
-        <p class="small muted mb0">${E(sec.desc)}</p>
+        <h2 class="mb0">${ic} ${E(titleLabel)}</h2>
+        ${legacy.desc ? `<p class="small muted mb0">${E(legacy.desc)}</p>` : ""}
       </div>
-    </div>`;
+    </div>
+    <button type="button" class="floating-home-btn no-print" data-action="go-home" aria-label="${isHi ? "होम पर लौटें" : "Back to Home"}">🏠 ${isHi ? "होम" : "Home"}</button>`;
   }
 
   function secLakshana() {
     const isHi = S.lang === "hi";
-    const tab = S.lakshanaTab || "signs";
-    const oppositeCards = [
-      { id: "bleeding", hi: "योनि से रक्तस्राव", en: "Vaginal bleeding" },
-      { id: "pain", hi: "पेट में तेज़ या लगातार दर्द", en: "Severe or persistent abdominal pain" },
-      { id: "fluid", hi: "अचानक पानी छूटना", en: "Sudden watery fluid leak" },
-      { id: "fever", hi: "तेज़ बुखार या लगातार उल्टी", en: "High fever or persistent vomiting" }
-    ];
+    const tab = S.lakshanaTab || "sadyo";
+    const hrModern = DB.getHighriskModern ? DB.getHighriskModern() : null;
+    const dangerList = (hrModern && hrModern.danger_signs) ? hrModern.danger_signs : [];
+    const hrLinkLabel = (window.SECTIONS_API && window.SECTIONS_API.sectionLabel)
+      ? (isHi ? `हाई-रिस्क लक्षण ${window.SECTIONS_API.sectionLabel("high_risk", "hi").split(":")[0]} पर जाएं` : `Go to High-Risk Signs (${window.SECTIONS_API.sectionLabel("high_risk", "en").split(":")[0]})`)
+      : (isHi ? "हाई-रिस्क लक्षण सेक्शन 5 पर जाएं" : "Go to High-Risk Signs (Section 5)");
+
     return `
     <div class="section-page">
       ${sectionHeader("lakshana")}
       <div class="glass card">
         <p class="mb0">${isHi
-          ? "सरल भाषा में: जब गर्भधारण होता है, तब शरीर में कुछ स्वाभाविक प्रारंभिक लक्षण दिखते हैं। यदि इनके बजाय कोई असामान्य या विपरीत लक्षण दिखे, तो तुरंत सावधान होना आवश्यक है।"
-          : "In simple words: when conception occurs, certain natural early signs appear in the body. If opposite or abnormal warning signs appear instead, immediate care is required."}</p>
+          ? "कुछ स्वाभाविक प्राकृतिक परिवर्तन के लक्षण महसूस होते हैं। जोखिम वाले लक्षण दिखे तो सावधान होना आवश्यक है।"
+          : "Some natural physiological changes are felt. If any warning signs appear, prompt caution is essential."}</p>
         <div class="seg mt">
-          <button type="button" class="${tab === "signs" ? "active" : ""}" data-action="lakshana-tab" data-v="signs">
-            ${isHi ? "लक्षण" : "Signs"}
+          <button type="button" class="${tab === "sadyo" ? "active" : ""}" data-action="lakshana-tab" data-v="sadyo">
+            ${isHi ? "सद्योगृहीत गर्भा" : "Sadyogrihita Garbha"}
           </button>
-          <button type="button" class="${tab === "opposite" ? "active" : ""}" data-action="lakshana-tab" data-v="opposite">
-            ${isHi ? "विपरीत लक्षण" : "Opposite Signs"}
+          <button type="button" class="${tab === "vyakta" ? "active" : ""}" data-action="lakshana-tab" data-v="vyakta">
+            ${isHi ? "व्यक्त गर्भा" : "Vyakta Garbha"}
+          </button>
+          <button type="button" class="${tab === "abnormal" ? "active" : ""}" data-action="lakshana-tab" data-v="abnormal">
+            ${isHi ? "असामान्य लक्षण" : "Abnormal Signs"}
           </button>
         </div>
-        ${tab === "signs" ? `
-          <h3>${isHi ? "सद्योगृहीत गर्भ के लक्षण" : "Early Signs of Conception"}</h3>
-          ${renderVerifiedBlock("lakshana", null)}
+        ${tab === "sadyo" ? `
+          <h3>${isHi ? "सद्योगृहीत गर्भा (गर्भधारण के तुरंत बाद के लक्षण)" : "Sadyogrihita Garbha (Immediate Signs)"}</h3>
+          ${renderSectionRecordsByTag("opening_sadyo")}
+        ` : tab === "vyakta" ? `
+          <h3>${isHi ? "व्यक्त गर्भा (प्रकट गर्भ लक्षण)" : "Vyakta Garbha (Manifested Pregnancy Signs)"}</h3>
+          ${renderSectionRecordsByTag("opening_vyakta", {
+            cardBadgeById: {
+              "SU-SHA-3-15": isHi ? "गर्भिणी में सामान्य लक्षण" : "Common Pregnancy Signs"
+            }
+          })}
         ` : `
-          <h3>${isHi ? "विपरीत लक्षण (चेतावनी संकेत)" : "Opposite / Warning Signs"}</h3>
-          ${renderVerifiedBlock("lakshana_opposite", null)}
-          <div class="grid g2 mt">
-            ${oppositeCards.map((c) => `
-              <div class="warn-card mb0">
-                <h4 class="mb0">⚠️ ${E(isHi ? c.hi : c.en)}</h4>
-                <p class="small muted mt mb0">${isHi ? "यह सामान्य लक्षण नहीं है — तुरंत हाई-रिस्क जाँच देखें।" : "Not a normal sign — check High-Risk guidance immediately."}</p>
-                <button type="button" class="btn btn-danger btn-sm mt" data-action="open-section" data-v="high_risk">
-                  ${isHi ? "हाई-रिस्क लक्षण (सेक्शन 5) पर जाएँ →" : "Go to High-Risk Signs (Section 5) →"}
-                </button>
-              </div>
-            `).join("")}
+          <h3>${isHi ? "असामान्य लक्षण (चेतावनी संकेत)" : "Abnormal Signs (Warning Indicators)"}</h3>
+          ${renderSectionRecordsByTag("opening_abnormal", { showUrgentNote: true })}
+          <div class="warn-card mt mb0" id="lakshanaRiskCard">
+            <h4 class="mb0">⚠️ ${isHi ? "जोखिम के लक्षण" : "Signs of Risk"}</h4>
+            ${dangerList.length ? `
+              <ul class="clean mt mb0" style="padding-left:18px;">
+                ${dangerList.map((d) => `<li style="margin:5px 0;">${E(isHi ? d.hi : d.en)}</li>`).join("")}
+              </ul>
+              <p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(hrModern.source || "DC Dutta Ch.10; MoHFW/NHM (PMSMA)")}</p>
+            ` : ""}
+            <button type="button" class="btn btn-danger btn-sm mt" data-action="open-section" data-v="high_risk">
+              ${E(hrLinkLabel)} →
+            </button>
           </div>
         `}
       </div>
@@ -971,6 +1025,7 @@
           <span class="chip chip-ok">${isHi ? "संस्थागत आहार-तालिका" : "Institutional Diet Table"}</span>
           <h3 class="mt mb0" style="margin-top:8px;">🍲 ${isHi ? "सुप्रजा: मासानुमासिक आहार" : "Suprajaa: Month-wise Diet"}</h3>
           <p class="small muted mb0">${isHi ? "राष्ट्रीय आयुष मिशन जन स्वास्थ्य कार्यक्रम के अंतर्गत" : "Under the National AYUSH Mission Public Health Programme"}</p>
+          <p class="sup-source-prominent">${isHi ? "सुप्रजा पुस्तिका, प्रसूति तंत्र एवं स्त्री रोग विभाग, शासकीय स्वशासी अष्टांग आयुर्वेद महाविद्यालय, इंदौर।" : "Suprajaa Booklet, Dept. of Prasuti Tantra & Stri Roga, Govt. Autonomous Ashtanga Ayurveda College, Indore."}</p>
         </div>
         <span class="chip">${isHi ? `माह ${selMonth}` : `Month ${selMonth}`}</span>
       </div>
@@ -1006,7 +1061,7 @@
       <div class="warn-card mt mb0" style="padding:10px 12px;">
         <p class="small mb0">⚕️ ${isHi ? "यह सुझाव है, चिकित्सा-योजना नहीं। मधुमेह, उच्च रक्तचाप या एलर्जी जैसी स्थिति में अपने चिकित्सक से पूछें।" : "This is a general suggestion, not a medical plan. Consult your physician if you have diabetes, high blood pressure, or food allergies."}</p>
       </div>
-      <p class="sup-source-line">${isHi ? "स्रोत: सुप्रजा पुस्तिका, शासकीय स्वशासी अष्टांग आयुर्वेद महाविद्यालय, इन्दौर।" : "Source: Suprajaa Booklet, Govt. Autonomous Ashtanga Ayurveda College, Indore."}</p>
+      <p class="sup-source-prominent" style="margin-top:10px;">${isHi ? "स्रोत: सुप्रजा पुस्तिका, प्रसूति तंत्र एवं स्त्री रोग विभाग, शासकीय स्वशासी अष्टांग आयुर्वेद महाविद्यालय, इंदौर।" : "Source: Suprajaa Booklet, Dept. of Prasuti Tantra & Stri Roga, Govt. Autonomous Ashtanga Ayurveda College, Indore."}</p>
     </div>`;
   }
 
@@ -1022,25 +1077,25 @@
       },
       {
         code: "A.10",
-        hiTitle: "रोज़ की कैफ़ीन कम करना",
-        enTitle: "Lowering daily caffeine",
-        hiBody: "WHO के अनुसार रोज़ की कैफ़ीन कम रखने की सलाह है (गर्भपात का जोखिम घटाने के लिए)।",
-        enBody: "WHO advises lowering daily caffeine to reduce the risk of miscarriage."
+        hiTitle: "रोज़ अधिक चाय या कॉफी कम करना",
+        enTitle: "Lowering high daily tea or coffee",
+        hiBody: "WHO के अनुसार जिन्हें रोज़ अधिक मात्रा में चाय या कॉफी लेने की आदत है, उन्हें इसे घटाने की सलाह है (गर्भपात और कम वज़न के शिशु का जोखिम घटाने के लिए)।",
+        enBody: "WHO advises women with high daily tea or coffee intake to lower it to reduce the risk of miscarriage and low birth weight."
       },
       {
-        code: "E.7",
-        hiTitle: "कम से कम आठ जाँचें",
-        enTitle: "At least eight antenatal contacts",
-        hiBody: "WHO के अनुसार गर्भावस्था में कम से कम आठ बार स्वास्थ्य-संपर्क (जाँच) की सलाह है, ताकि प्रगति देखी जा सके।",
-        enBody: "WHO recommends at least eight antenatal contacts to monitor progress."
+        code: "E.7 / MoHFW",
+        hiTitle: "प्रसवपूर्व जाँच संपर्क",
+        enTitle: "Antenatal care contacts",
+        hiBody: "WHO (2016, E.7): कम से कम 8 संपर्क। भारत सरकार (MoHFW/NHM): कम से कम 4 ANC विज़िट।",
+        enBody: "WHO (2016, E.7): minimum 8 contacts. Govt. of India (MoHFW/NHM): minimum 4 ANC visits."
       }
     ] : [
       {
         code: "D.1",
         hiTitle: "उबकाई",
         enTitle: "Nausea",
-        hiBody: "WHO के अनुसार शुरुआती गर्भावस्था की उबकाई में अदरक, कैमोमाइल, विटामिन B6 या एक्यूपंक्चर के विकल्प बताए गए हैं, महिला की पसंद और उपलब्धता के अनुसार। इनमें से कुछ भी चिकित्सक की सलाह के बिना न लें।",
-        enBody: "WHO lists ginger, chamomile, vitamin B6 or acupuncture as options for nausea in early pregnancy; do not take any without your physician's advice."
+        hiBody: "WHO के अनुसार शुरुआती गर्भावस्था की उबकाई में अदरक या विटामिन B6 जैसे विकल्प बताए गए हैं, जिन्हें महिला की पसंद और उपलब्धता के अनुसार उपयोग में लिया जा सकता है। इनमें से कुछ भी चिकित्सक की सलाह के बिना न लें।",
+        enBody: "WHO lists ginger or vitamin B6 as options for nausea in early pregnancy based on preference and availability; do not take any without your physician's advice."
       },
       {
         code: "D.2",
@@ -1060,8 +1115,8 @@
         code: "D.4",
         hiTitle: "पीठ दर्द",
         enTitle: "Back pain",
-        hiBody: "WHO गर्भावस्था में नियमित व्यायाम की सलाह देता है (पीठ और पेल्विक दर्द को रोकने के लिए)। उपचार में फ़िज़ियोथेरेपी, सपोर्ट बेल्ट या एक्यूपंक्चर जैसे विकल्प बताए गए हैं। कौन-सा व्यायाम आपके लिए ठीक है, यह अपने चिकित्सक से पूछें।",
-        enBody: "WHO recommends regular exercise through pregnancy for back and pelvic pain, and lists physiotherapy, support belts or acupuncture as options. Ask your physician which exercise suits you."
+        hiBody: "आराम की सहज स्थिति में बैठें-लेटें; दर्द तेज़ या लगातार हो तो चिकित्सक से मिलें।",
+        enBody: "Sit and lie in a comfortable resting posture; consult a physician if pain is severe or persistent."
       },
       {
         code: "D.5",
@@ -1106,33 +1161,31 @@
     const p = DB.getSelfProfile() || {};
     const curMonth = p.month || 1;
     const selMonth = S.dosMonth || curMonth;
-    const tab = S.dosTab || "monthly";
+    const tab = S.dosTab === "ahara_vihara" ? "ahara_vihara" : "monthly";
+    const monthlyRecs = DB.getVerifiedRecords("dos_donts", selMonth).filter((r) => Number(r.month) === Number(selMonth));
+    const emptyMonthMsg = isHi
+      ? "इस माह का संहिता-पाठ औषधि-प्रधान है, इसलिए यहाँ नहीं दिखाया गया; कृपया चिकित्सक से परामर्श लें।"
+      : "The Samhita text for this month is medicine-focused and is therefore not shown here; please consult a physician.";
     return `
     <div class="section-page">
       ${sectionHeader("dos_donts")}
       <div class="glass card">
         <div class="seg">
-          <button type="button" class="${tab === "ahara" ? "active" : ""}" data-action="dos-tab" data-v="ahara">
-            ${isHi ? "आहार (Ahara)" : "Ahara (Diet)"}
-          </button>
-          <button type="button" class="${tab === "vihara" ? "active" : ""}" data-action="dos-tab" data-v="vihara">
-            ${isHi ? "विहार (Vihara)" : "Vihara (Lifestyle)"}
+          <button type="button" class="${tab === "ahara_vihara" ? "active" : ""}" data-action="dos-tab" data-v="ahara_vihara">
+            ${isHi ? "आहार और विहार" : "Diet & Lifestyle (Ahara & Vihara)"}
           </button>
           <button type="button" class="${tab === "monthly" ? "active" : ""}" data-action="dos-tab" data-v="monthly">
-            ${isHi ? `मासानुमासिक (माह ${selMonth})` : `Month-by-Month (M${selMonth})`}
+            ${isHi ? "मासानुमासिक तालिका" : "Month-by-Month Table"}
           </button>
         </div>
 
-        ${tab === "ahara" ? `
-          <h3>${isHi ? "आहार — क्या खाएँ और क्या न खाएँ" : "Ahara — Dietary Do's & Don'ts"}</h3>
+        ${tab === "ahara_vihara" ? `
+          <h3>${isHi ? "आहार और विहार — क्या करें और क्या न करें" : "Ahara & Vihara — Diet & Lifestyle Do's & Don'ts"}</h3>
           ${renderRecordList(DB.getVerifiedRecords("dos_donts", null).filter((r) => r.month == null))}
-        ` : tab === "vihara" ? `
-          <h3>${isHi ? "विहार — दैनिक जीवनशैली व सावधानियाँ" : "Vihara — Lifestyle Do's & Don'ts"}</h3>
-          ${renderRecordList(DB.getVerifiedRecords("dos_donts", null).filter((r) => r.month == null && (r.section_tag.includes("vihara") || r.samhita === "sushruta" || r.id === "CH-SHA-8-21-a")))}
         ` : `
           <div class="glass card" style="background:var(--glass2);">
             <div class="row between">
-              <h3 class="mb0">📜 ${isHi ? `संहिता: मासानुमासिक परिचर्या — माह ${selMonth}` : `Samhita: Masanumasika Regimen — Month ${selMonth}`}</h3>
+              <h3 class="mb0">📜 ${isHi ? `संहिता: मासानुमासिक तालिका — माह ${selMonth}` : `Samhita: Month-by-Month Table — Month ${selMonth}`}</h3>
               <span class="chip chip-ok">${isHi ? `आपका वर्तमान माह: ${curMonth}` : `Your Current Month: ${curMonth}`}</span>
             </div>
             <div class="pillbar mt">
@@ -1142,7 +1195,7 @@
                 </button>
               `).join("")}
             </div>
-            ${renderVerifiedBlock("masanumasika", selMonth)}
+            ${renderRecordList(monthlyRecs, { emptyMsg: emptyMonthMsg })}
           </div>
           ${renderSuprajaaCard(selMonth, curMonth)}
         `}
@@ -1272,15 +1325,19 @@
     return html;
   }
 
-  function renderQuickSolutions() {
+  function renderQuickSolutions(mode) {
     const isHi = S.lang === "hi";
     const items = DB.getConcerns ? DB.getConcerns() : [];
-    const groups = [
+    const allGroups = [
       { key: "physical", hi: "शारीरिक (12)", en: "Physical (12)" },
       { key: "emotional", hi: "भावनात्मक (9)", en: "Emotional (9)" },
       { key: "mental", hi: "मानसिक (6)", en: "Mental (6)" }
     ];
-    const grp = S.concernGroup || "physical";
+    const groups = mode === "psychology"
+      ? allGroups.filter((g) => g.key === "emotional" || g.key === "mental")
+      : (mode === "minor" ? allGroups.filter((g) => g.key === "physical") : allGroups);
+    const allowedKeys = groups.map((g) => g.key);
+    const grp = allowedKeys.includes(S.concernGroup) ? S.concernGroup : allowedKeys[0];
     const grpItems = items.filter((c) => c.group === grp);
     const sel = grpItems.find((c) => c.id === S.concernId) || grpItems[0] || items[0];
 
@@ -1288,17 +1345,19 @@
     <div class="glass card" id="quickSolutionsCard">
       <div class="row between">
         <h3 class="mb0">⚡ ${isHi ? "तुरंत समाधान" : "Quick Solutions"}</h3>
-        <span class="chip chip-ok">${isHi ? "27 चिंताएँ" : "27 Concerns"}</span>
+        <span class="chip chip-ok">${isHi ? `${grpItems.length} विषय` : `${grpItems.length} Topics`}</span>
       </div>
-      <p class="small muted mt mb0">${isHi ? "समूह चुनें और अपनी चिंता के चिप पर टैप करें:" : "Select a group and tap a concern chip:"}</p>
+      <p class="small muted mt mb0">${isHi ? "अपनी चिंता के चिप पर टैप करें:" : "Tap a concern chip:"}</p>
 
-      <div class="seg mt">
-        ${groups.map((g) => `
-          <button type="button" class="${grp === g.key ? "active" : ""}" data-action="concern-group" data-v="${g.key}">
-            ${E(isHi ? g.hi : g.en)}
-          </button>
-        `).join("")}
-      </div>
+      ${groups.length > 1 ? `
+        <div class="seg mt">
+          ${groups.map((g) => `
+            <button type="button" class="${grp === g.key ? "active" : ""}" data-action="concern-group" data-v="${g.key}">
+              ${E(isHi ? g.hi : g.en)}
+            </button>
+          `).join("")}
+        </div>
+      ` : ""}
 
       <div class="pillbar mt">
         ${grpItems.map((c) => `
@@ -1324,7 +1383,7 @@
           <div class="mt">
             <p class="mb0"><b>${isHi ? "क्या हो रहा है:" : "What is happening:"}</b> ${linkifyHelplines(sel.what_is_happening)}</p>
             <p class="mt mb0"><b>${isHi ? "घर पर क्या करें:" : "What to do at home:"}</b> ${linkifyHelplines(sel.what_to_do)}</p>
-            <p class="mt mb0"><b>${E(sel.when_to_see_label || (isHi ? "कब मिलें" : "When to see a physician"))}:</b> ${linkifyHelplines(sel.when_to_see)}</p>
+            <p class="mt mb0"><b>${E(sel.when_to_see_label || (isHi ? "चिकित्सक से कब मिलें" : "When to see a physician"))}:</b> ${linkifyHelplines(sel.when_to_see)}</p>
             ${sel.extra_helpline ? `<p class="mt mb0"><b>${isHi ? "बात करने के लिए:" : "To talk:"}</b> ${linkifyHelplines(sel.extra_helpline)}</p>` : ""}
             <p class="small muted mt mb0"><i>EN:</i> ${linkifyHelplines(sel.en)}</p>
           </div>
@@ -1380,7 +1439,7 @@
     return `
     <div class="section-page">
       ${sectionHeader("psychology")}
-      ${renderQuickSolutions()}
+      ${renderQuickSolutions("psychology")}
       ${renderDailyThreeActivities()}
 
       <div class="glass card">
@@ -1390,54 +1449,41 @@
 
       <div class="glass card" id="breathingCard">
         <div class="row between">
-          <h3 class="mb0">🌬️ ${isHi ? "साँस अभ्यास (कमल)" : "Breathing Practice (Lotus)"}</h3>
+          <h3 class="mb0">🌬️ ${isHi ? "साँस अभ्यास" : "Breathing Practice"}</h3>
           <span id="breathCountdown" class="chip chip-ok">${mins}:00</span>
         </div>
 
-        <div class="row mt" style="gap:12px;">
-          <div>
-            <span class="small muted">${isHi ? "अवधि:" : "Duration:"}</span>
-            <div class="pillbar" style="margin:4px 0 0;">
+        <div class="grid g2 mt" style="gap:14px;">
+          <div class="glass card mb0" style="background:var(--glass2);padding:12px;">
+            <b class="small">${isHi ? "अवधि" : "Duration"}</b>
+            <div class="pillbar" style="margin:6px 0 0;">
               ${[1, 3, 5].map((m) => `<button type="button" class="pill ${mins === m ? "active" : ""}" data-action="breath-dur" data-v="${m}">${m} ${isHi ? "मिनट" : "min"}</button>`).join("")}
             </div>
           </div>
-          <div>
-            <span class="small muted">${isHi ? "गति:" : "Pace:"}</span>
-            <div class="pillbar" style="margin:4px 0 0;">
+          <div class="glass card mb0" style="background:var(--glass2);padding:12px;">
+            <b class="small">${isHi ? "गति" : "Pace"}</b>
+            <div class="pillbar" style="margin:6px 0 0;">
               ${["slow", "medium", "fast"].map((pk) => `<button type="button" class="pill ${pace === pk ? "active" : ""}" data-action="breath-pace" data-v="${pk}">${E(isHi ? paceMap[pk].hi : paceMap[pk].en)}</button>`).join("")}
             </div>
           </div>
         </div>
 
         <div class="breath-box mt">
-          <svg id="breathLotus" class="breath-lotus-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-label="${isHi ? "साँस का कमल" : "Breathing Lotus"}">
-            <path d="M70,104 C44,100 22,82 18,56 C40,60 58,76 70,104 Z" fill="#34d399" opacity="0.8"/>
-            <path d="M70,104 C96,100 118,82 122,56 C100,60 82,76 70,104 Z" fill="#34d399" opacity="0.8"/>
-            <path d="M70,104 C48,90 36,64 42,36 C58,52 66,76 70,104 Z" fill="#10b981" opacity="0.88"/>
-            <path d="M70,104 C92,90 104,64 98,36 C82,52 74,76 70,104 Z" fill="#10b981" opacity="0.88"/>
-            <path d="M70,104 C56,78 58,44 70,22 C82,44 84,78 70,104 Z" fill="#059669"/>
-            <circle cx="70" cy="78" r="10" fill="#fef08a"/>
-          </svg>
-          ${S.breathOm ? `
-            <div id="aumDisplay" class="aum-display" aria-label="A U M">
-              <span id="aumA" class="aum-letter">A</span>
-              <span id="aumU" class="aum-letter">U</span>
-              <span id="aumM" class="aum-letter">M</span>
-            </div>
-          ` : ""}
-          <p id="breathLabel" class="small muted mb0">${isHi ? `तैयार (${curPace.inS}s अंदर · ${curPace.outS}s बाहर)` : `Ready (${curPace.inS}s in · ${curPace.outS}s out)`}</p>
-          <button type="button" id="breathBtn" class="btn btn-ok btn-sm mt" data-action="breath-toggle">
-            ${S.breathingActive ? (isHi ? "⏸ रोकें" : "⏸ Stop") : (isHi ? "▶ शुरू करें" : "▶ Start")}
-          </button>
+          <div id="lotusBreathHost" style="display:flex;justify-content:center;width:100%;"></div>
+          <p id="breathLabel" class="small muted mb0">${S.breathThankYou ? (isHi ? "🙏 धन्यवाद! आपका साँस अभ्यास पूरा हुआ।" : "🙏 Thank you! Breathing practice completed.") : (isHi ? `तैयार (${curPace.inS}s अंदर · ${curPace.outS}s बाहर)` : `Ready (${curPace.inS}s in · ${curPace.outS}s out)`)}</p>
+          <div class="row mt" style="justify-content:center;gap:10px;">
+            <button type="button" id="breathBtn" class="btn btn-ok btn-sm" data-action="breath-toggle">
+              ${S.breathingActive ? (isHi ? "⏸ रोकें" : "⏸ Stop") : (isHi ? "▶ शुरू करें" : "▶ Start")}
+            </button>
+            <button type="button" id="breathMuteBtn" class="btn btn-ghost btn-sm" data-action="breath-mute">
+              🔇 ${isHi ? "बंद / म्यूट" : "Mute / Off"}
+            </button>
+          </div>
         </div>
 
-        <label class="consent-check" style="margin:10px 0 6px;padding:8px 12px;font-size:.86rem;">
+        <label class="consent-check" style="margin:10px 0 8px;padding:8px 12px;font-size:.86rem;">
           <input type="checkbox" id="omSwitch" ${S.breathOm ? "checked" : ""} data-action="toggle-om" />
-          <span>${isHi ? "ॐ का उच्चारण साथ में करें (मन में या धीरे बोलकर)।" : "Include Om chanting (silently in mind or softly)."}</span>
-        </label>
-        <label class="consent-check" style="margin:0 0 8px;padding:8px 12px;font-size:.86rem;background:var(--glass2);border-color:var(--line);">
-          <input type="checkbox" id="toneSwitch" ${S.breathTone ? "checked" : ""} data-action="toggle-tone" />
-          <span>${isHi ? "हल्की लय की ध्वनि (वैकल्पिक — कभी भी बंद करें)" : "Soft rhythmic tone (optional — mute anytime)"}</span>
+          <span>${isHi ? "ॐ का उच्चारण साथ में करें / ॐ ध्वनि सुनें (ऐच्छिक — टैप करने पर ही चलेगी)।" : "Include Om chanting / listen to Om chant (optional — plays only on tap)."}</span>
         </label>
         <p class="small muted mb0">${isHi ? "पारंपरिक अभ्यास, मन को शांत करने के लिए। यह उपचार नहीं।" : "Traditional practice to calm the mind. Not a medical treatment."}</p>
       </div>
@@ -1529,12 +1575,16 @@
       { id: "katishoola", hi: "पीठ दर्द (कटिशूल)", en: "Backache" }
     ];
     const sel = items.find((x) => x.id === S.minorSym) || items[0];
-    const recs = DB.getVerifiedRecords("minor_" + sel.id, null);
+    const allMinor = DB.getVerifiedRecords("minor", null);
+    const recs = sel.id === "chhardi" ? allMinor.filter((r) => r.id === "SU-SHA-3-15") : [];
+    const hrLinkLabel = (window.SECTIONS_API && window.SECTIONS_API.sectionLabel)
+      ? (isHi ? `हाई-रिस्क लक्षण (${window.SECTIONS_API.sectionLabel("high_risk", "hi").split(":")[0]}) देखें →` : `View High-Risk Signs (${window.SECTIONS_API.sectionLabel("high_risk", "en").split(":")[0]}) →`)
+      : (isHi ? "हाई-रिस्क लक्षण देखें →" : "View High-Risk Signs →");
 
     return `
     <div class="section-page">
       ${sectionHeader("minor")}
-      ${renderQuickSolutions()}
+      ${renderQuickSolutions("minor")}
       ${renderDailyThreeActivities()}
       <div class="glass card">
         <div class="pillbar">
@@ -1552,19 +1602,19 @@
 
         <div class="glass card mt">
           <h4>1. ${isHi ? "सरल भाषा में क्या है" : "What it is (Simple Language)"}</h4>
-          ${recs.length ? renderVerifiedBlock("minor_" + sel.id, null) : `<div class="placeholder-box"><p class="mb0">${isHi ? "संहिता-पाठ जुड़ रहा है" : "Samhita text is being added"}</p></div>`}
+          ${recs.length ? renderRecordList(recs) : `<p class="small muted mb0">${isHi ? "इस विषय के लिए सामान्य सुरक्षित जीवनशैली सलाह नीचे दी गई है।" : "Safe general lifestyle guidance for this discomfort is provided below."}</p>`}
         </div>
 
         <div class="ok-card">
           <h4>2. ${isHi ? "घर पर क्या करें (जीवनशैली)" : "What to do at home (Lifestyle)"}</h4>
-          <p class="small muted mb0">${isHi ? "संहिता-पाठ जुड़ रहा है (यहाँ केवल सुरक्षित जीवनशैली सलाह रहेगी, कोई दवा-मात्रा नहीं)।" : "Samhita text is being added (safe lifestyle guidance only, no medicine dosages)."}</p>
+          <p class="small muted mb0">${isHi ? "पर्याप्त आराम करें, हल्का और सुपाच्य भोजन लें, और कोई भी दवा या सप्लीमेंट चिकित्सक की सलाह के बिना न लें।" : "Take adequate rest, eat light digestible meals, and do not take any medicine or supplement without your physician's advice."}</p>
         </div>
 
         <div class="warn-card mb0">
-          <h4>3. ${isHi ? "कब चिकित्सक के पास जाएँ" : "When to consult a physician"}</h4>
-          <p class="small mb0">${isHi ? "यदि लक्षण तेज़ हों, लगातार बढ़ें, या कोई भी चेतावनी संकेत दिखे तो तुरंत चिकित्सक से मिलें।" : "If symptoms become severe, persistent, or any warning sign appears, consult a qualified physician immediately."}</p>
+          <h4>3. ${isHi ? "चिकित्सक से कब मिलें" : "When to consult a physician"}</h4>
+          <p class="small mb0">${isHi ? "यदि लक्षण तेज़ हों, लगातार बढ़ें, या कोई भी चेतावनी संकेत दिखे तो चिकित्सक से मिलें।" : "If symptoms become severe, persistent, or any warning sign appears, consult a qualified physician."}</p>
           <button type="button" class="btn btn-danger btn-sm mt" data-action="open-section" data-v="high_risk">
-            ${isHi ? "हाई-रिस्क लक्षण (सेक्शन 5) देखें →" : "View High-Risk Signs (Section 5) →"}
+            ${E(hrLinkLabel)}
           </button>
         </div>
       </div>
@@ -1575,6 +1625,9 @@
   function secHighRisk() {
     const isHi = S.lang === "hi";
     const rf = evaluateRedFlags({ selectedIds: S.highRiskSelected });
+    const hrModern = DB.getHighriskModern ? DB.getHighriskModern() : null;
+    const dangerSigns = (hrModern && hrModern.danger_signs) || [];
+    const riskFactors = (hrModern && hrModern.risk_factors) || [];
     return `
     <div class="section-page">
       ${sectionHeader("high_risk")}
@@ -1605,9 +1658,25 @@
         ${rf.triggered ? rf.bannerHTML(S.lang) : ""}
       </div>
 
+      ${hrModern ? `
+        <div class="glass card">
+          <h3>🩺 ${E(isHi ? hrModern.danger_signs_title_hi : hrModern.danger_signs_title_en)}</h3>
+          <ol class="mt mb0" style="padding-left:20px;line-height:1.6;">
+            ${dangerSigns.map((d) => `<li style="margin:4px 0;">${E(isHi ? d.hi : d.en)}</li>`).join("")}
+          </ol>
+          <hr class="mt" style="border:none;border-top:1px solid var(--line);" />
+          <h4 class="mt mb0">${E(isHi ? hrModern.risk_factors_title_hi : hrModern.risk_factors_title_en)}</h4>
+          <ul class="mt mb0" style="padding-left:20px;line-height:1.55;">
+            ${riskFactors.map((rfItem) => `<li style="margin:3px 0;">${E(isHi ? rfItem.hi : rfItem.en)}</li>`).join("")}
+          </ul>
+          <p class="small mt mb0"><b>${E(isHi ? hrModern.risk_factors_note_hi : hrModern.risk_factors_note_en)}</b></p>
+          <p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(hrModern.source || "")}</p>
+        </div>
+      ` : ""}
+
       <div class="glass card">
         <h3>📜 ${isHi ? "सत्यापित संहिता-संदर्भ (उपद्रव / चेतावनी)" : "Verified Samhita References (Upadrava)"}</h3>
-        ${renderVerifiedBlock("high_risk", null)}
+        ${renderVerifiedBlock("highrisk", null, { showUrgentNote: true })}
       </div>
     </div>`;
   }
@@ -1699,25 +1768,18 @@
   function secFetus() {
     const isHi = S.lang === "hi";
     const p = DB.getSelfProfile() || {};
-    const m = S.fetusMonth || p.month || 1;
+    const m = Math.max(1, Math.min(10, Number(S.fetusMonth || p.month || 1)));
+    const fm = DB.getFetalModern ? DB.getFetalModern(m) : null;
+    const fmText = fm ? (isHi ? fm.text_hi : (fm.text_en || fm.text_hi)) : "";
     return `
     <div class="section-page">
       ${sectionHeader("fetus")}
       <div class="glass card">
         ${fetusIllustrationSVG(m)}
-        <div class="month-slider-wrap">
-          <div class="row between">
-            <label id="fetusSliderLabel" for="fetusSlider" class="mb0" style="font-size:.95rem;color:var(--text);">
-              ${isHi ? `गर्भ माह चुनें: <b>माह ${m}</b> (1 से 10)` : `Select Month: <b>Month ${m}</b> (1 to 10)`}
-            </label>
-            <span id="fetusBadge" class="chip chip-ok">${isHi ? `माह ${m} / 10` : `Month ${m} / 10`}</span>
-          </div>
-          <input id="fetusSlider" class="month-slider mt" type="range" min="1" max="10" value="${m}" />
-          <div class="row between small muted">
-            <span>${isHi ? "माह 1" : "Month 1"}</span>
-            <span>${isHi ? "माह 5" : "Month 5"}</span>
-            <span>${isHi ? "माह 10" : "Month 10"}</span>
-          </div>
+        <div class="fetus-stepper">
+          <button type="button" class="stepper-btn" data-action="fetus-prev" aria-label="${isHi ? "पिछला माह" : "Previous Month"}" ${m <= 1 ? "disabled" : ""}>−</button>
+          <div class="stepper-label">${isHi ? `माह ${m} / 10` : `Month ${m} / 10`}</div>
+          <button type="button" class="stepper-btn" data-action="fetus-next" aria-label="${isHi ? "अगला माह" : "Next Month"}" ${m >= 10 ? "disabled" : ""}>+</button>
         </div>
 
         <div class="glass card mt">
@@ -1725,9 +1787,170 @@
           <div id="fetusSamhitaBody">${renderVerifiedBlock("fetus", m)}</div>
         </div>
 
-        <div class="modern-box">
-          <h4 id="fetusModernTitle" class="mb0">🔬 ${isHi ? `आधुनिक दृष्टि (माह ${m})` : `Modern Perspective (Month ${m})`}</h4>
-          <p class="small muted mb0 mt">${isHi ? "संहिता-पाठ जुड़ रहा है" : "Samhita text is being added"}</p>
+        ${fmText ? `
+          <div class="modern-box" id="fetusModernBox">
+            <h4 id="fetusModernTitle" class="mb0">🔬 ${isHi ? `आधुनिक दृष्टि (माह ${m}${fm.weeks ? ` · सप्ताह ${fm.weeks}` : ""})` : `Modern Perspective (Month ${m}${fm.weeks ? ` · Weeks ${fm.weeks}` : ""})`}</h4>
+            <p class="mt mb0">${E(fmText)}</p>
+            <p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(fm.source || "DC Dutta Standard")}</p>
+            <p class="small muted mt mb0" style="border-top:1px dashed var(--line);padding-top:6px;">
+              ${isHi ? "आधुनिक सप्ताह अंतिम मासिक धर्म से गिने जाते हैं; आयुर्वेदिक माह गर्भाधान से। दोनों में थोड़ा अंतर होना स्वाभाविक है।" : "Modern weeks are counted from the last menstrual period; Ayurvedic months from conception. A slight difference between the two is natural."}
+            </p>
+          </div>
+        ` : ""}
+      </div>
+    </div>`;
+  }
+
+  function secInvestImmun() {
+    const isHi = S.lang === "hi";
+    const data = DB.getInvestImmun ? DB.getInvestImmun() : null;
+    if (!data) {
+      return `<div class="section-page">${sectionHeader("invest_immun")}<div class="glass card"><p class="muted mb0">${isHi ? "डेटा लोड हो रहा है…" : "Loading data…"}</p></div></div>`;
+    }
+    const anc = data.anc_models || {};
+    return `
+    <div class="section-page">
+      ${sectionHeader("invest_immun")}
+      <div class="glass card">
+        <h3 class="mb0">🗓️ ${E(isHi ? anc.title_hi : anc.title_en)}</h3>
+        <div class="compare-grid">
+          <div class="ok-card mb0">
+            <b>${E(isHi ? anc.who_line_hi : anc.who_line_en)}</b>
+          </div>
+          <div class="ok-card mb0">
+            <b>${E(isHi ? anc.mohfw_line_hi : anc.mohfw_line_en)}</b>
+          </div>
+        </div>
+        <p class="small mt mb0">${E(isHi ? anc.intervals_hi : anc.intervals_en)}</p>
+        <p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(anc.source || "")}</p>
+      </div>
+
+      <div class="glass card mt">
+        <h3 class="mb0">🧪 ${isHi ? "अवधि-अनुसार जाँचें एवं सोनोग्राफी" : "Trimester-wise Investigations & Ultrasound"}</h3>
+        ${(data.investigations || []).map((inv) => `
+          <div class="glass card mt" style="background:var(--glass2);">
+            <div class="row between">
+              <h4 class="mb0">${E(isHi ? inv.period_hi : inv.period_en)}</h4>
+              <span class="chip small">${E(inv.source || "")}</span>
+            </div>
+            <p class="small mt mb0"><b>${isHi ? "नियमित जाँचें:" : "Routine Tests:"}</b> ${E(isHi ? inv.routine_hi : inv.routine_en)}</p>
+            <p class="small mt mb0"><b>${isHi ? "सोनोग्राफी (USG):" : "Ultrasound (USG):"}</b> ${E(isHi ? inv.usg_hi : inv.usg_en)}</p>
+            <p class="small muted mt mb0">⚕️ ${E(isHi ? inv.note_hi : inv.note_en)}</p>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="glass card mt">
+        <h3 class="mb0">💉 ${isHi ? "टीकाकरण एवं पूरक पोषण" : "Immunisation & Antenatal Supplementation"}</h3>
+        <div class="grid g2 mt">
+          ${(data.immunization || []).map((im) => `
+            <div class="ok-card mb0">
+              <h4 class="mb0">${E(isHi ? im.name_hi : im.name_en)}</h4>
+              <p class="small mt mb0">${E(isHi ? im.timing_hi : im.timing_en)}</p>
+              <p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(im.source || "")}</p>
+            </div>
+          `).join("")}
+          ${(data.supplements || []).map((sp) => `
+            <div class="ok-card mb0">
+              <h4 class="mb0">${E(isHi ? sp.name_hi : sp.name_en)}</h4>
+              <p class="small mt mb0">${E(isHi ? sp.timing_hi : sp.timing_en)}</p>
+              <p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(sp.source || "")}</p>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function secFaq() {
+    const isHi = S.lang === "hi";
+    const allFaqs = DB.getFaq ? DB.getFaq() : [];
+    const selMonth = S.faqMonth || "all";
+    const q = (S.faqQuery || "").trim().toLowerCase();
+
+    let filtered = allFaqs;
+    if (selMonth === "delivery") {
+      filtered = filtered.filter((f) => String(f.stage || "").toLowerCase().includes("delivery") || String(f.stage || "").includes("प्रसव") || f.month == null);
+    } else if (selMonth !== "all") {
+      filtered = filtered.filter((f) => Number(f.month) === Number(selMonth));
+    }
+
+    if (q) {
+      const tokens = q.split(/\s+/).filter(Boolean);
+      filtered = filtered
+        .map((f) => {
+          const hay = `${f.q_hi || ""} ${f.q_en || ""} ${f.a_hi || ""} ${f.a_en || ""} ${f.ayur_ref || ""} ${f.modern_ref || ""}`.toLowerCase();
+          const score = tokens.reduce((acc, tok) => acc + (hay.includes(tok) ? 1 : 0), 0);
+          return { f, score };
+        })
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .map((x) => x.f);
+    }
+
+    const shown = filtered.slice(0, 40);
+    return `
+    <div class="section-page">
+      ${sectionHeader("faq")}
+      <div class="glass card">
+        <div class="row between">
+          <h3 class="mb0">❓ ${isHi ? "गर्भावस्था से जुड़े अक्सर पूछे जाने वाले प्रश्न" : "Pregnancy Frequently Asked Questions"}</h3>
+          <span class="chip chip-ok">${E(isHi ? `${filtered.length} प्रश्न` : `${filtered.length} FAQs`)}</span>
+        </div>
+
+        <div class="faq-search-bar">
+          <input id="faqSearchInput" type="search" value="${E(S.faqQuery || "")}" placeholder="${isHi ? "प्रश्न या विषय खोजें (जैसे: हलचल, दूध, सोनोग्राफी)..." : "Search FAQs (e.g. movement, milk, scan)..."}" />
+        </div>
+
+        <div class="pillbar mt">
+          <button type="button" class="pill ${selMonth === "all" ? "active" : ""}" data-action="faq-month" data-v="all">${isHi ? "सभी" : "All"}</button>
+          ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((m) => `
+            <button type="button" class="pill ${String(selMonth) === String(m) ? "active" : ""}" data-action="faq-month" data-v="${m}">${isHi ? `माह ${m}` : `M${m}`}</button>
+          `).join("")}
+          <button type="button" class="pill ${selMonth === "delivery" ? "active" : ""}" data-action="faq-month" data-v="delivery">${isHi ? "प्रसव की तैयारी" : "Labour Prep"}</button>
+        </div>
+
+        <div id="faqList">
+          ${shown.length ? shown.map((f) => {
+            const mainQ = isHi ? f.q_hi : (f.q_en || f.q_hi);
+            const mainA = isHi ? f.a_hi : (f.a_en || f.a_hi);
+            const commA = isHi ? (f.a_en || "") : (f.a_hi || "");
+            const recIds = Array.isArray(f.record_ids) ? f.record_ids : [];
+            const linkedRecs = recIds
+              .map((id) => (DB.getRecordById ? DB.getRecordById(id) : null))
+              .filter((r) => r && r.tier === "A" && r.ui_blocked !== true);
+            const verifiedRecs = linkedRecs
+              .filter((r) => r.text_verified === true && r.display_mode !== "summary_only" && r.sanskrit);
+            const faqSafety = linkedRecs.map((r) => (isHi ? r.safety_note_hi : (r.safety_note_en || r.safety_note_hi))).filter(Boolean);
+            const faqConflict = linkedRecs.map((r) => (isHi ? r.conflict_note_hi : (r.conflict_note_en || r.conflict_note_hi))).filter(Boolean);
+            const faqSummaryOnlyLabels = linkedRecs.filter((r) => r.display_mode === "summary_only").map((r) => (isHi ? r.reference_label_hi : (r.reference_label_en || r.reference_label_hi))).filter(Boolean);
+            const hasAyur = Boolean(f.ayur_ref);
+            return `
+            <div class="faq-card">
+              <div class="row between">
+                <span class="chip small">${E(f.ref || `Q-${f.n}`)}</span>
+                ${!hasAyur ? `<span class="chip small chip-warn">${isHi ? "केवल आधुनिक संदर्भ" : "Modern Reference Only"}</span>` : ""}
+              </div>
+              <h4 class="mt mb0">${E(mainQ)}</h4>
+              <p class="mt mb0">${E(mainA)}</p>
+              ${faqSafety.map((sn) => `<div class="app-advice-box">🚨 ${E(sn)}</div>`).join("")}
+              ${faqConflict.map((cn) => `<div class="warn-card mt mb0" style="padding:8px 12px;"><p class="small mb0">⚠️ ${E(cn)} <b>${isHi ? "चिकित्सक से परामर्श लें।" : "Consult your physician."}</b></p></div>`).join("")}
+              <div class="row mt" style="gap:8px;">
+                ${commA ? `<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-faq-en">${isHi ? "💬 English commentary" : "💬 हिंदी टिप्पणी"}</button>` : ""}
+                ${verifiedRecs.length ? `<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-faq-shloka">📜 ${isHi ? "श्लोक देखें" : "View Shloka"}</button>` : ""}
+              </div>
+              ${commA ? `<div class="faq-comm-body mt small muted" hidden style="padding:8px 10px;background:var(--glass);border-radius:8px;border:1px solid var(--line);">${E(commA)}</div>` : ""}
+              ${verifiedRecs.length ? `
+                <div class="faq-shloka-body shloka-body mt" aria-hidden="true">
+                  ${verifiedRecs.map((r) => `<div class="sa" style="margin-bottom:6px;">${E(r.sanskrit)}</div><div class="small muted">${E(r.id)}</div>`).join("")}
+                </div>
+              ` : ""}
+              ${faqSummaryOnlyLabels.length ? `<p class="small muted mt mb0">📜 ${E(faqSummaryOnlyLabels.join("; "))}</p>` : ""}
+              ${hasAyur ? `<p class="small muted mt mb0">📜 <b>${isHi ? "आयुर्वेद संदर्भ:" : "Ayurveda Ref:"}</b> ${E(f.ayur_ref)}</p>` : ""}
+              ${f.modern_ref ? `<p class="small muted mt mb0">🩺 <b>${isHi ? "आधुनिक संदर्भ:" : "Modern Ref:"}</b> ${E(f.modern_ref)}</p>` : ""}
+            </div>`;
+          }).join("") : `<p class="muted mt">${isHi ? "कोई प्रश्न नहीं मिला।" : "No FAQs matched your search."}</p>`}
+          ${filtered.length > 40 ? `<p class="small muted mt">${isHi ? `शीर्ष 40 प्रश्न दिखाए जा रहे हैं (कुल ${filtered.length}) — सटीक परिणाम के लिए माह चुनें या खोजें।` : `Showing top 40 of ${filtered.length} — select a month or search to narrow down.`}</p>` : ""}
         </div>
       </div>
     </div>`;
@@ -1741,6 +1964,8 @@
       case "minor": return secMinor();
       case "high_risk": return secHighRisk();
       case "fetus": return secFetus();
+      case "invest_immun": return secInvestImmun();
+      case "faq": return secFaq();
       default: return viewHome();
     }
   }
@@ -1864,6 +2089,56 @@
       const first = app.firstElementChild;
       if (first) first.classList.add("page-enter");
     }
+
+    if (S.screen === "section" && S.activeSection === "psychology") {
+      mountLotusBreathing();
+    } else {
+      disposeLotusBreathing();
+    }
+  }
+
+  function disposeLotusBreathing() {
+    if (S.breathPreTimer) { clearInterval(S.breathPreTimer); S.breathPreTimer = null; }
+    if (S.breathTickTimer) { clearInterval(S.breathTickTimer); S.breathTickTimer = null; }
+    if (S.breathingTimer) { clearTimeout(S.breathingTimer); S.breathingTimer = null; }
+    S.breathingActive = false;
+    if (S.lotusInstance && typeof S.lotusInstance.dispose === "function") {
+      try { S.lotusInstance.dispose(); } catch (e) {}
+    }
+    S.lotusInstance = null;
+  }
+
+  function mountLotusBreathing() {
+    const host = $("#lotusBreathHost");
+    if (!host || typeof window.initLotusOmBreathing !== "function") return;
+    if (S.lotusInstance && typeof S.lotusInstance.dispose === "function") {
+      try { S.lotusInstance.dispose(); } catch (e) {}
+      S.lotusInstance = null;
+    }
+    const paceMap = { slow: [5, 7], medium: [4, 6], fast: [3, 4] };
+    const [inS, outS] = paceMap[S.breathPace || "medium"] || [4, 6];
+    const isHi = S.lang === "hi";
+    S.lotusInstance = window.initLotusOmBreathing(host, {
+      inhaleSec: inS,
+      exhaleSec: outS,
+      omEnabled: Boolean(S.breathOm),
+      audioPath: "assets/audio/om-chant.mp3",
+      loadFonts: false,
+      maxSize: 250,
+      labels: {
+        inhale: isHi ? "अब सांस लें" : "Inhale now",
+        exhale: isHi ? "अब सांस छोड़ें" : "Exhale now",
+        idle: isHi ? "तैयार हो जाएँ" : "Get ready"
+      },
+      onPhaseChange(ph) {
+        const lbl = $("#breathLabel");
+        if (lbl && S.breathingActive) {
+          lbl.textContent = ph === "inhale"
+            ? (isHi ? `अब सांस लें (${inS}s)` : `Inhale now (${inS}s)`)
+            : (isHi ? `अब सांस छोड़ें (${outS}s)` : `Exhale now (${outS}s)`);
+        }
+      }
+    });
   }
 
   /* ------------------------------ ACTIONS ------------------------------ */
@@ -1968,6 +2243,7 @@
         edd: calc.edd,
         language: langSel,
         firstPregnancy: val("f_first") !== "no",
+        pregnancyTest: val("f_preg_test") === "yes" ? "yes" : "no",
         updatedAt: Date.now()
       });
 
@@ -1990,8 +2266,57 @@
       window.scrollTo(0, 0);
     },
     "lakshana-tab"(el) {
-      S.lakshanaTab = el.dataset.v === "opposite" ? "opposite" : "signs";
+      S.lakshanaTab = el.dataset.v || "sadyo";
       render();
+    },
+    "open-month-card"(el) {
+      S.dosMonth = Number(el.dataset.v) || 1;
+      S.dosTab = "monthly";
+      S.activeSection = "dos_donts";
+      S.screen = "section";
+      render();
+      window.scrollTo(0, 0);
+    },
+    "fetus-prev"() {
+      const p = DB.getSelfProfile() || {};
+      const cur = Math.max(1, Math.min(10, Number(S.fetusMonth || p.month || 1)));
+      if (cur > 1) {
+        S.fetusMonth = cur - 1;
+        render();
+      }
+    },
+    "fetus-next"() {
+      const p = DB.getSelfProfile() || {};
+      const cur = Math.max(1, Math.min(10, Number(S.fetusMonth || p.month || 1)));
+      if (cur < 10) {
+        S.fetusMonth = cur + 1;
+        render();
+      }
+    },
+    "faq-month"(el) {
+      S.faqMonth = el.dataset.v || "all";
+      render();
+    },
+    "toggle-faq-en"(el) {
+      const card = el.closest(".faq-card");
+      const body = card && card.querySelector(".faq-comm-body");
+      if (!body) return;
+      const isHi = S.lang === "hi";
+      body.hidden = !body.hidden;
+      el.textContent = body.hidden
+        ? (isHi ? "💬 English commentary" : "💬 हिंदी टिप्पणी")
+        : (isHi ? "💬 Hide English commentary" : "💬 हिंदी टिप्पणी छिपाएँ");
+    },
+    "toggle-faq-shloka"(el) {
+      const card = el.closest(".faq-card");
+      const body = card && card.querySelector(".faq-shloka-body");
+      if (!body) return;
+      const isHi = S.lang === "hi";
+      const isOpen = body.classList.toggle("open");
+      body.setAttribute("aria-hidden", isOpen ? "false" : "true");
+      el.textContent = isOpen
+        ? (isHi ? "📜 श्लोक छिपाएँ" : "📜 Hide Shloka")
+        : (isHi ? "📜 श्लोक देखें" : "📜 View Shloka");
     },
     "dos-tab"(el) {
       S.dosTab = el.dataset.v || "monthly";
@@ -2047,127 +2372,94 @@
     },
     "breath-dur"(el) {
       S.breathMins = Number(el.dataset.v) || 1;
-      if (S.breathingActive) H["breath-toggle"]();
-      else render();
+      S.breathThankYou = false;
+      disposeLotusBreathing();
+      render();
     },
     "breath-pace"(el) {
       S.breathPace = el.dataset.v || "medium";
-      if (S.breathingActive) H["breath-toggle"]();
-      else render();
+      S.breathThankYou = false;
+      const paceMap = { slow: [5, 7], medium: [4, 6], fast: [3, 4] };
+      const [inS, outS] = paceMap[S.breathPace] || [4, 6];
+      if (S.lotusInstance && typeof S.lotusInstance.setPace === "function") {
+        S.lotusInstance.setPace(inS, outS);
+      }
+      if (!S.breathingActive) render();
     },
     "toggle-om"(el) {
       S.breathOm = Boolean(el.checked);
-      render();
-    },
-    "toggle-tone"(el) {
-      S.breathTone = Boolean(el.checked);
-      if (!S.breathTone && S.audioCtx) {
-        try { S.audioCtx.close(); } catch (e) {}
-        S.audioCtx = null;
+      if (S.lotusInstance && typeof S.lotusInstance.setOmEnabled === "function") {
+        S.lotusInstance.setOmEnabled(S.breathOm);
       }
+    },
+    "breath-mute"() {
+      S.breathOm = false;
+      const sw = $("#omSwitch");
+      if (sw) sw.checked = false;
+      if (S.lotusInstance && typeof S.lotusInstance.setOmEnabled === "function") {
+        S.lotusInstance.setOmEnabled(false);
+      }
+      toast(S.lang === "hi" ? "ॐ ध्वनि बंद की गई" : "Om audio muted");
     },
     "breath-toggle"() {
       const isHi = S.lang === "hi";
-      const stopBreath = () => {
-        S.breathingActive = false;
-        if (S.breathingTimer) clearTimeout(S.breathingTimer);
-        if (S.breathTickTimer) clearInterval(S.breathTickTimer);
-        S.breathingTimer = null;
-        S.breathTickTimer = null;
-        if (S.audioCtx) {
-          try { S.audioCtx.close(); } catch (e) {}
-          S.audioCtx = null;
-        }
-      };
-
       if (S.breathingActive) {
-        stopBreath();
+        if (S.breathPreTimer) { clearInterval(S.breathPreTimer); S.breathPreTimer = null; }
+        if (S.breathTickTimer) { clearInterval(S.breathTickTimer); S.breathTickTimer = null; }
+        S.breathingActive = false;
+        if (S.lotusInstance && typeof S.lotusInstance.stop === "function") S.lotusInstance.stop();
         render();
         return;
       }
 
+      if (!S.lotusInstance) mountLotusBreathing();
       S.breathingActive = true;
+      S.breathThankYou = false;
       const btn = $("#breathBtn");
       if (btn) btn.textContent = isHi ? "⏸ रोकें" : "⏸ Stop";
 
-      const paceMap = {
-        slow: { inMs: 5000, outMs: 7000 },
-        medium: { inMs: 4000, outMs: 6000 },
-        fast: { inMs: 3000, outMs: 4000 }
-      };
-      const cur = paceMap[S.breathPace] || paceMap.medium;
-      S.breathEndAt = Date.now() + (S.breathMins || 1) * 60000;
+      let pre = 4;
+      const lbl = $("#breathLabel");
+      if (lbl) lbl.textContent = isHi ? `तैयार हो जाएँ: ${pre}` : `Get ready: ${pre}`;
 
-      const playChime = (freq, durSec) => {
-        if (!S.breathTone) return;
-        try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          if (!S.audioCtx) S.audioCtx = new AC();
-          const osc = S.audioCtx.createOscillator();
-          const gain = S.audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.001, S.audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.035, S.audioCtx.currentTime + 0.15);
-          gain.gain.exponentialRampToValueAtTime(0.001, S.audioCtx.currentTime + durSec);
-          osc.connect(gain);
-          gain.connect(S.audioCtx.destination);
-          osc.start();
-          osc.stop(S.audioCtx.currentTime + durSec + 0.05);
-        } catch (e) { /* ignore */ }
-      };
-
-      const setAum = (litId) => {
-        ["aumA", "aumU", "aumM"].forEach((id) => {
-          const el = $("#" + id);
-          if (el) el.classList.toggle("lit", id === litId);
-        });
-      };
-
-      S.breathTickTimer = setInterval(() => {
-        const rem = Math.max(0, Math.ceil((S.breathEndAt - Date.now()) / 1000));
-        const cd = $("#breathCountdown");
-        if (cd) {
-          const mm = Math.floor(rem / 60);
-          const ss = String(rem % 60).padStart(2, "0");
-          cd.textContent = `${mm}:${ss}`;
-        }
-        if (rem <= 0) {
-          stopBreath();
-          render();
-          toast(isHi ? "साँस अभ्यास पूर्ण हुआ" : "Breathing practice completed");
-        }
-      }, 500);
-
-      const phases = [
-        { cls: "inhale", hi: `गहरी साँस अंदर लें (${cur.inMs / 1000}s)`, en: `Inhale Gently (${cur.inMs / 1000}s)`, ms: cur.inMs, aum: "aumA", freq: 220 },
-        { cls: "exhale", hi: `धीरे साँस बाहर छोड़ें (${cur.outMs / 1000}s)`, en: `Exhale Slowly (${cur.outMs / 1000}s)`, ms: cur.outMs, aum: "aumU", freq: 174 }
-      ];
-      let idx = 0;
-      const step = () => {
-        if (!S.breathingActive) return;
-        const lotus = $("#breathLotus");
-        const l = $("#breathLabel");
-        if (!lotus) {
-          stopBreath();
+      S.breathPreTimer = setInterval(() => {
+        if (!S.breathingActive) {
+          clearInterval(S.breathPreTimer);
+          S.breathPreTimer = null;
           return;
         }
-        const ph = phases[idx % phases.length];
-        lotus.style.transitionDuration = (ph.ms / 1000) + "s";
-        lotus.setAttribute("class", "breath-lotus-svg " + ph.cls);
-        if (l) l.textContent = S.lang === "hi" ? ph.hi : ph.en;
-        if (S.breathOm) {
-          setAum(ph.aum);
-          if (ph.cls === "exhale") {
-            setTimeout(() => { if (S.breathingActive && S.breathOm) setAum("aumM"); }, Math.round(ph.ms * 0.5));
-          }
+        pre -= 1;
+        if (pre > 0) {
+          if (lbl) lbl.textContent = isHi ? `तैयार हो जाएँ: ${pre}` : `Get ready: ${pre}`;
+          return;
         }
-        playChime(ph.freq, Math.min(1.8, ph.ms / 2000));
-        idx++;
-        S.breathingTimer = setTimeout(step, ph.ms);
-      };
-      step();
+        clearInterval(S.breathPreTimer);
+        S.breathPreTimer = null;
+
+        if (S.lotusInstance && typeof S.lotusInstance.start === "function") {
+          S.lotusInstance.start();
+        }
+
+        S.breathEndAt = Date.now() + (S.breathMins || 1) * 60000;
+        S.breathTickTimer = setInterval(() => {
+          const rem = Math.max(0, Math.ceil((S.breathEndAt - Date.now()) / 1000));
+          const cd = $("#breathCountdown");
+          if (cd) {
+            const mm = Math.floor(rem / 60);
+            const ss = String(rem % 60).padStart(2, "0");
+            cd.textContent = `${mm}:${ss}`;
+          }
+          if (rem <= 0) {
+            clearInterval(S.breathTickTimer);
+            S.breathTickTimer = null;
+            S.breathingActive = false;
+            S.breathThankYou = true;
+            if (S.lotusInstance && typeof S.lotusInstance.stop === "function") S.lotusInstance.stop();
+            render();
+            toast(isHi ? "🙏 धन्यवाद! साँस अभ्यास पूर्ण हुआ" : "🙏 Thank you! Breathing practice completed");
+          }
+        }, 500);
+      }, 1000);
     },
     "epds-opt"(el) {
       const q = Number(el.dataset.q);
@@ -2415,6 +2707,19 @@
     }
   });
 
+  document.addEventListener("input", (e) => {
+    if (e.target.id === "faqSearchInput") {
+      S.faqQuery = e.target.value || "";
+      const pos = e.target.selectionStart;
+      render();
+      const inp = $("#faqSearchInput");
+      if (inp) {
+        inp.focus();
+        try { inp.setSelectionRange(pos, pos); } catch (err) {}
+      }
+    }
+  });
+
   async function runAsk(q) {
     const cleanQ = String(q || "").trim().slice(0, 500);
     if (!cleanQ) return toast(S.lang === "hi" ? "कृपया पहले प्रश्न लिखें" : "Please enter a question", true);
@@ -2497,13 +2802,17 @@
     Promise.all([
       DB.loadRecords(),
       DB.loadSuprajaaRecords ? DB.loadSuprajaaRecords() : Promise.resolve(),
-      DB.loadConcerns ? DB.loadConcerns() : Promise.resolve()
+      DB.loadConcerns ? DB.loadConcerns() : Promise.resolve(),
+      DB.loadFaq ? DB.loadFaq() : Promise.resolve(),
+      DB.loadInvestImmun ? DB.loadInvestImmun() : Promise.resolve(),
+      DB.loadHighriskModern ? DB.loadHighriskModern() : Promise.resolve(),
+      DB.loadFetalModern ? DB.loadFetalModern() : Promise.resolve()
     ]).then(() => {
       if (window.RAG && window.RAG.setRecords) {
         window.RAG.setRecords(DB.getVerifiedRecords());
       }
       if (S.screen === "section" || S.screen === "ask" || S.screen === "home") render();
     });
-    window.AyurGarbha = { S, render, evaluateRedFlags, buildWhatsAppUrl, buildIcsContent };
+    window.AyurGarbha = { S, render, evaluateRedFlags };
   })();
 })();

@@ -1,0 +1,2403 @@
+[
+  {
+    "n": 1,
+    "ref": "Q-1",
+    "stage": "pregnancy",
+    "month": 1,
+    "q_hi": "Fertilization के कितने दिन बाद बच्चा Uterus में चिपकता है?",
+    "q_en": "How many days after fertilization does the embryo implant in the uterus?",
+    "a_hi": "निषेचन (Fertilization) के लगभग 6 से 10 दिन बाद ब्लास्टोसिस्ट (Blastocyst) गर्भाशय की अंदरूनी परत (Endometrium) में स्थापित (Implant) होता है।",
+    "a_en": "About 6 to 10 days after fertilization, the blastocyst implants into the inner lining (endometrium) of the uterus.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/९; सुश्रुत संहिता शारीरस्थान ३/१८ (गर्भ के प्रारंभिक संमूर्च्छन व कलल अवस्था का वर्णन)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 2 (Implantation, p. 25–26); Langman’s Medical Embryology.",
+    "record_ids": [
+      "CH-SHA-4-9",
+      "SU-SHA-3-18-m1",
+      "SU-SHA-3-18-m3",
+      "SU-SHA-3-18-m4"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 2,
+    "ref": "Q-2",
+    "stage": "pregnancy",
+    "month": 1,
+    "q_hi": "बच्चा बनने की शुरुआत कहाँ से होती है?",
+    "q_en": "Where does the development of a baby begin?",
+    "a_hi": "गर्भ निर्माण की शुरुआत फैलोपियन ट्यूब (Fallopian Tube / Ampulla) में स्त्री के अंडाणु (Ovum) और पुरुष के शुक्राणु (Sperm) के निषेचन (Fertilization) से होती है, जिसके बाद युग्मनज (Zygote) गर्भाशय की ओर बढ़ता है।",
+    "a_en": "Development begins in the ampullary region of the Fallopian tube when the sperm fertilizes the ovum to form a zygote, which then travels toward the uterus.",
+    "ayur_ref": "चरक संहिता शारीरस्थान २/२३ एवं ४/९ (शुक्र-शोणित संयोग से गर्भधारण); सुश्रुत संहिता शारीरस्थान ३/१८।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 2 (Fertilization, p. 23–24).",
+    "record_ids": [
+      "CH-SHA-2-23",
+      "CH-SHA-4-9",
+      "SU-SHA-3-18-m1",
+      "SU-SHA-3-18-m3",
+      "SU-SHA-3-18-m4"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 3,
+    "ref": "Q-3",
+    "stage": "pregnancy",
+    "month": 1,
+    "q_hi": "Pregnancy के पहले महीने में बच्चे का आकार कितना होता है?",
+    "q_en": "What is the size of the baby during the first month of pregnancy?",
+    "a_hi": "चौथे गर्भावस्था सप्ताह (4 Weeks Gestational Age) के अंत तक भ्रूण (Embryo) अत्यंत सूक्ष्म होता है—लगभग 2 से 4 मिलीमीटर (खसखस या तिल के दाने के बराबर)।",
+    "a_en": "By the end of the 4th gestational week, the embryo is tiny—approximately 2 to 4 millimeters long (about the size of a poppy or sesame seed).",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/९ (अव्यक्तविग्रह व खेटभूत स्वरूप); सुश्रुत संहिता शारीरस्थान ३/१८ (कलल स्वरूप)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 3 & Ch. 4; WHO Manual of Diagnostic Ultrasound.",
+    "record_ids": [
+      "CH-SHA-4-9",
+      "SU-SHA-3-18-m1",
+      "SU-SHA-3-18-m3",
+      "SU-SHA-3-18-m4"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 4,
+    "ref": "Q-4",
+    "stage": "pregnancy",
+    "month": 1,
+    "q_hi": "क्या पहले महीने में बच्चे का दिल बनना शुरू हो जाता है?",
+    "q_en": "Does the baby's heart start forming in the first month?",
+    "a_hi": "हाँ, तीसरे भ्रूणीय सप्ताह (लगभग 5वें गर्भावस्था सप्ताह) के आसपास आदिम हृदय नलिका (Primitive Heart Tube) का निर्माण और उसमें संकुचन शुरू हो जाता है।",
+    "a_en": "Yes, around the 3rd embryonic week (approximately the 5th gestational week), the primitive heart tube forms and begins to contract.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/९ (सदसद्भूताङ्गावयवः — सूक्ष्म अवयवों की उत्पत्ति प्रारंभ)।",
+    "modern_ref": "Langman’s Medical Embryology (Cardiovascular System); DC Dutta’s Textbook of Obstetrics, Ch. 4.",
+    "record_ids": [
+      "CH-SHA-4-9"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 5,
+    "ref": "Q-5",
+    "stage": "pregnancy",
+    "month": 1,
+    "q_hi": "Heartbeat कब शुरू होती है?",
+    "q_en": "When does the fetal heartbeat start?",
+    "a_hi": "गर्भावस्था के लगभग 5वें सप्ताह (Gestational Age) में आदिम हृदय नलिका में पहली धड़कन (Cardiac contractions) शुरू होती है, जो 5.5 से 6 सप्ताह पर ट्रांसवैजाइनल अल्ट्रासाउंड (TVS) में दिखाई देती है।",
+    "a_en": "Early cardiac contractions begin around the 5th gestational week and typically become visible on a transvaginal ultrasound (TVS) at 5.5 to 6 weeks.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/९; सुश्रुत संहिता शारीरस्थान ३/१८ (प्रथम मास में अवयव अव्यक्त रहते हैं; हृदय की स्पष्ट अभिव्यक्ति चतुर्थ मास में वर्णित है)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (p. 77); ISUOG Practice Guidelines.",
+    "record_ids": [
+      "CH-SHA-4-9",
+      "SU-SHA-3-18-m1",
+      "SU-SHA-3-18-m3",
+      "SU-SHA-3-18-m4"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 6,
+    "ref": "Q-6",
+    "stage": "pregnancy",
+    "month": 1,
+    "q_hi": "क्या पहले महीने में Ultrasound से बच्चा दिखाई देता है?",
+    "q_en": "Is the baby visible on an ultrasound in the first month?",
+    "a_hi": "4 सप्ताह तक सामान्य अल्ट्रासाउंड में भ्रूण दिखाई नहीं देता। लगभग 4.5–5 सप्ताह पर TVS में केवल गर्भ की थैली (Gestational Sac) दिखती है और 6 सप्ताह पर भ्रूण व धड़कन स्पष्ट होती है।",
+    "a_en": "At 4 weeks, the embryo is too small to be seen on routine ultrasound. A gestational sac becomes visible on TVS around 4.5–5 weeks, and the fetal pole with heartbeat appears around 6 weeks.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/९ (अव्यक्तविग्रहः — स्थूल रूप से अव्यक्त)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Diagnosis of Pregnancy, p. 77).",
+    "record_ids": [
+      "CH-SHA-4-9"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 7,
+    "ref": "Q-7",
+    "stage": "pregnancy",
+    "month": 1,
+    "q_hi": "क्या Pregnancy में Period जैसा दर्द होना सामान्य है?",
+    "q_en": "Is mild period-like cramping normal in early pregnancy?",
+    "a_hi": "गर्भाशय में भ्रूण के आरोपण (Implantation) और गर्भाशय के फैलने के कारण हल्का खिंचाव या मरोड़ होना सामान्य हो सकता है, लेकिन तेज दर्द या रक्तस्राव होने पर तुरंत डॉक्टर को दिखाना आवश्यक है।",
+    "a_en": "Mild cramping or pulling sensations due to implantation and uterine expansion can be normal, but severe pain or bleeding requires immediate medical evaluation.",
+    "ayur_ref": "चरक संहिता शारीरस्थान २/२३ (सद्यो गृहीतगर्भा में 'हृदये व्यथा' व 'अङ्गमर्द' का उल्लेख)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 & Ch. 10 (Minor Ailments in Pregnancy, p. 114).",
+    "record_ids": [
+      "CH-SHA-2-23"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 8,
+    "ref": "Q-8",
+    "stage": "pregnancy",
+    "month": 1,
+    "q_hi": "Implantation Bleeding और Period में क्या अंतर है?",
+    "q_en": "What is the difference between implantation bleeding and a regular period?",
+    "a_hi": "इम्प्लांटेशन ब्लीडिंग बहुत हल्की (Spotting), गुलाबी या भूरे रंग की होती है और 1–2 दिन में बंद हो जाती है, जबकि पीरियड का रक्तस्राव गहरे लाल रंग का, अधिक मात्रा में और 3–7 दिनों तक चलता है।",
+    "a_en": "Implantation bleeding is very light spotting (pink or brown) lasting 1–2 days without clots, whereas menstrual bleeding is heavier, bright-to-dark red, and lasts 3–7 days.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१६ (गर्भधारण के पश्चात् आर्तव का अदर्शन — 'तद् यदाऽऽर्तवमस्या न दृश्यते')।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Amenorrhea in First Trimester, p. 73).",
+    "record_ids": [
+      "CH-SHA-4-16"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 9,
+    "ref": "Q-9",
+    "stage": "pregnancy",
+    "month": 1,
+    "q_hi": "Pregnancy के पहले महीने में उल्टी क्यों आती है?",
+    "q_en": "Why do nausea and vomiting occur in the first month of pregnancy?",
+    "a_hi": "गर्भावस्था की शुरुआत में शरीर में β-hCG और एस्ट्रोजन हार्मोन के तेजी से बढ़ने तथा पाचन गति धीमी होने के कारण जी मिचलाना और उल्टी (Morning Sickness) होती है।",
+    "a_en": "Rapidly rising levels of β-hCG and estrogen hormones, along with slowed gastrointestinal motility, trigger nausea and vomiting (morning sickness) in early pregnancy.",
+    "ayur_ref": "चरक संहिता शारीरस्थान २/२३ (निष्ठीविका — बार-बार थूक आना) एवं ४/१६ (निष्ठीविका छर्दिर्वाऽस्या भवति)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (p. 73) & Ch. 15 (Vomiting in Pregnancy, p. 180).",
+    "record_ids": [
+      "CH-SHA-2-23",
+      "CH-SHA-4-16"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 10,
+    "ref": "Q-11",
+    "stage": "pregnancy",
+    "month": 1,
+    "q_hi": "क्या इस समय माँ को पता भी नहीं होता कि वह Pregnant है?",
+    "q_en": "Can a woman be pregnant in the first month without knowing it?",
+    "a_hi": "हाँ, क्योंकि चिकित्सा गणना के अनुसार गर्भावस्था के पहले 2 सप्ताह वास्तव में ओव्यूलेशन से पहले के होते हैं, और पीरियड मिस होने तक महिला को अक्सर गर्भधारण का पता नहीं चलता।",
+    "a_en": "Yes, because clinically gestational age is calculated from the last menstrual period (LMP), meaning the first two weeks precede conception and pregnancy is usually noticed only after a missed period.",
+    "ayur_ref": "चरक संहिता शारीरस्थान २/२३ (सद्यो गृहीतगर्भा के सूक्ष्म लक्षणों से ही प्रारंभिक अनुमान संभव)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Estimation of Gestational Age, p. 83).",
+    "record_ids": [
+      "CH-SHA-2-23"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 11,
+    "ref": "Q-13",
+    "stage": "pregnancy",
+    "month": 2,
+    "q_hi": "दूसरे महीने में बच्चे का आकार कितना होता है?",
+    "q_en": "What is the size of the baby in the second month of pregnancy?",
+    "a_hi": "आठवें सप्ताह (8 Weeks) के अंत तक भ्रूण की लंबाई (Crown-Rump Length) लगभग 1.6 से 2.5 सेंटीमीटर (एक राजमा के दाने या छोटे अंगूर के बराबर) हो जाती है।",
+    "a_en": "By the end of the 8th week, the embryo's Crown-Rump Length (CRL) reaches about 1.6 to 2.5 cm (roughly the size of a kidney bean or raspberry).",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१० (द्वितीये मासि घनः संपद्यते पिण्डः पेश्यर्बुदं वा); सुश्रुत संहिता शारीरस्थान ३/१९।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4 & Ch. 11 (CRL Measurement).",
+    "record_ids": [
+      "SU-SHA-3-19"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 12,
+    "ref": "Q-14",
+    "stage": "pregnancy",
+    "month": 2,
+    "q_hi": "क्या अब बच्चे का Heartbeat Ultrasound में दिखाई देने लगता है?",
+    "q_en": "Does the baby's heartbeat become visible on an ultrasound in the second month?",
+    "a_hi": "हाँ, दूसरे महीने (5.5 से 8 सप्ताह) में ट्रांसवैजाइनल या एब्डॉमिनल अल्ट्रासाउंड पर भ्रूण की हृदय गति (110–160 धड़कन प्रति मिनट) स्पष्ट रूप से दिखाई देती है।",
+    "a_en": "Yes, during the second month (5.5 to 8 weeks), fetal cardiac activity (typically 110–160 bpm) is clearly visible on ultrasound.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१०; सुश्रुत संहिता शारीरस्थान ३/१९ (द्वितीय मास में गर्भ का घनीभूत होना)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (p. 77); WHO Manual of Diagnostic Ultrasound.",
+    "record_ids": [
+      "SU-SHA-3-19"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 13,
+    "ref": "Q-15",
+    "stage": "pregnancy",
+    "month": 2,
+    "q_hi": "Heartbeat दिखाई देना और सुनाई देना क्या अलग-अलग बातें हैं?",
+    "q_en": "Are seeing the heartbeat on ultrasound and hearing it via Doppler two different things?",
+    "a_hi": "हाँ, 5.5–6 सप्ताह पर अल्ट्रासाउंड मशीन की स्क्रीन पर धड़कन की तरंगें 'दिखाई' देती हैं, जबकि सामान्य हैंडहेल्ड डॉप्लर (Doppler) से पेट के ऊपर से धड़कन की आवाज लगभग 10–12 सप्ताह के बाद 'सुनाई' देती है।",
+    "a_en": "Yes, cardiac motion is visually seen on ultrasound as early as 5.5–6 weeks, whereas audible heart sounds via a handheld clinical Doppler are usually heard around 10–12 weeks.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/१९ (आयुर्वेद में सूक्ष्म से स्थूल क्रमशः अभिव्यक्ति का सिद्धांत)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Fetal Heart Sound, p. 79).",
+    "record_ids": [
+      "SU-SHA-3-19"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 14,
+    "ref": "Q-16",
+    "stage": "pregnancy",
+    "month": 2,
+    "q_hi": "क्या इस महीने बच्चे के हाथ-पैर बनने लगते हैं?",
+    "q_en": "Do the baby's arms and legs start forming in the second month?",
+    "a_hi": "हाँ, 5वें से 8वें सप्ताह के बीच भ्रूण में हाथ और पैरों की कलियाँ (Limb Buds) निकलती हैं और उंगलियों व पंजों की प्रारंभिक रूपरेखा बनने लगती है।",
+    "a_en": "Yes, between weeks 5 and 8, upper and lower limb buds emerge and gradually differentiate into arms, legs, hands, and feet.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१०; सुश्रुत संहिता शारीरस्थान ३/१९–२० (द्वितीय मास में घन स्वरूप और तृतीय में पञ्च पिण्डिकाएँ)।",
+    "modern_ref": "Langman’s Medical Embryology (Limb Development); DC Dutta’s Textbook of Obstetrics, Ch. 4.",
+    "record_ids": [
+      "SU-SHA-3-19",
+      "SU-SHA-3-20"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 15,
+    "ref": "Q-17",
+    "stage": "pregnancy",
+    "month": 2,
+    "q_hi": "बच्चे का Brain कब विकसित होना शुरू होता है?",
+    "q_en": "When does the baby's brain begin to develop?",
+    "a_hi": "मस्तिष्क और रीढ़ की हड्डी का निर्माण तीसरे भ्रूणीय सप्ताह (5वें गर्भावस्था सप्ताह) में न्यूरल ट्यूब (Neural Tube) के बंद होने के साथ शुरू होता है और दूसरे महीने में तेजी से विकसित होता है।",
+    "a_en": "Brain and spinal cord development begins in the 3rd embryonic week (5th gestational week) with neural tube closure and progresses rapidly throughout the second month.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१०; सुश्रुत संहिता शारीरस्थान ३/१९ (पंचमहाभूतों के संयोग से अंग निर्माण प्रारंभ)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4 & Ch. 10 (Folic Acid for Neural Tube, p. 112).",
+    "record_ids": [
+      "SU-SHA-3-19"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 16,
+    "ref": "Q-18",
+    "stage": "pregnancy",
+    "month": 2,
+    "q_hi": "क्या बच्चे का चेहरा बनने लगता है?",
+    "q_en": "Does the baby's face start forming in the second month?",
+    "a_hi": "हाँ, 6 से 8 सप्ताह के बीच आँखों के गड्ढे, नाक की नोक, कान के प्रारंभिक भाग और ऊपरी होंठ व तालू की संरचना बनने लगती है।",
+    "a_en": "Yes, between weeks 6 and 8, facial features including the eyes, nasal tip, external ear buds, upper lip, and palate begin forming.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१०; सुश्रुत संहिता शारीरस्थान ३/१९।",
+    "modern_ref": "Langman’s Medical Embryology (Head and Neck Development).",
+    "record_ids": [
+      "SU-SHA-3-19"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 17,
+    "ref": "Q-19",
+    "stage": "pregnancy",
+    "month": 2,
+    "q_hi": "माँ को सुबह ज्यादा उल्टी क्यों आती है?",
+    "q_en": "Why is nausea or vomiting often worse in the morning?",
+    "a_hi": "रात भर खाली पेट रहने से ब्लड शुगर कम होने, खाली पेट में एसिड बनने और सुबह के समय गर्भावस्था हार्मोनों (hCG) के उच्च स्तर के कारण सुबह अधिक उबकाई महसूस होती है।",
+    "a_en": "Overnight fasting lowers blood glucose and increases stomach acid sensitivity, which combined with peak early-pregnancy hCG levels worsens morning nausea.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१६ (निष्ठीविका छर्दिर्वाऽस्या भवति, अरोचकोऽम्लकामता च)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 15 (Vomiting in Pregnancy, p. 180).",
+    "record_ids": [
+      "CH-SHA-4-16"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 18,
+    "ref": "Q-20",
+    "stage": "pregnancy",
+    "month": 2,
+    "q_hi": "क्या Pregnancy में किसी खास खाने की तेज इच्छा होना सामान्य है?",
+    "q_en": "Is it normal to have strong food cravings during pregnancy?",
+    "a_hi": "हाँ, हार्मोनल बदलावों के कारण स्वाद और गंध की संवेदनशीलता बदल जाती है, जिससे खट्टा, मीठा या किसी विशेष भोजन की इच्छा (Cravings) या अरुचि होना सामान्य है।",
+    "a_en": "Yes, hormonal shifts alter taste and smell sensitivity, making specific food cravings or aversions very common during pregnancy.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१६ (अम्लकामता च श्रद्धा च भवतीष्टानामिष्टानां च)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 & Ch. 10 (Antenatal Diet & Cravings).",
+    "record_ids": [
+      "CH-SHA-4-16"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 19,
+    "ref": "Q-21",
+    "stage": "pregnancy",
+    "month": 2,
+    "q_hi": "क्या इस महीने पेट बाहर निकलता है?",
+    "q_en": "Does the baby bump show in the second month?",
+    "a_hi": "आठवें सप्ताह तक गर्भाशय एक बड़े संतरे या मुर्गी के अंडे के आकार का होता है और श्रोणि (Pelvis) के अंदर ही रहता है, इसलिए पेट बाहर से नहीं दिखता (केवल गैस/ब्लोटिंग से हल्का भारीपन लग सकता है)।",
+    "a_en": "At 8 weeks, the uterus is about the size of a large orange and remains inside the pelvic cavity, so a true baby bump is not yet visible (though bloating may occur).",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१० (गर्भ का सूक्ष्म घन स्वरूप)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 5 (Changes in Uterus, p. 52) & Ch. 7 (p. 74).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 20,
+    "ref": "Q-22",
+    "stage": "pregnancy",
+    "month": 2,
+    "q_hi": "क्या बिना किसी Pregnancy Symptom के भी Pregnancy स्वस्थ हो सकती है?",
+    "q_en": "Can a pregnancy be completely healthy even without symptoms like nausea?",
+    "a_hi": "हाँ, हर महिला के शरीर में हार्मोन के प्रति प्रतिक्रिया अलग होती है। उल्टी या जी मिचलाना न होने का अर्थ यह नहीं है कि गर्भ अस्वस्थ है; अल्ट्रासाउंड में बच्चे की धड़कन ही असली प्रमाण है।",
+    "a_en": "Yes, every woman responds differently to pregnancy hormones. Having mild or no nausea does not indicate a problem; fetal cardiac activity on ultrasound is the true sign of health.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१६ (लक्षणों की अभिव्यक्ति प्रकृति व बल अनुसार भिन्न हो सकती है)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Subjective Symptoms, p. 73).",
+    "record_ids": [
+      "CH-SHA-4-16"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 21,
+    "ref": "Q-23",
+    "stage": "pregnancy",
+    "month": 2,
+    "q_hi": "क्या इस समय गर्भपात का खतरा ज्यादा होता है?",
+    "q_en": "Is the risk of miscarriage higher during the second month?",
+    "a_hi": "हाँ, लगभग 80% स्वतः गर्भपात (Miscarriages) पहली तिमाही (पहले 12 सप्ताह) में होते हैं, जिनका मुख्य कारण भ्रूण में स्वतः होने वाली क्रोमोसोमल त्रुटियाँ होती हैं, न कि माँ की कोई सामान्य गतिविधि।",
+    "a_en": "Yes, roughly 80% of spontaneous miscarriages occur in the first trimester (first 12 weeks), mostly due to random chromosomal abnormalities rather than routine maternal activities.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान १० (गर्भिणी परिचर्या व गर्भस्राव से रक्षा के उपाय)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 16 (Spontaneous Abortion / Miscarriage, p. 185).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 22,
+    "ref": "Q-24",
+    "stage": "pregnancy",
+    "month": 2,
+    "q_hi": "क्या Pregnancy में हल्का Spotting सामान्य है?",
+    "q_en": "Is light spotting normal during the second month of pregnancy?",
+    "a_hi": "पहली तिमाही में लगभग 15–25% महिलाओं को हल्की स्पॉटिंग हो सकती है, लेकिन यह संभावित गर्भपात (Threatened Miscarriage) या एक्टोपिक प्रेगनेंसी का संकेत भी हो सकता है, इसलिए डॉक्टर से जांच अनिवार्य है।",
+    "a_en": "While light spotting occurs in 15–25% of early pregnancies, it can also signal a threatened miscarriage or ectopic pregnancy and must always be evaluated by a doctor.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८ (गर्भस्राव चिकित्सा); सुश्रुत संहिता शारीरस्थान १०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 16 (Threatened Miscarriage, p. 187).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 23,
+    "ref": "Q-25",
+    "stage": "pregnancy",
+    "month": 3,
+    "q_hi": "क्या तीसरे महीने में बच्चा हाथ-पैर हिलाने लगता है?",
+    "q_en": "Does the baby start moving its arms and legs in the third month?",
+    "a_hi": "हाँ, 9 से 12 सप्ताह के बीच भ्रूण हाथ-पैर मोड़ने, उंगलियाँ चलाने और मुँह खोलने जैसी सूक्ष्म हरकतें करने लगता है, जो अल्ट्रासाउंड में स्पष्ट दिखाई देती हैं।",
+    "a_en": "Yes, between weeks 9 and 12, the fetus begins flexing its arms and legs, moving fingers, and opening its mouth, which is clearly visible on ultrasound.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/११ (तृतीये मासि सर्वेन्द्रियाणि सर्वाङ्गावयवाश्च यौगपद्येनाभिनिर्वर्तन्ते); सुश्रुत संहिता शारीरस्थान ३/२०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4; Langman’s Medical Embryology.",
+    "record_ids": [
+      "CH-SHA-4-11",
+      "SU-SHA-3-20"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 24,
+    "ref": "Q-26",
+    "stage": "pregnancy",
+    "month": 3,
+    "q_hi": "क्या बच्चा गर्भ में घूमता भी है?",
+    "q_en": "Does the baby turn and move around in the womb during the third month?",
+    "a_hi": "हाँ, तीसरे महीने में एमनियोटिक द्रव (Amniotic Fluid) के भीतर शिशु का आकार छोटा होने के कारण पर्याप्त जगह होती है, जिससे वह आसानी से तैरता और करवट बदलता है।",
+    "a_en": "Yes, in the third month, the fetus is small relative to the amniotic fluid volume, allowing it to float, turn, and stretch freely.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/२० (अङ्गप्रत्यङ्गविभागश्च सूक्ष्मो भवति)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 3 (Amniotic Fluid Function, p. 42) & Ch. 4.",
+    "record_ids": [
+      "SU-SHA-3-20"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 25,
+    "ref": "Q-27",
+    "stage": "pregnancy",
+    "month": 3,
+    "q_hi": "क्या बच्चा इस समय माँ के पेट में Kick मारता है?",
+    "q_en": "Does the baby kick the mother's womb in the third month?",
+    "a_hi": "शिशु अंदर पैर चलाता तो है, लेकिन वह अभी इतना छोटा (लगभग 6–7 सेमी) और हल्का (14–20 ग्राम) होता है कि उसके पैर गर्भाशय की दीवार पर जोर से नहीं लग पाते।",
+    "a_en": "The fetus does flex and extend its legs, but it is still too small (6–7 cm) and light (14–20 g) to produce a strong kick against the uterine wall.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/११ (अवयवों की सूक्ष्म उत्पत्ति पूर्ण होती है, स्पंदन चतुर्थ मास से स्पष्ट होता है)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Quickening, p. 78).",
+    "record_ids": [
+      "CH-SHA-4-11"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 26,
+    "ref": "Q-28",
+    "stage": "pregnancy",
+    "month": 3,
+    "q_hi": "बच्चा हिलता है लेकिन माँ को महसूस क्यों नहीं होता?",
+    "q_en": "Why can't the mother feel the baby moving in the third month?",
+    "a_hi": "12वें सप्ताह तक शिशु का वजन केवल लगभग 14–20 ग्राम होता है और वह चारों ओर से पानी (Amniotic Fluid) से घिरा रहता है, इसलिए उसकी हलचल गर्भाशय की बाहरी दीवार तक महसूस नहीं होती।",
+    "a_en": "At 12 weeks, the fetus weighs only about 14–20 grams and is cushioned by amniotic fluid, so its movements are too gentle for the mother to feel.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/११ एवं ४/१५ (स्पंदन की अनुभूति चतुर्थ मास में चेतना अभिव्यक्ति के साथ वर्णित)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Second Trimester Quickening, p. 78).",
+    "record_ids": [
+      "CH-SHA-4-11",
+      "CH-SHA-4-15"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 27,
+    "ref": "Q-29",
+    "stage": "pregnancy",
+    "month": 3,
+    "q_hi": "बच्चे की उंगलियाँ और नाखून कब बनने लगते हैं?",
+    "q_en": "When do the baby's fingers, toes, and nails start forming?",
+    "a_hi": "तीसरे महीने (10 से 12 सप्ताह) के अंत तक हाथ और पैर की उंगलियाँ पूरी तरह अलग हो जाती हैं और उन पर नाखूनों की कोमल परतें बनने लगती हैं।",
+    "a_en": "By the end of the third month (weeks 10–12), fingers and toes are completely separated and soft nail beds begin to develop.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/२० (हस्तपादशिरसां पञ्च पिण्डका निर्वर्तन्ते)।",
+    "modern_ref": "Langman’s Medical Embryology (Fetal Period: 9th to 12th Week).",
+    "record_ids": [
+      "SU-SHA-3-20"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 28,
+    "ref": "Q-30",
+    "stage": "pregnancy",
+    "month": 3,
+    "q_hi": "क्या तीसरे महीने में बच्चे के सभी मुख्य अंग बन चुके होते हैं?",
+    "q_en": "Have all major organs of the baby formed by the third month?",
+    "a_hi": "हाँ, 12वें सप्ताह (तीसरे महीने) के अंत तक शिशु के सभी प्रमुख आंतरिक अंग (हृदय, मस्तिष्क, यकृत, गुर्दे, आंतें) बन चुके होते हैं, और इसके बाद के महीनों में उनका आकार और कार्यक्षमता बढ़ती है।",
+    "a_en": "Yes, by the end of the 12th week, all major organ systems are formed; the remaining months are dedicated to growth and functional maturation.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/११ (तृतीये मासि सर्वेन्द्रियाणि सर्वाङ्गावयवाश्च यौगपद्येनाभिनिर्वर्तन्ते)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4 (Organogenesis completed by 12 weeks).",
+    "record_ids": [
+      "CH-SHA-4-11"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 29,
+    "ref": "Q-31",
+    "stage": "pregnancy",
+    "month": 3,
+    "q_hi": "क्या इस समय बच्चे का चेहरा पहचानने लायक बनने लगता है?",
+    "q_en": "Does the baby's face look recognizable by the third month?",
+    "a_hi": "हाँ, तीसरे महीने के अंत तक आँखें चेहरे के सामने की ओर आ जाती हैं, पलकें बन जाती हैं (जो बंद रहती हैं), और कान व ठुड्डी मानव शिशु के रूप में स्पष्ट दिखने लगते हैं।",
+    "a_en": "Yes, by the end of the third month, the eyes move forward to the front of the face, eyelids form and fuse, and the ears and chin take on human proportions.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/११; सुश्रुत संहिता शारीरस्थान ३/२०।",
+    "modern_ref": "Langman’s Medical Embryology (Third Month Fetal Features).",
+    "record_ids": [
+      "CH-SHA-4-11",
+      "SU-SHA-3-20"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 30,
+    "ref": "Q-33",
+    "stage": "pregnancy",
+    "month": 3,
+    "q_hi": "क्या इस समय माँ का पेट दिखना शुरू होता है?",
+    "q_en": "Does the mother's belly start showing at the end of the third month?",
+    "a_hi": "12वें सप्ताह के अंत तक गर्भाशय श्रोणि (Pelvis) से ऊपर उठकर पेट के निचले हिस्से (Pubic Symphysis के ठीक ऊपर) महसूस होने लगता है, जिससे पहली बार हल्का उभार दिखना शुरू हो सकता है।",
+    "a_en": "At 12 weeks, the uterus rises just above the pubic symphysis into the lower abdomen, so a slight lower-belly curve may begin to show, especially in second pregnancies.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/११; सुश्रुत संहिता शारीरस्थान ३/२०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Fundal Height at 12 Weeks, p. 78).",
+    "record_ids": [
+      "CH-SHA-4-11",
+      "SU-SHA-3-20"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 31,
+    "ref": "Q-35",
+    "stage": "pregnancy",
+    "month": 3,
+    "q_hi": "क्या तीसरे महीने के बाद Miscarriage का खतरा कम होता है?",
+    "q_en": "Does the risk of miscarriage decrease after the third month?",
+    "a_hi": "हाँ, 12वें सप्ताह के बाद गर्भनाल (Placenta) पूरी तरह कार्य करने लगती है और गर्भपात का जोखिम काफी कम (1–2% से भी नीचे) हो जाता है।",
+    "a_en": "Yes, after 12 weeks, the placenta takes over full hormonal support and the risk of miscarriage drops dramatically (to around 1–2%).",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/११ (सर्वांगों के स्थापित होने से गर्भ की स्थिरता बढ़ती है)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 16 (Spontaneous Abortion, p. 185).",
+    "record_ids": [
+      "CH-SHA-4-11"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 32,
+    "ref": "Q-37",
+    "stage": "pregnancy",
+    "month": 4,
+    "q_hi": "क्या चौथे महीने में बच्चे की Heartbeat माँ महसूस कर सकती है?",
+    "q_en": "Can the mother feel the baby's heartbeat in the fourth month?",
+    "a_hi": "नहीं, माँ को पेट के अंदर शिशु की धड़कन सीधे महसूस नहीं होती (पेट में जो धड़कन जैसा लगता है वह अक्सर माँ की अपनी महाधमनी/Aorta की पल्स होती है)। शिशु की धड़कन डॉक्टर डॉप्लर से सुनते हैं।",
+    "a_en": "No, the mother cannot directly feel the baby's heartbeat inside her abdomen (any rhythmic pulse felt is usually the mother's own abdominal aorta). Doctors detect fetal heart sounds via Doppler.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/१८ (चतुर्थ मास में गर्भहृदय की अभिव्यक्ति — आयुर्वेद में यह चेतना व संवेदना के जागरण का प्रतीक है)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Auscultation of FHS, p. 79).",
+    "record_ids": [
+      "SU-SHA-3-18-m4"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 33,
+    "ref": "Q-38",
+    "stage": "pregnancy",
+    "month": 4,
+    "q_hi": "बच्चे की पहली हलचल कब महसूस होती है?",
+    "q_en": "When is the baby's first movement (Quickening) felt?",
+    "a_hi": "पहली हलचल (Quickening) आमतौर पर 16 से 20 सप्ताह के बीच महसूस होती है—दूसरी या अगली गर्भावस्था में 16–18 सप्ताह पर और पहली गर्भावस्था में लगभग 18–20 सप्ताह पर।",
+    "a_en": "First fetal movements (quickening) are typically felt between 16 and 20 weeks—around 16–18 weeks in multigravidae and 18–20 weeks in first-time mothers.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१५ (चतुर्थ मास में चेतना की अभिव्यक्ति के साथ 'तदा प्रभृति गर्भः स्पन्दते' — गर्भ में स्पंदन प्रारंभ)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Quickening, p. 78).",
+    "record_ids": [
+      "CH-SHA-4-15"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 34,
+    "ref": "Q-39",
+    "stage": "pregnancy",
+    "month": 4,
+    "q_hi": "बच्चे की पहली Kick कैसी महसूस होती है?",
+    "q_en": "What does the baby's first kick feel like?",
+    "a_hi": "शुरुआती हलचल जोरदार किक जैसी नहीं होती, बल्कि पेट के निचले हिस्से में हल्की गुदगुदी, फड़फड़ाहट या पानी के बुलबुले फूटने जैसी महसूस होती है।",
+    "a_en": "Initial movements do not feel like strong kicks; rather, they feel like gentle fluttering, tapping, or bubbles popping in the lower abdomen.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१५ (सूक्ष्म स्पंदन की शुरुआत)।",
+    "modern_ref": "NHS Pregnancy Guide (Fetal Movements); DC Dutta’s Textbook of Obstetrics, Ch. 7.",
+    "record_ids": [
+      "CH-SHA-4-15"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 35,
+    "ref": "Q-40",
+    "stage": "pregnancy",
+    "month": 4,
+    "q_hi": "क्या पेट में तितली उड़ने जैसी Feeling बच्चे की पहली Movement हो सकती है?",
+    "q_en": "Can a butterfly-fluttering feeling in the belly be the baby's first movement?",
+    "a_hi": "हाँ, चौथे से पाँचवें महीने की शुरुआत में तितली के पंख फड़फड़ाने जैसी हल्की अनुभूति ही अधिकांश महिलाओं के लिए शिशु की पहली हलचल (Quickening) होती है।",
+    "a_en": "Yes, a gentle butterfly-fluttering sensation in the fourth to early fifth month is the classic description of quickening for most mothers.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१५ (स्पंदन प्रारंभ)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Quickening, p. 78).",
+    "record_ids": [
+      "CH-SHA-4-15"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 36,
+    "ref": "Q-41",
+    "stage": "pregnancy",
+    "month": 4,
+    "q_hi": "क्या चौथे महीने में बच्चा आवाज सुन सकता है?",
+    "q_en": "Can the baby hear sounds in the fourth month?",
+    "a_hi": "चौथे महीने (16–18 सप्ताह) के आसपास शिशु के कान की अंदरूनी हड्डियाँ (Ossicles) बन जाती हैं और वह माँ के हृदय की धड़कन व पेट की धीमी ध्वनियों के प्रति संवेदनशील होने लगता है।",
+    "a_en": "Around 16–18 weeks, the tiny bones of the baby's inner ear ossify, allowing it to begin perceiving muffled internal sounds like the mother's heartbeat.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१५; सुश्रुत संहिता शारीरस्थान ३/१८ (इन्द्रियार्थों के प्रति संवेदनशीलता प्रारंभ)।",
+    "modern_ref": "Langman’s Medical Embryology (Ear Development); AAP Fetal Development Guide.",
+    "record_ids": [
+      "CH-SHA-4-15",
+      "SU-SHA-3-18-m4"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 37,
+    "ref": "Q-42",
+    "stage": "pregnancy",
+    "month": 4,
+    "q_hi": "क्या बच्चा माँ की आवाज पहचानने लगता है?",
+    "q_en": "Does the baby begin recognizing the mother's voice?",
+    "a_hi": "चौथे महीने में शिशु ध्वनि तरंगों को महसूस करना शुरू करता है, और आगे चलकर (पाँचवें-छठे महीने तक) वह माँ की आवाज की लय और कंपन को पहचानने लगता है।",
+    "a_en": "Sound perception starts in the fourth month, and by the fifth to sixth month, the fetus clearly recognizes the rhythm and vibration of the mother's voice.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/१८ (द्विहृदया अवस्था में माता और गर्भ का सूक्ष्म संवाद)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4; Developmental Psychobiology Studies.",
+    "record_ids": [
+      "SU-SHA-3-18-m4"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 38,
+    "ref": "Q-43",
+    "stage": "pregnancy",
+    "month": 4,
+    "q_hi": "क्या इस महीने बच्चे की आंखें और कान विकसित हो जाते हैं?",
+    "q_en": "Do the baby's eyes and ears develop in the fourth month?",
+    "a_hi": "हाँ, चौथे महीने में कान अपने सामान्य स्थान पर आ जाते हैं, आँखें प्रकाश के प्रति संवेदनशील होने लगती हैं, और भौहें व पलकें बनने लगती हैं।",
+    "a_en": "Yes, in the fourth month, the ears reach their final position on the sides of the head, the eyes become light-sensitive, and eyebrows and eyelashes begin to grow.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/११ एवं ४/१५ (इन्द्रियों की स्पष्टता व कार्यप्रवृत्ति)।",
+    "modern_ref": "Langman’s Medical Embryology (Fourth Month Fetal Milestones).",
+    "record_ids": [
+      "CH-SHA-4-11",
+      "CH-SHA-4-15"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 39,
+    "ref": "Q-44",
+    "stage": "pregnancy",
+    "month": 4,
+    "q_hi": "क्या बच्चे के चेहरे पर Expressions आने लगते हैं?",
+    "q_en": "Do facial expressions begin appearing on the baby's face?",
+    "a_hi": "हाँ, चौथे महीने में चेहरे की मांसपेशियों के विकसित होने से शिशु भौंहें सिकोड़ने, मुँह खोलने और निगलने जैसी सूक्ष्म मुद्राएँ (Expressions) बनाने लगता है।",
+    "a_en": "Yes, as facial muscles develop in the fourth month, the fetus begins making subtle facial movements such as frowning, squinting, and swallowing.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/१८ (सर्वाङ्गप्रत्यङ्गविभागः प्रव्यक्तो भवति)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4; 4D Ultrasound Fetal Behavior Studies.",
+    "record_ids": [
+      "SU-SHA-3-18-m4"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 40,
+    "ref": "Q-45",
+    "stage": "pregnancy",
+    "month": 4,
+    "q_hi": "क्या माँ के खाने की इच्छा का संबंध बच्चे की इच्छाओं से है?",
+    "q_en": "Is the mother's food craving connected to the baby's needs?",
+    "a_hi": "आयुर्वेद के 'दौहृद' सिद्धांत में गर्भ की इच्छा को माता के माध्यम से प्रकट होना माना गया है। आधुनिक विज्ञान मानता है कि हार्मोनल बदलाव और पोषक तत्वों की आवश्यकता के कारण माँ को विशिष्ट भोजन की इच्छा होती है।",
+    "a_en": "In Ayurveda's Dauhrida concept, fetal desires are believed to manifest through the mother. Modern science explains cravings through hormonal shifts and nutritional signaling rather than conscious fetal choice.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१५–१७; सुश्रुत संहिता शारीरस्थान ३/१८, ३/३० (द्वैहृद्य / दौहृद सिद्धांत)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 10 (Diet in Pregnancy, p. 112).",
+    "record_ids": [
+      "CH-SHA-4-15",
+      "CH-SHA-4-16",
+      "CH-SHA-4-17",
+      "SU-SHA-3-18-m4",
+      "SU-SHA-3-30-m5"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 41,
+    "ref": "Q-46",
+    "stage": "pregnancy",
+    "month": 4,
+    "q_hi": "दौहृद (Dauhrida) क्या है?",
+    "q_en": "What is Dauhrida in Ayurveda?",
+    "a_hi": "आयुर्वेद में चौथे महीने (या तीसरे मास के अंत) में गर्भ के हृदय और चेतना के जागृत होने पर माता में दो हृदय (माता का हृदय और गर्भ का हृदय) होने की अवस्था को 'दौहृद' या 'द्विहृदया' कहा गया है।",
+    "a_en": "In Ayurveda, Dauhrida (or Dvihridaya) refers to the state from the fourth month onward when the fetal heart and consciousness manifest, symbolizing two hearts within the mother.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१५ ('तद् द्वैहृद्यमाचक्षते वृद्धाः'); सुश्रुत संहिता शारीरस्थान ३/१८ ('द्विहृदयां च नारीं दौहृदिनीमाचक्षते')।",
+    "modern_ref": "Classical Ayurvedic Concept (No direct modern biomedical equivalent; correlated contextually with maternal-fetal bonding).",
+    "record_ids": [
+      "CH-SHA-4-15",
+      "SU-SHA-3-18-m4"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 42,
+    "ref": "Q-47",
+    "stage": "pregnancy",
+    "month": 4,
+    "q_hi": "गर्भवती महिला को किसी खास चीज को खाने की इच्छा क्यों होती है?",
+    "q_en": "Why does a pregnant woman crave specific foods?",
+    "a_hi": "गर्भावस्था में एस्ट्रोजन व प्रोजेस्टेरोन के स्तर बढ़ने से स्वाद कलिकाएँ (Taste Buds) और घ्राण शक्ति बदल जाती है, साथ ही शरीर में खनिज या ऊर्जा की जरूरत भी विशेष भोजन की इच्छा पैदा करती है।",
+    "a_en": "Elevated estrogen and progesterone alter taste receptors and smell sensitivity, while metabolic and micronutrient demands also drive cravings for specific flavors.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१६–१७ (गर्भिणी की श्रद्धा व इच्छाओं का वर्णन)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 5 & Ch. 10.",
+    "record_ids": [
+      "CH-SHA-4-16",
+      "CH-SHA-4-17"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 43,
+    "ref": "Q-48",
+    "stage": "pregnancy",
+    "month": 4,
+    "q_hi": "क्या Pregnancy Cravings पूरी करना जरूरी है?",
+    "q_en": "Is it necessary to fulfill pregnancy food cravings?",
+    "a_hi": "आयुर्वेद में माता की सात्त्विक व हितकर इच्छाओं को पूरा करने की सलाह दी गई है ताकि वह मानसिक रूप से प्रसन्न रहे। आधुनिक चिकित्सा के अनुसार पौष्टिक इच्छाएँ पूरी करना अच्छा है, पर अस्वास्थ्यकर या अखाद्य चीजें (जैसे मिट्टी/चॉक - Pica) नहीं खानी चाहिए।",
+    "a_en": "Ayurveda advises fulfilling wholesome desires to keep the mother emotionally content. Modern medicine supports satisfying healthy cravings in moderation while avoiding junk food or non-food items (Pica).",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१७ ('तस्माद् गर्भिण्याः प्रियाणि च हितानि चोपहरेत्'); सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 10 (Antenatal Diet & Pica).",
+    "record_ids": [
+      "CH-SHA-4-17",
+      "SU-SHA-3-30-m5"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 44,
+    "ref": "Q-50",
+    "stage": "pregnancy",
+    "month": 4,
+    "q_hi": "क्या चौथे महीने में माँ का वजन बढ़ना शुरू होता है?",
+    "q_en": "Does the mother start gaining weight in the fourth month?",
+    "a_hi": "हाँ, पहली तिमाही की उल्टी कम होने के बाद चौथे महीने से भूख सामान्य होती है और शिशु, गर्भनाल व रक्त की मात्रा बढ़ने के कारण प्रति सप्ताह लगभग 0.4 से 0.5 किलोग्राम वजन बढ़ना शुरू होता है।",
+    "a_en": "Yes, once first-trimester nausea subsides, appetite improves and steady weight gain of about 0.4 to 0.5 kg per week begins due to fetal, placental, and blood volume growth.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१६; सुश्रुत संहिता शारीरस्थान ३/१८।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 5 (Weight Gain in Pregnancy, p. 57).",
+    "record_ids": [
+      "CH-SHA-4-16",
+      "SU-SHA-3-18-m4"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 45,
+    "ref": "Q-51",
+    "stage": "pregnancy",
+    "month": 5,
+    "q_hi": "बच्चा पहली बार पेट में Kick कब मारता है?",
+    "q_en": "When does the baby first kick in the womb?",
+    "a_hi": "अधिकांश महिलाओं को 18 से 22 सप्ताह (पाँचवें महीने) के बीच पहली बार शिशु की स्पष्ट हलचल या हल्की किक (Quickening) महसूस होती है।",
+    "a_en": "Most women feel clear fetal movements or gentle kicks (quickening) for the first time between 18 and 22 weeks (the fifth month).",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२१ (मांस-शोणित वृद्धि); सुश्रुत संहिता शारीरस्थान ३/३० (मन की अधिक अभिव्यक्ति)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Quickening, p. 78); NHS Pregnancy Guide.",
+    "record_ids": [
+      "CH-SHA-4-21",
+      "SU-SHA-3-30-m5"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 46,
+    "ref": "Q-52",
+    "stage": "pregnancy",
+    "month": 5,
+    "q_hi": "पहली बार बच्चे की हलचल कैसी महसूस होती है?",
+    "q_en": "How does the baby's first movement feel?",
+    "a_hi": "यह शुरुआत में हल्की फड़फड़ाहट, गुदगुदी या पेट के निचले हिस्से में हल्की थपथपाहट जैसी लगती है, जो धीरे-धीरे स्पष्ट किक में बदल जाती है।",
+    "a_en": "Initially, it feels like gentle fluttering, tickling, or soft tapping in the lower belly, gradually becoming stronger and more distinct kicks.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१५ एवं ४/२१।",
+    "modern_ref": "NHS Guide on Baby Movements in Pregnancy.",
+    "record_ids": [
+      "CH-SHA-4-15",
+      "CH-SHA-4-21"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 47,
+    "ref": "Q-53",
+    "stage": "pregnancy",
+    "month": 5,
+    "q_hi": "क्या पहली Kick गैस या पेट में बुलबुले जैसी लगती है?",
+    "q_en": "Does the first kick feel like gas or bubbles in the stomach?",
+    "a_hi": "हाँ, शुरुआती हलचल इतनी कोमल होती है कि कई महिलाएं शुरुआत में इसे पेट की गैस या आंतों की हलचल समझ लेती हैं, लेकिन यह एक ही जगह पर बार-बार महसूस होती है।",
+    "a_en": "Yes, early movements are so gentle that many mothers initially mistake them for gas bubbles or digestion, though fetal movements tend to recur in a similar spot.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (p. 78).",
+    "record_ids": [
+      "SU-SHA-3-30-m5"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 48,
+    "ref": "Q-54",
+    "stage": "pregnancy",
+    "month": 5,
+    "q_hi": "पहली Pregnancy में बच्चे की Movement कब महसूस होती है?",
+    "q_en": "When is baby movement felt in a first pregnancy (Primigravida)?",
+    "a_hi": "पहली बार माँ बनने वाली महिलाओं (Primigravida) को आमतौर पर 18 से 20 सप्ताह (या कभी-कभी 22 सप्ताह तक) के आसपास पहली हलचल पहचान में आती है।",
+    "a_en": "First-time mothers (primigravidae) usually recognize fetal movements around 18 to 20 weeks, and occasionally up to 22 weeks.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२१।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Primigravida Quickening at 18–20 weeks, p. 78).",
+    "record_ids": [
+      "CH-SHA-4-21"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 49,
+    "ref": "Q-55",
+    "stage": "pregnancy",
+    "month": 5,
+    "q_hi": "दूसरी Pregnancy में बच्चे की Movement जल्दी क्यों महसूस हो सकती है?",
+    "q_en": "Why can baby movements be felt earlier in a second pregnancy?",
+    "a_hi": "दूसरी गर्भावस्था में माँ को पहले से इस अनुभूति की पहचान होती है और गर्भाशय की मांसपेशियां अधिक लचीली होती हैं, इसलिए 16 से 18 सप्ताह में ही हलचल महसूस हो जाती है।",
+    "a_en": "In subsequent pregnancies, the mother already recognizes the sensation and uterine muscles are more relaxed, allowing movements to be felt around 16–18 weeks.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२१; सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Multigravida Quickening, p. 78).",
+    "record_ids": [
+      "CH-SHA-4-21",
+      "SU-SHA-3-30-m5"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 50,
+    "ref": "Q-56",
+    "stage": "pregnancy",
+    "month": 5,
+    "q_hi": "बच्चा पेट में कैसी हलचल करता है?",
+    "q_en": "How does the baby move in the womb?",
+    "a_hi": "पाँचवें महीने में शिशु दिन भर में कई बार हिलता है, लेकिन इस समय हलचल अनियमित होती है। 28 सप्ताह के बाद शिशु का एक नियमित पैटर्न बनता है।",
+    "a_en": "In the fifth month, movements occur several times a day but without a strict schedule. After 28 weeks, a consistent pattern forms.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२१।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 11 (Daily Fetal Movement Count / Kick Chart, p. 119).",
+    "record_ids": [
+      "CH-SHA-4-21"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 51,
+    "ref": "Q-57",
+    "stage": "pregnancy",
+    "month": 5,
+    "q_hi": "क्या बच्चा पेट में सोता और जागता भी है?",
+    "q_en": "Does the baby sleep and wake up inside the womb?",
+    "a_hi": "हाँ, गर्भस्थ शिशु का अपना नींद-जागने का चक्र (Sleep-Wake Cycle) होता है। वह एक बार में लगभग 20 से 40 मिनट (अधिकतम 90 मिनट तक) सोता है और जागने पर सक्रिय रूप से हिलता है।",
+    "a_en": "Yes, the fetus has distinct sleep-wake cycles, typically sleeping for 20 to 40 minutes at a time (rarely exceeding 90 minutes) and moving actively when awake.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३० ('पञ्चमे मनः प्रतिबुद्धतरं भवति' — मन की सक्रियता का वर्णन)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 11 (Biophysical Profile / Fetal Sleep Cycles, p. 122).",
+    "record_ids": [
+      "SU-SHA-3-30-m5"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 52,
+    "ref": "Q-58",
+    "stage": "pregnancy",
+    "month": 5,
+    "q_hi": "क्या बच्चा माँ की आवाज सुन सकता है?",
+    "q_en": "Can the baby hear the mother's voice in the fifth month?",
+    "a_hi": "हाँ, 20वें सप्ताह के आसपास शिशु के कान पूरी तरह कार्य करने लगते हैं और वह माँ की आवाज, दिल की धड़कन तथा बाहरी तेज आवाजों को सुन सकता है।",
+    "a_en": "Yes, around 20 weeks, the baby's auditory system is functional and it can hear the mother's voice, heartbeat, and loud external sounds.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३० (मन की प्रतिबुद्धता और संवेदनशीलता)।",
+    "modern_ref": "AAP HealthyChildren Fetal Hearing Development; DC Dutta’s Textbook of Obstetrics, Ch. 4.",
+    "record_ids": [
+      "SU-SHA-3-30-m5"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 53,
+    "ref": "Q-59",
+    "stage": "pregnancy",
+    "month": 5,
+    "q_hi": "क्या तेज आवाज से बच्चा डर सकता है?",
+    "q_en": "Can a sudden loud noise startle the baby in the womb?",
+    "a_hi": "हाँ, अचानक तेज शोर (जैसे पटाखे या तेज हॉर्न) सुनने पर गर्भस्थ शिशु चौंकने की प्रतिक्रिया (Startle Reflex) दिखाता है और उसकी हृदय गति व हलचल थोड़े समय के लिए बढ़ जाती है।",
+    "a_en": "Yes, sudden loud noises can trigger a fetal startle reflex (Moro-like response), causing a brief jump in movement and heart rate.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान १० (गर्भिणी को भय, शोक और तीव्र शब्दों से दूर रखने का निर्देश)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 10 & Ch. 11 (Vibroacoustic Stimulation).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 54,
+    "ref": "Q-60",
+    "stage": "pregnancy",
+    "month": 5,
+    "q_hi": "क्या माँ के हंसने या रोने पर बच्चा प्रतिक्रिया देता है?",
+    "q_en": "Does the baby respond when the mother laughs or cries?",
+    "a_hi": "हाँ, माँ के खुश होने पर एंडोर्फिन और तनाव/रोने पर कोर्टिसोल जैसे हार्मोन गर्भनाल (Placenta) के माध्यम से शिशु तक पहुँचते हैं, साथ ही माँ की साँस और धड़कन की गति भी शिशु को प्रभावित करती है।",
+    "a_en": "Yes, maternal emotions release hormones (endorphins when happy, cortisol during stress) that cross the placenta, and changes in maternal breathing and heart rate also affect the fetus.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१५–१७; सुश्रुत संहिता शारीरस्थान ३/१८, ३/३० (माता के भावों का गर्भ पर सीधा प्रभाव)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 10 (Mental Well-being in Pregnancy).",
+    "record_ids": [
+      "CH-SHA-4-15",
+      "CH-SHA-4-16",
+      "CH-SHA-4-17",
+      "SU-SHA-3-18-m4",
+      "SU-SHA-3-30-m5"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 55,
+    "ref": "Q-61",
+    "stage": "pregnancy",
+    "month": 5,
+    "q_hi": "क्या बच्चा पेट में अंगूठा चूसता है?",
+    "q_en": "Does the baby suck its thumb in the womb?",
+    "a_hi": "हाँ, 18 से 20 सप्ताह के अल्ट्रासाउंड में शिशु को अंगूठा चूसते हुए स्पष्ट देखा जा सकता है—यह जन्म के बाद स्तनपान के लिए आवश्यक चूसने की क्षमता (Sucking Reflex) का अभ्यास है।",
+    "a_en": "Yes, thumb-sucking is frequently seen on ultrasound by 18–20 weeks; it helps develop the sucking reflex needed for breastfeeding after birth.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "Langman’s Medical Embryology; WHO Manual of Diagnostic Ultrasound.",
+    "record_ids": [
+      "SU-SHA-3-30-m5"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 56,
+    "ref": "Q-62",
+    "stage": "pregnancy",
+    "month": 5,
+    "q_hi": "क्या बच्चे के बाल और भौहें बनने लगते हैं?",
+    "q_en": "Do the baby's hair and eyebrows start growing in the fifth month?",
+    "a_hi": "हाँ, पाँचवें महीने में शिशु के सिर पर कोमल बाल, भौहें और पूरे शरीर पर रक्षात्मक महीन रोएं (Lanugo) तथा सफेद चिकनी परत (Vernix Caseosa) बनने लगती है।",
+    "a_en": "Yes, in the fifth month, scalp hair, eyebrows, fine protective body hair (lanugo), and a creamy protective coating (vernix caseosa) develop.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२१ (मांस-शोणित व धातुओं की वृद्धि)।",
+    "modern_ref": "Langman’s Medical Embryology (Fifth Month Fetal Development).",
+    "record_ids": [
+      "CH-SHA-4-21"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 57,
+    "ref": "Q-63",
+    "stage": "pregnancy",
+    "month": 5,
+    "q_hi": "Anomaly Scan क्या है और यह क्यों किया जाता है?",
+    "q_en": "What is an Anomaly Scan (TIFFA) and why is it done?",
+    "a_hi": "यह 18 से 20 सप्ताह के बीच किया जाने वाला सबसे महत्वपूर्ण लेवल-2 अल्ट्रासाउंड (TIFFA) है, जिसमें शिशु के मस्तिष्क, हृदय, रीढ़, गुर्दे, हाथ-पैर और गर्भनाल की बनावट की विस्तृत जांच की जाती है।",
+    "a_en": "It is a detailed Level-2 ultrasound (TIFFA) performed at 18–20 weeks to examine all fetal organs (brain, heart, spine, kidneys, limbs) and placental position for structural anomalies.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२१ (गर्भ के अंगों के पोषण व वृद्धि का काल)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 11 (p. 120) & Ch. 12 (p. 129).",
+    "record_ids": [
+      "CH-SHA-4-21"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 58,
+    "ref": "Q-64",
+    "stage": "pregnancy",
+    "month": 5,
+    "q_hi": "क्या पाँचवें महीने में बच्चे की Kick बाहर से दिखाई दे सकती है?",
+    "q_en": "Can the baby's kicks be seen from outside the belly in the fifth month?",
+    "a_hi": "पाँचवें महीने के अंत (22 सप्ताह) के आसपास यदि माँ पतली है तो कभी-कभी पेट की सतह पर हल्का उभार दिख सकता है, लेकिन बाहर से स्पष्ट किक छठे-सातवें महीने में ही दिखती है।",
+    "a_en": "Near the end of the fifth month (22 weeks), a faint ripple may occasionally be seen in slender women, though clearly visible kicks usually appear in the sixth or seventh month.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२१।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (p. 78).",
+    "record_ids": [
+      "CH-SHA-4-21"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 59,
+    "ref": "Q-65",
+    "stage": "pregnancy",
+    "month": 6,
+    "q_hi": "क्या अब बच्चा माँ की आवाज पहचान सकता है?",
+    "q_en": "Can the baby recognize the mother's voice in the sixth month?",
+    "a_hi": "हाँ, छठे महीने (23–27 सप्ताह) तक शिशु का श्रवण तंत्र परिपक्व हो जाता है और वह माँ की आवाज सुनकर हृदय गति व हलचल के माध्यम से प्रतिक्रिया देता है।",
+    "a_en": "Yes, by the sixth month (23–27 weeks), the auditory pathways are well-developed and the fetus recognizes and responds to the mother's voice.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३० ('षष्ठे बुद्धिः' — छठे महीने में बुद्धि व ग्रहण शक्ति की अभिव्यक्ति)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4; Neonatal Auditory Recognition Studies.",
+    "record_ids": [
+      "SU-SHA-3-30-m6"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 60,
+    "ref": "Q-66",
+    "stage": "pregnancy",
+    "month": 6,
+    "q_hi": "क्या बच्चा पेट में Music सुन सकता है?",
+    "q_en": "Can the baby hear music inside the womb?",
+    "a_hi": "हाँ, गर्भाशय की दीवार और एमनियोटिक द्रव के माध्यम से मधुर संगीत की ध्वनि तरंगें शिशु तक पहुँचती हैं, जिससे शिशु शांत और लयबद्ध प्रतिक्रिया देता है।",
+    "a_en": "Yes, gentle music travels through the abdominal wall and amniotic fluid to the fetus, often eliciting calm, rhythmic movements.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३० (बुद्धि व संवेदना का विकास)।",
+    "modern_ref": "AAP Pregnancy & Fetal Sensory Development Guidelines.",
+    "record_ids": [
+      "SU-SHA-3-30-m6"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 61,
+    "ref": "Q-67",
+    "stage": "pregnancy",
+    "month": 6,
+    "q_hi": "क्या बच्चा पेट में तेज आवाज पर प्रतिक्रिया देता है?",
+    "q_en": "Does the baby react to loud sounds in the sixth month?",
+    "a_hi": "हाँ, छठे महीने में अचानक तेज आवाज आने पर शिशु पलकें झपकाता है, हाथ-पैर फैलाता है और उसकी हृदय गति बढ़ जाती है।",
+    "a_en": "Yes, in the sixth month, sudden loud sounds cause the fetus to blink, startle, move its limbs, and temporarily increase its heart rate.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 11 (Fetal Acoustic Stimulation).",
+    "record_ids": [
+      "SU-SHA-3-30-m6"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 62,
+    "ref": "Q-68",
+    "stage": "pregnancy",
+    "month": 6,
+    "q_hi": "बच्चा पेट में हिचकी क्यों लेता है?",
+    "q_en": "Why does the baby get hiccups in the womb?",
+    "a_hi": "जब गर्भस्थ शिशु एमनियोटिक द्रव निगलता है, तो उसके डायाफ्राम (Diaphragm) की मांसपेशियों में अचानक लयबद्ध संकुचन होता है—यह शिशु के फेफड़ों और तंत्रिका तंत्र के परिपक्व होने का स्वस्थ संकेत है।",
+    "a_en": "When the fetus swallows amniotic fluid, involuntary rhythmic contractions of its developing diaphragm cause hiccups—a normal sign of neurological and lung maturation.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२२ (षष्ठ मास में बल व वर्ण की वृद्धि)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4 & Ch. 11.",
+    "record_ids": [
+      "CH-SHA-4-22"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 63,
+    "ref": "Q-69",
+    "stage": "pregnancy",
+    "month": 6,
+    "q_hi": "बच्चे की Hiccups और Kicks में क्या अंतर है?",
+    "q_en": "What is the difference between fetal hiccups and kicks?",
+    "a_hi": "हिचकी (Hiccups) एक ही स्थान पर हर कुछ सेकंड में घड़ी की टिक-टिक जैसी लयबद्ध व हल्की झटकेदार होती है, जबकि किक (Kicks) अनियमित, अलग-अलग जगहों पर और अधिक जोरदार होती हैं।",
+    "a_en": "Fetal hiccups feel like rhythmic, repetitive, gentle twitches in one spot every few seconds, whereas kicks are irregular, stronger, and felt in varying locations.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२२।",
+    "modern_ref": "NHS Pregnancy Guide (Fetal Movements vs Hiccups).",
+    "record_ids": [
+      "CH-SHA-4-22"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 64,
+    "ref": "Q-70",
+    "stage": "pregnancy",
+    "month": 6,
+    "q_hi": "क्या बच्चा गर्भ में सांस लेता है?",
+    "q_en": "Does the baby breathe inside the womb?",
+    "a_hi": "गर्भ में हवा नहीं होती, इसलिए शिशु वास्तविक सांस नहीं लेता; लेकिन वह फेफड़ों की मांसपेशियों को मजबूत करने के लिए एमनियोटिक द्रव को अंदर-बाहर करने का अभ्यास (Fetal Breathing Movements) करता है।",
+    "a_en": "There is no air in the womb, so the baby does not breathe air; however, it performs rhythmic 'fetal breathing movements' with amniotic fluid to exercise its lung muscles.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२२ (बल-वर्ण की वृद्धि); सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4 (Fetal Respiration, p. 48) & Ch. 11 (BPP).",
+    "record_ids": [
+      "CH-SHA-4-22",
+      "SU-SHA-3-30-m6"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 65,
+    "ref": "Q-71",
+    "stage": "pregnancy",
+    "month": 6,
+    "q_hi": "जब बच्चा गर्भ में सांस नहीं लेता तो उसे Oxygen कैसे मिलती है?",
+    "q_en": "How does the baby get oxygen if it doesn't breathe air in the womb?",
+    "a_hi": "शिशु को सारी ऑक्सीजन और पोषक तत्व गर्भनाल (Placenta) और नाभि रज्जु (Umbilical Cord) के माध्यम से सीधे माँ के रक्त से मिलते हैं।",
+    "a_en": "The fetus receives all its oxygen and nutrients directly from the mother's bloodstream via the placenta and umbilical cord.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ६/२३ (नाभिनाडी के माध्यम से माता से गर्भ का पोषण)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 3 (Placental Function, p. 39) & Ch. 4 (Fetal Circulation, p. 49).",
+    "record_ids": [
+      "CH-SHA-6-23"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 66,
+    "ref": "Q-73",
+    "stage": "pregnancy",
+    "month": 6,
+    "q_hi": "क्या बच्चा Amniotic Fluid निगलता है?",
+    "q_en": "Does the baby swallow amniotic fluid in the womb?",
+    "a_hi": "हाँ, शिशु रोजाना लगभग 400–500 मिलीलीटर एमनियोटिक द्रव निगलता है, जिससे उसकी पाचन नली और गुर्दों का विकास होता है, और यही द्रव मूत्र के रूप में पुनः चक्रित (Recycle) होता है।",
+    "a_en": "Yes, the fetus swallows about 400–500 mL of amniotic fluid daily, which aids gastrointestinal and kidney development and continuously recycles the fluid.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२२।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 3 (Amniotic Fluid Circulation, p. 42).",
+    "record_ids": [
+      "CH-SHA-4-22"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 67,
+    "ref": "Q-74",
+    "stage": "pregnancy",
+    "month": 6,
+    "q_hi": "बच्चे की आंखें कब खुलती हैं?",
+    "q_en": "When do the baby's eyes open in the womb?",
+    "a_hi": "तीसरे महीने से बंद रहने वाली पलकें छठे से सातवें महीने (लगभग 26 से 28 सप्ताह) के बीच पहली बार खुलती हैं।",
+    "a_en": "The eyelids, which remain fused since the third month, open for the first time between 26 and 28 weeks (late sixth to seventh month).",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "Langman’s Medical Embryology (Eye Maturation at 26–28 Weeks).",
+    "record_ids": [
+      "SU-SHA-3-30-m6",
+      "SU-SHA-3-30-m7"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 68,
+    "ref": "Q-75",
+    "stage": "pregnancy",
+    "month": 6,
+    "q_hi": "क्या इस समय बच्चे को रोशनी दिखाई देती है?",
+    "q_en": "Can the baby see light inside the womb?",
+    "a_hi": "हाँ, 26वें सप्ताह के आसपास पलकें खुलने के बाद यदि पेट पर तेज रोशनी डाली जाए तो शिशु प्रकाश के प्रति प्रतिक्रिया करता है और सिर घुमा सकता है।",
+    "a_en": "Yes, once the eyelids open around 26 weeks, the fetus can perceive bright light shining through the maternal abdomen and may turn toward or away from it.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4; Fetal Vision Development Studies.",
+    "record_ids": [
+      "SU-SHA-3-30-m6"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 69,
+    "ref": "Q-76",
+    "stage": "pregnancy",
+    "month": 6,
+    "q_hi": "क्या माँ के सोने की Position से बच्चे को फर्क पड़ता है?",
+    "q_en": "Does the mother's sleeping position affect the baby?",
+    "a_hi": "हाँ, छठे महीने के बाद बाईं करवट (Left Lateral Position) सोने से गर्भाशय का दबाव मुख्य रक्त वाहिका (Inferior Vena Cava) पर नहीं पड़ता, जिससे गर्भनाल और शिशु को सर्वोत्तम रक्त व ऑक्सीजन मिलती है।",
+    "a_en": "Yes, after the second trimester, sleeping on the left side prevents the enlarged uterus from compressing the inferior vena cava, maximizing blood and oxygen flow to the placenta.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान १० (गर्भिणी के शयन व विहार के नियम)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 10 (Rest and Sleep in Pregnancy, p. 112); NHS Sleep Position Advice.",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 70,
+    "ref": "Q-78",
+    "stage": "pregnancy",
+    "month": 6,
+    "q_hi": "क्या गर्भ में बच्चे के फेफड़े विकसित हो चुके होते हैं?",
+    "q_en": "Are the baby's lungs fully developed in the sixth month?",
+    "a_hi": "छठे महीने (24–27 सप्ताह) में फेफड़ों की वायुकोषिकाएँ (Alveoli) बनना शुरू होती हैं, लेकिन सर्फैक्टेंट (Surfactant) की कमी के कारण वे पूरी तरह परिपक्व नहीं होते—फेफड़े 34–36 सप्ताह तक परिपक्व होते हैं।",
+    "a_en": "In the sixth month (24–27 weeks), lung alveoli begin forming, but surfactant production is still insufficient; lungs reach full maturity around 34–36 weeks.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२२ (बल-वर्ण वृद्धि जारी रहती है, पूर्णता सातवें-नौवें मास में)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4 (Fetal Lung Maturation & Surfactant, p. 48).",
+    "record_ids": [
+      "CH-SHA-4-22"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 71,
+    "ref": "Q-79",
+    "stage": "pregnancy",
+    "month": 7,
+    "q_hi": "क्या सातवें महीने में बच्चा पूरी तरह विकसित हो जाता है?",
+    "q_en": "Is the baby fully developed in the seventh month?",
+    "a_hi": "सातवें महीने (28–31 सप्ताह) तक शिशु के सभी अंग बन चुके होते हैं और वह गर्भ से बाहर जीवित रहने योग्य (Viable) हो जाता है, हालांकि वजन और फेफड़ों की परिपक्वता के लिए अभी 2 महीने और चाहिए।",
+    "a_en": "By the seventh month (28–31 weeks), all organs are formed and the baby reaches clinical viability, though it still needs two more months for weight gain and full lung maturation.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२३ ('सप्तमे मासि गर्भः सर्वैर्भावैराप्याय्यते' — सभी भावों से परिपूर्णता); सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4 & Ch. 21 (Preterm Viability).",
+    "record_ids": [
+      "CH-SHA-4-23",
+      "SU-SHA-3-30-m7"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 72,
+    "ref": "Q-80",
+    "stage": "pregnancy",
+    "month": 7,
+    "q_hi": "क्या बच्चा पेट में अपनी Position बदलता रहता है?",
+    "q_en": "Does the baby keep changing its position in the womb during the seventh month?",
+    "a_hi": "हाँ, सातवें महीने में शिशु के पास घूमने के लिए पर्याप्त जगह होती है, इसलिए वह कभी सीधा (Cephalic), कभी उल्टा (Breech), तो कभी आड़ा (Transverse) घूमता रहता है।",
+    "a_en": "Yes, in the seventh month, there is still enough room in the uterus for the baby to somersault and switch between cephalic, breech, and transverse positions.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३० (सर्वाङ्गप्रत्यङ्गविभागः प्रव्यक्ततरः)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 8 (Lie and Presentation, p. 87).",
+    "record_ids": [
+      "SU-SHA-3-30-m7"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 73,
+    "ref": "Q-81",
+    "stage": "pregnancy",
+    "month": 7,
+    "q_hi": "बच्चा पेट में उल्टा कब होना शुरू होता है?",
+    "q_en": "When does the baby start turning head-down (Cephalic)?",
+    "a_hi": "अधिकांश शिशु 28 से 34 सप्ताह (सातवें से आठवें महीने) के बीच स्वाभाविक रूप से सिर नीचे (Head-down / Cephalic Position) कर लेते हैं ताकि प्रसव के लिए तैयार हो सकें।",
+    "a_en": "Most babies naturally turn into the head-down (cephalic) presentation between 28 and 34 weeks in preparation for birth.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२३; सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 8 (Normal Presentation, p. 87).",
+    "record_ids": [
+      "CH-SHA-4-23",
+      "SU-SHA-3-30-m7"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 74,
+    "ref": "Q-82",
+    "stage": "pregnancy",
+    "month": 7,
+    "q_hi": "क्या बच्चा इस महीने आँखें खोलता और बंद करता है?",
+    "q_en": "Does the baby open and close its eyes in the seventh month?",
+    "a_hi": "हाँ, सातवें महीने में शिशु जागते समय आँखें खोलता है, पलकें झपकाता है और सोते समय आँखें बंद कर लेता है।",
+    "a_en": "Yes, in the seventh month, the fetus regularly opens its eyes, blinks when awake, and closes them during sleep cycles.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "Langman’s Medical Embryology (Seventh Month Milestones).",
+    "record_ids": [
+      "SU-SHA-3-30-m7"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 75,
+    "ref": "Q-83",
+    "stage": "pregnancy",
+    "month": 7,
+    "q_hi": "क्या बच्चा गर्भ में सपने देखता है?",
+    "q_en": "Does the baby dream in the womb?",
+    "a_hi": "28वें सप्ताह के बाद भ्रूण के मस्तिष्क में REM (Rapid Eye Movement) नींद देखी गई है, जो मस्तिष्क के विकास का हिस्सा है; हालांकि वह किस तरह के सपने देखता है यह वैज्ञानिक रूप से प्रमाणित नहीं है।",
+    "a_en": "After 28 weeks, REM (Rapid Eye Movement) sleep cycles occur in the fetus, which supports brain development, though whether this constitutes true dreaming cannot be scientifically proven.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३० (मन व बुद्धि की अभिव्यक्ति के पश्चात् चेतना की पूर्णता)।",
+    "modern_ref": "Fetal Neurobiology & Sleep Research (REM Sleep at 28–30 Weeks).",
+    "record_ids": [
+      "SU-SHA-3-30-m5",
+      "SU-SHA-3-30-m6",
+      "SU-SHA-3-30-m7"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 76,
+    "ref": "Q-84",
+    "stage": "pregnancy",
+    "month": 7,
+    "q_hi": "क्या बच्चा माँ के सोने और जागने के समय के अनुसार चलता है?",
+    "q_en": "Does the baby follow the mother's sleep and wake schedule?",
+    "a_hi": "आंशिक रूप से हाँ—दिन में माँ के चलने-फिरने से झूले जैसी गति के कारण शिशु अक्सर सो जाता है, और रात में जब माँ शांत लेटती है तो शिशु जागकर अधिक सक्रिय हो जाता है।",
+    "a_en": "Partially yes—daytime maternal movement rocks the baby to sleep, while at night when the mother rests quietly, the baby often wakes up and becomes more active.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२३ (माता और गर्भ के संचरण का संबंध)।",
+    "modern_ref": "NHS Pregnancy Guide (Fetal Activity Patterns).",
+    "record_ids": [
+      "CH-SHA-4-23"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 77,
+    "ref": "Q-85",
+    "stage": "pregnancy",
+    "month": 7,
+    "q_hi": "बच्चा रात में ज्यादा Kick क्यों मारता है?",
+    "q_en": "Why does the baby kick more at night?",
+    "a_hi": "रात में शांत वातावरण में माँ का ध्यान शिशु पर अधिक केंद्रित होता है, साथ ही दिन भर की गति रुकने और रात में भोजन के बाद ब्लड शुगर बढ़ने से शिशु अधिक ऊर्जावान होकर किक मारता है।",
+    "a_en": "At night, fewer distractions make movements more noticeable, the soothing rocking motion of walking stops, and post-dinner blood glucose boosts fetal energy.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२३।",
+    "modern_ref": "NHS Guide on Baby Movements; DC Dutta’s Textbook of Obstetrics, Ch. 11.",
+    "record_ids": [
+      "CH-SHA-4-23"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 78,
+    "ref": "Q-86",
+    "stage": "pregnancy",
+    "month": 7,
+    "q_hi": "क्या दिन में कम और रात में ज्यादा Movement सामान्य है?",
+    "q_en": "Is it normal to feel fewer movements during the day and more at night?",
+    "a_hi": "हाँ, यह बिल्कुल सामान्य है, बशर्ते पूरे 24 घंटे में शिशु की सक्रियता का पैटर्न बना रहे। यदि किसी भी समय शिशु की हलचल अचानक बहुत कम हो जाए तो डॉक्टर से जांच कराएं।",
+    "a_en": "Yes, this circadian variation is completely normal as long as the baby maintains its overall daily movement pattern. Any sudden reduction in movement warrants prompt medical checkup.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२३।",
+    "modern_ref": "NHS Pregnancy Care Guidelines (Monitoring Fetal Movements).",
+    "record_ids": [
+      "CH-SHA-4-23"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 79,
+    "ref": "Q-87",
+    "stage": "pregnancy",
+    "month": 7,
+    "q_hi": "क्या बच्चा गर्भ में अपने हाथ-पैर से चेहरा छूता है?",
+    "q_en": "Does the baby touch its face with its hands and feet in the womb?",
+    "a_hi": "हाँ, 3D/4D अल्ट्रासाउंड में सातवें महीने के शिशु को अपने हाथों से चेहरा छूते, मुँह पर हाथ रखते और पैरों को मोड़ते हुए स्पष्ट देखा जाता है।",
+    "a_en": "Yes, 3D/4D ultrasounds clearly show seventh-month fetuses touching their faces, bringing hands to their mouths, and grasping their feet.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३० (अङ्गप्रत्यङ्गों की पूर्ण क्रियाशीलता)।",
+    "modern_ref": "Fetal Behavioral Ultrasound Studies; DC Dutta’s Textbook of Obstetrics, Ch. 4.",
+    "record_ids": [
+      "SU-SHA-3-30-m7"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 80,
+    "ref": "Q-88",
+    "stage": "pregnancy",
+    "month": 7,
+    "q_hi": "क्या बच्चे के Brain में अब ज्यादा Development होता है?",
+    "q_en": "Does rapid brain development occur in the seventh month?",
+    "a_hi": "हाँ, सातवें महीने में मस्तिष्क की सतह पर सिलवटें (Gyri और Sulci) तेजी से बनती हैं, तंत्रिका कोशिकाएँ आपस में जुड़ती हैं और शिशु शरीर के तापमान को नियंत्रित करना सीखने लगता है।",
+    "a_en": "Yes, during the seventh month, brain surface convolutions (gyri and sulci) develop rapidly, neural connections multiply, and the brain begins regulating body temperature.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३० (बुद्धि और सर्वभावों की परिपूर्णता)।",
+    "modern_ref": "Langman’s Medical Embryology (Central Nervous System Maturation).",
+    "record_ids": [
+      "SU-SHA-3-30-m6",
+      "SU-SHA-3-30-m7"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 81,
+    "ref": "Q-89",
+    "stage": "pregnancy",
+    "month": 7,
+    "q_hi": "क्या सातवें महीने में जन्मा बच्चा बच सकता है?",
+    "q_en": "Can a baby born in the seventh month survive?",
+    "a_hi": "हाँ (Fact-Checked): आधुनिक चिकित्सा (NICU, वेंटिलेटर और कृत्रिम सर्फैक्टेंट थेरेपी) की सहायता से सातवें महीने (28 से 31 सप्ताह) में जन्मे लगभग 85–90% से अधिक शिशु जीवित बच जाते हैं, हालांकि उन्हें विशेष नवजात गहन देखभाल (NICU) की आवश्यकता होती है।",
+    "a_en": "Yes (Fact-Checked): With modern neonatal intensive care (NICU, respiratory support, and surfactant therapy), survival rates for babies born at 28–31 weeks exceed 85–90%, though specialized hospital care is essential.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२३ (सातवें मास में गर्भ सभी भावों से परिपूर्ण हो जाता है — 'गर्भः सर्वैर्भावैराप्याय्यते', इसी कारण यह जीवनीय माना गया है)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 21 (Preterm Labor & Viability); WHO Preterm Birth Fact Sheet. | [Fact-Checked: Verified with WHO & DC Dutta survival statistics (28–31 weeks).]",
+    "record_ids": [
+      "CH-SHA-4-23"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 82,
+    "ref": "Q-90",
+    "stage": "pregnancy",
+    "month": 7,
+    "q_hi": "सातवें महीने में Premature Birth होने पर NICU की जरूरत क्यों पड़ती है?",
+    "q_en": "Why is NICU care needed if a baby is born prematurely in the seventh month?",
+    "a_hi": "सातवें महीने में जन्मे शिशु के फेफड़े, तापमान नियंत्रण प्रणाली, रोग प्रतिरोधक क्षमता और दूध चूसने की शक्ति पूरी तरह परिपक्व नहीं होती, इसलिए उसे वार्मर और ऑक्सीजन सपोर्ट के लिए NICU में रखा जाता है।",
+    "a_en": "A baby born at 28–31 weeks has immature lungs, poor temperature regulation, weak immunity, and an uncoordinated suck-swallow reflex, requiring NICU warming and respiratory support.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२३; सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 21 & Ch. 31 (Care of Preterm Neonate).",
+    "record_ids": [
+      "CH-SHA-4-23",
+      "SU-SHA-3-30-m7"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 83,
+    "ref": "Q-91",
+    "stage": "pregnancy",
+    "month": 7,
+    "q_hi": "क्या सातवें महीने में पेट बार-बार टाइट होना सामान्य है?",
+    "q_en": "Is occasional tightening of the belly normal in the seventh month?",
+    "a_hi": "कभी-कभी 30–60 सेकंड के लिए पेट का हल्का सख्त (Tight) होना और आराम करने पर ठीक हो जाना सामान्य (Braxton Hicks) है; लेकिन यदि यह दर्द के साथ हर 10 मिनट में हो तो प्री-टर्म लेबर की जांच कराएं।",
+    "a_en": "Occasional, painless tightening lasting 30–60 seconds that subsides with rest is normal (Braxton Hicks); however, painful, regular contractions every 10 minutes require preterm labor evaluation.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२३ (गर्भिणी में क्लान्ति व भार का अनुभव)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Braxton Hicks Contractions, p. 78) & Ch. 21.",
+    "record_ids": [
+      "CH-SHA-4-23"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 84,
+    "ref": "Q-92",
+    "stage": "pregnancy",
+    "month": 7,
+    "q_hi": "Braxton Hicks Contractions क्या होते हैं?",
+    "q_en": "What are Braxton Hicks contractions?",
+    "a_hi": "ये गर्भाशय के अनियमित, बिना दर्द वाले अभ्यास संकुचन (Practice Contractions) हैं जो गर्भाशय की मांसपेशियों को प्रसव के लिए तैयार करते हैं और गर्भनाल में रक्त प्रवाह बढ़ाते हैं।",
+    "a_en": "These are irregular, painless 'practice contractions' of the uterine muscle that tone the uterus for labor and promote blood flow to the placenta without dilating the cervix.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२३।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Braxton Hicks Contractions, p. 78).",
+    "record_ids": [
+      "CH-SHA-4-23"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 85,
+    "ref": "Q-93",
+    "stage": "pregnancy",
+    "month": 7,
+    "q_hi": "क्या बच्चे की Movement कम होने का मतलब वह सो रहा है?",
+    "q_en": "Does reduced baby movement simply mean the baby is sleeping?",
+    "a_hi": "शिशु केवल 20–40 मिनट के लिए सोता है। यदि सामान्य से काफी कम हलचल महसूस हो या लंबे समय तक कोई किक न लगे, तो इसे केवल नींद समझकर नजरअंदाज न करें—तुरंत डॉक्टर से NST/जांच कराएं।",
+    "a_en": "A fetus sleeps for only 20–40 minutes at a time. Never assume prolonged reduced movement is just sleep—contact your maternity unit immediately for an NST/ultrasound check.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२३।",
+    "modern_ref": "NHS Reduced Fetal Movements Protocol; DC Dutta’s Textbook of Obstetrics, Ch. 11 (p. 119).",
+    "record_ids": [
+      "CH-SHA-4-23"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 86,
+    "ref": "Q-94",
+    "stage": "pregnancy",
+    "month": 8,
+    "q_hi": "क्या आठवें महीने में बच्चा पूरी तरह तैयार हो जाता है?",
+    "q_en": "Is the baby fully ready for birth in the eighth month?",
+    "a_hi": "आठवें महीने (32–35 सप्ताह) में शिशु के लगभग सभी अंग काम करने लगते हैं और वजन तेजी से बढ़ता है, लेकिन फेफड़ों और मस्तिष्क की अंतिम परिपक्वता के लिए 37–39 सप्ताह तक गर्भ में रहना आदर्श है।",
+    "a_en": "In the eighth month (32–35 weeks), nearly all organs function well and weight increases rapidly, but staying in the womb until 37–39 weeks is ideal for final lung and brain maturation.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२४ (आठवें मास में गर्भ की असंपूर्णता व ओज की अस्थिरता का वर्णन); सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4 & Ch. 21.",
+    "record_ids": [
+      "CH-SHA-4-24",
+      "SU-SHA-3-30-m7",
+      "SU-SHA-3-30-m8"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 87,
+    "ref": "Q-95",
+    "stage": "pregnancy",
+    "month": 8,
+    "q_hi": "क्या आठवें महीने में बच्चा नीचे की तरफ आ जाता है?",
+    "q_en": "Does the baby drop lower into the pelvis in the eighth month?",
+    "a_hi": "आठवें महीने के अंत या नौवें महीने की शुरुआत (34–36 सप्ताह) में पहली गर्भावस्था में शिशु का सिर श्रोणि (Pelvis) में नीचे की ओर खिसकना शुरू करता है।",
+    "a_en": "Toward the end of the eighth month or early ninth month (34–36 weeks), the baby's head begins descending into the pelvic cavity, especially in first-time mothers.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२४।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Lightening at 36–38 Weeks, p. 80).",
+    "record_ids": [
+      "CH-SHA-4-24"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 88,
+    "ref": "Q-96",
+    "stage": "pregnancy",
+    "month": 8,
+    "q_hi": "क्या बच्चा अब कम जगह होने के कारण कम Kick मारता है?",
+    "q_en": "Does the baby kick less in the eighth month because there is less space?",
+    "a_hi": "शिशु की हलचल की 'संख्या' कम नहीं होनी चाहिए—भले ही जगह कम होने से कलाबाजियाँ कम हो जाएं, लेकिन शिशु के करवट लेने, धकेलने और किक मारने की आवृत्ति बनी रहती है।",
+    "a_en": "The frequency of movements should NOT decrease—while there is less room for somersaults, the baby continues to stretch, roll, and push regularly.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२४।",
+    "modern_ref": "NHS Pregnancy Care Guidelines (Myth: Babies move less late in pregnancy).",
+    "record_ids": [
+      "CH-SHA-4-24"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 89,
+    "ref": "Q-97",
+    "stage": "pregnancy",
+    "month": 8,
+    "q_hi": "क्या बच्चे की Movement का प्रकार बदल जाता है?",
+    "q_en": "Does the type of baby movement change in the eighth month?",
+    "a_hi": "हाँ, जगह कम होने के कारण तेज झटकेदार किक की जगह अब पेट के आर-पार घिसटने, कोहनी या घुटने के उभरने और जोर से धकेलने (Rolling & Stretching) जैसा महसूस होता है।",
+    "a_en": "Yes, due to tighter space, sharp kicks often shift into strong rolling, stretching, and bulging movements of elbows or knees across the belly.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 8 & Ch. 11.",
+    "record_ids": [
+      "SU-SHA-3-30-m7",
+      "SU-SHA-3-30-m8"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 90,
+    "ref": "Q-98",
+    "stage": "pregnancy",
+    "month": 8,
+    "q_hi": "क्या आठवें महीने में बच्चा सिर नीचे कर लेता है?",
+    "q_en": "Does the baby turn head-down in the eighth month?",
+    "a_hi": "हाँ, लगभग 95% शिशु 32 से 35 सप्ताह (आठवें महीने) तक सिर नीचे (Cephalic Presentation) की स्थिति में आ जाते हैं।",
+    "a_en": "Yes, about 95% of babies settle into the head-down (cephalic) position by 32 to 35 weeks.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२४।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 8 (Cephalic Presentation, p. 87).",
+    "record_ids": [
+      "CH-SHA-4-24"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 91,
+    "ref": "Q-99",
+    "stage": "pregnancy",
+    "month": 8,
+    "q_hi": "अगर बच्चा आठवें महीने में उल्टा है तो क्या होगा?",
+    "q_en": "What happens if the baby is breech (head-up) in the eighth month?",
+    "a_hi": "32–34 सप्ताह में शिशु के पास अभी भी घूमने के लिए समय होता है और कई शिशु 36 सप्ताह तक स्वतः सीधे हो जाते हैं। यदि 36–37 सप्ताह पर भी उल्टा रहे, तो डॉक्टर ECV या सुरक्षित प्रसव विकल्प तय करते हैं।",
+    "a_en": "At 32–34 weeks, many breech babies still turn head-down spontaneously by 36 weeks. If breech persists at 36–37 weeks, doctors discuss External Cephalic Version (ECV) or planned delivery options.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८ (मूढगर्भ व गर्भ स्थिति); सुश्रुत संहिता निदानस्थान ८।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 25 (Breech Presentation).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 92,
+    "ref": "Q-100",
+    "stage": "pregnancy",
+    "month": 8,
+    "q_hi": "क्या आठवें महीने में डिलीवरी हो सकती है?",
+    "q_en": "Can delivery happen in the eighth month?",
+    "a_hi": "हाँ, समय से पहले प्रसव पीड़ा (Preterm Labor) या मेडिकल कारणों (जैसे गंभीर उच्च रक्तचाप) से आठवें महीने में डिलीवरी हो सकती है, जिसे 'Moderate to Late Preterm Birth' कहा जाता है।",
+    "a_en": "Yes, delivery can occur in the eighth month (32–35 weeks) due to spontaneous preterm labor or medical indications like severe preeclampsia; this is termed moderate-to-late preterm birth.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२४; सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 21 (Preterm Labor).",
+    "record_ids": [
+      "CH-SHA-4-24",
+      "SU-SHA-3-30-m7",
+      "SU-SHA-3-30-m8"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 93,
+    "ref": "Q-101",
+    "stage": "pregnancy",
+    "month": 8,
+    "q_hi": "क्या आठवें महीने में जन्मे बच्चे को ज्यादा खतरा होता है?",
+    "q_en": "Is a baby born in the eighth month at higher risk?",
+    "a_hi": "पूर्ण अवधि (39 सप्ताह) के शिशु की तुलना में आठवें महीने में जन्मे शिशु को साँस लेने में हल्की कठिनाई (TTN/RDS), पीलिया या दूध पीने में थकान का थोड़ा अधिक जोखिम होता है, पर आधुनिक NICU देखभाल से 95%+ शिशु पूरी तरह स्वस्थ रहते हैं।",
+    "a_en": "Compared to a full-term baby (39 weeks), an 8th-month preterm baby has a higher chance of mild breathing difficulty, jaundice, or feeding fatigue, though with modern NICU support over 95% thrive well.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२४; सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "WHO Preterm Birth Guidelines; DC Dutta’s Textbook of Obstetrics, Ch. 31.",
+    "record_ids": [
+      "CH-SHA-4-24",
+      "SU-SHA-3-30-m8"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 94,
+    "ref": "Q-102",
+    "stage": "pregnancy",
+    "month": 8,
+    "q_hi": "क्या आठवाँ महीना आयुर्वेद में खतरनाक माना गया है?",
+    "q_en": "Is the eighth month considered risky in Ayurveda?",
+    "a_hi": "हाँ, शास्त्रीय आयुर्वेद में आठवें महीने को संवेदनशील माना गया है क्योंकि इस मास में जीवन-शक्ति रूपी 'ओज' (Ojas) माता और गर्भ के बीच अस्थिर रूप से संचरण करता है। आधुनिक चिकित्सा में 8वें महीने का शिशु NICU सहायता से सुरक्षित बच जाता है।",
+    "a_en": "Yes, classical Ayurveda considers the eighth month delicate because vital essence (Ojas) fluctuates between mother and fetus. In modern medicine, babies born in the 8th month have very high survival rates with NICU care.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२४ ('तस्मात्तदा गर्भस्य जन्म व्यापत्तिमद्भवत्योजसोऽनवस्थितत्वात्'); सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 21 (Comparative Clinical Context).",
+    "record_ids": [
+      "CH-SHA-4-24",
+      "SU-SHA-3-30-m8"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 95,
+    "ref": "Q-103",
+    "stage": "pregnancy",
+    "month": 8,
+    "q_hi": "आयुर्वेद में आठवें महीने के बारे में क्या बताया गया है?",
+    "q_en": "What does Ayurveda explain about the eighth month of pregnancy?",
+    "a_hi": "आयुर्वेद के अनुसार आठवें महीने में गर्भ के पूर्ण न होने के कारण जीवन-तत्त्व 'ओज' (Ojas) रसवाहिनी नाड़ियों के माध्यम से बार-बार माता से गर्भ में और गर्भ से माता में जाता-आता है, जिससे दोनों के उत्साह और ग्लानि में उतार-चढ़ाव होता है।",
+    "a_en": "According to Ayurveda, in the eighth month, because the fetus is not yet fully mature, vital essence (Ojas) moves back and forth between mother and fetus via nutrient channels, causing alternating joy and fatigue.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२४; सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "Classical Ayurvedic Concept (Correlated clinically with late-pregnancy hemodynamic & metabolic shifts).",
+    "record_ids": [
+      "CH-SHA-4-24",
+      "SU-SHA-3-30-m7",
+      "SU-SHA-3-30-m8"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 96,
+    "ref": "Q-104",
+    "stage": "pregnancy",
+    "month": 8,
+    "q_hi": "क्या इस समय माँ का Mood अचानक बदल सकता है?",
+    "q_en": "Can the mother experience sudden mood swings in the eighth month?",
+    "a_hi": "हाँ, शारीरिक थकान, नींद की कमी, प्रसव की चिंता और हार्मोनल उतार-चढ़ाव के कारण आठवें महीने में अचानक खुशी, चिड़चिड़ापन या भावुकता (Mood Swings) होना सामान्य है।",
+    "a_en": "Yes, physical fatigue, disrupted sleep, anticipation of labor, and hormonal fluctuations commonly cause sudden mood shifts in the eighth month.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२४ ('तस्मात्तदा गर्भिणी मुहुर्मुहुर्मुदा युक्ता भवति मुहुर्मुहुश्च म्लाना' — बार-बार प्रसन्न और उदास होना)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 10 (Psychological Changes in Pregnancy).",
+    "record_ids": [
+      "CH-SHA-4-24"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 97,
+    "ref": "Q-105",
+    "stage": "pregnancy",
+    "month": 8,
+    "q_hi": "क्या रात में सांस लेने में परेशानी होना सामान्य है?",
+    "q_en": "Is shortness of breath at night normal in the eighth month?",
+    "a_hi": "हाँ, 32–36 सप्ताह के बीच गर्भाशय पसलियों (Diaphragm) के ठीक नीचे तक पहुँच जाता है, जिससे फेफड़ों के फैलने की जगह कम हो जाती है और लेटने पर हल्की साँस फूलती है। करवट लेकर व सिर ऊँचा रखकर सोने से राहत मिलती है।",
+    "a_en": "Yes, around 32–36 weeks the uterus reaches right under the diaphragm, reducing lung expansion when lying flat. Sleeping on the side with an extra pillow helps relieve this.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२३–२४ (गर्भ के भार व उदर वृद्धि से क्लान्ति)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 5 (Respiratory Changes, p. 61) & Ch. 7 (p. 80).",
+    "record_ids": [
+      "CH-SHA-4-23",
+      "CH-SHA-4-24"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 98,
+    "ref": "Q-106",
+    "stage": "pregnancy",
+    "month": 8,
+    "q_hi": "क्या पैरों में सूजन होना सामान्य है?",
+    "q_en": "Is swelling in the feet normal in the eighth month?",
+    "a_hi": "दिन भर खड़े रहने या बैठने से टखनों व पैरों के ऊपरी हिस्से में हल्की सूजन (Physiological Edema) होना सामान्य है, जो रात भर पैर ऊँचे रखकर सोने से कम हो जाती है; लेकिन चेहरे या हाथों की सूजन खतरे का संकेत है।",
+    "a_en": "Mild ankle and foot swelling (physiological edema) after standing is normal and subsides after resting with elevated legs; however, sudden swelling of the face or hands is a warning sign.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/१६ एवं ८ (गर्भिणी शोथ)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 10 (Edema in Pregnancy, p. 114).",
+    "record_ids": [
+      "CH-SHA-4-16"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 99,
+    "ref": "Q-107",
+    "stage": "pregnancy",
+    "month": 8,
+    "q_hi": "Preeclampsia के शुरुआती संकेत क्या हैं?",
+    "q_en": "What are the early warning signs of Preeclampsia?",
+    "a_hi": "20वें सप्ताह के बाद रक्तचाप (BP) $\\ge 140/90$ mmHg होना, पेशाब में प्रोटीन आना, तेज सिरदर्द, आँखों के आगे धुंधलापन, पेट के ऊपरी दाएँ हिस्से में दर्द, और चेहरे व हाथों पर अचानक सूजन आना प्री-एक्लेम्पसिया के संकेत हैं।",
+    "a_en": "High blood pressure ($\\ge 140/90$ mmHg) after 20 weeks, protein in urine, severe headache, blurred vision, upper right abdominal pain, and sudden facial/hand swelling are key signs of preeclampsia.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८ (गर्भिणी शोथ व उपद्रव)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 17 (Hypertensive Disorders / Preeclampsia).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 100,
+    "ref": "Q-108",
+    "stage": "pregnancy",
+    "month": 8,
+    "q_hi": "क्या इस महीने में बच्चे के फेफड़े परिपक्व हो जाते हैं?",
+    "q_en": "Do the baby's lungs mature in the eighth month?",
+    "a_hi": "34 से 36 सप्ताह (आठवें महीने के अंत) तक शिशु के फेफड़ों में पर्याप्त सर्फैक्टेंट (Surfactant) बनने लगता है, जिससे अधिकांश शिशु जन्म के बाद स्वयं साँस लेने में सक्षम हो जाते हैं।",
+    "a_en": "By 34 to 36 weeks (late eighth month), surfactant production reaches levels that allow most babies to breathe independently if born.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२४।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4 (Surfactant & Lung Maturity, p. 48).",
+    "record_ids": [
+      "CH-SHA-4-24"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 101,
+    "ref": "Q-109",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "बच्चा Delivery से पहले नीचे क्यों आ जाता है?",
+    "q_en": "Why does the baby drop lower into the pelvis before delivery?",
+    "a_hi": "प्रसव की तैयारी के रूप में शिशु का सिर माँ की श्रोणि हड्डी (Pelvic Cavity) में नीचे की ओर फिक्स (Engagement) हो जाता है, जिससे पसलियों और पेट पर दबाव कम हो जाता है—इसे 'Lightening' कहते हैं।",
+    "a_en": "In preparation for birth, the baby's head descends and engages into the pelvic cavity, relieving pressure on the ribs and stomach—a process called 'lightening'.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२५ (नवम मास में प्रसव काल की तैयारी); सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Lightening at 38 Weeks, p. 80).",
+    "record_ids": [
+      "CH-SHA-4-25",
+      "SU-SHA-3-30-m8",
+      "SU-SHA-3-30-m9"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 102,
+    "ref": "Q-110",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "बच्चा सिर नीचे कब करता है?",
+    "q_en": "When does the baby move into the head-down position?",
+    "a_hi": "अधिकांश शिशु 32 से 36 सप्ताह तक सिर नीचे कर लेते हैं, और पहली गर्भावस्था में 36–38 सप्ताह पर सिर श्रोणि में गहराई से स्थिर (Engaged) हो जाता है।",
+    "a_en": "Most babies turn head-down by 32–36 weeks, and in first-time pregnancies the head deeply engages in the pelvis around 36–38 weeks.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२५।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 8 (Engagement of Head, p. 91).",
+    "record_ids": [
+      "CH-SHA-4-25"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 103,
+    "ref": "Q-111",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "क्या बच्चे का सिर नीचे होने से Delivery जल्दी होती है?",
+    "q_en": "Does the baby dropping head-down mean delivery will happen immediately?",
+    "a_hi": "नहीं, पहली गर्भावस्था में शिशु का सिर प्रसव से 2 से 4 सप्ताह पहले ही नीचे आ सकता है (जबकि दूसरी गर्भावस्था में यह प्रसव पीड़ा शुरू होने पर नीचे आता है), इसलिए यह तुरंत डिलीवरी का संकेत नहीं है।",
+    "a_en": "No, in first-time mothers the head often drops 2 to 4 weeks before labor begins (whereas in subsequent pregnancies it often drops during labor), so it does not mean imminent birth.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२५ (नवम से दशम मास तक प्रसव काल)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Lightening, p. 80).",
+    "record_ids": [
+      "CH-SHA-4-25"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 104,
+    "ref": "Q-112",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "बच्चा पेट में कम हिल रहा है, क्या यह सामान्य है?",
+    "q_en": "The baby is moving less in the ninth month—is this normal?",
+    "a_hi": "नहीं, नौवें महीने में भी शिशु की हलचल की आवृत्ति कम होना सामान्य नहीं है। यदि शिशु की हलचल सामान्य से कम लगे, तो तुरंत अस्पताल जाकर NST (Non-Stress Test) और अल्ट्रासाउंड कराएं।",
+    "a_en": "No, reduced fetal movement in the ninth month is NOT normal. If movements feel noticeably fewer than usual, visit the maternity unit immediately for an NST and ultrasound check.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२५।",
+    "modern_ref": "NHS Reduced Fetal Movements Guidelines; DC Dutta’s Textbook of Obstetrics, Ch. 11.",
+    "record_ids": [
+      "CH-SHA-4-25"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 105,
+    "ref": "Q-113",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "क्या बच्चे की Kick Delivery के समय भी महसूस होती है?",
+    "q_en": "Can baby movements still be felt during labor and delivery?",
+    "a_hi": "हाँ, संकुचनों (Contractions) के बीच के आराम के समय शिशु हिलता रहता है और उसकी धड़कन की लगातार निगरानी की जाती है।",
+    "a_en": "Yes, the baby continues to move during the resting intervals between labor contractions, while its heart rate is closely monitored.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८ (प्रसव प्रक्रिया वर्णन)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (Management of Normal Labor, p. 155).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 106,
+    "ref": "Q-114",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "क्या बच्चा गर्भ में अपनी आंखें खोलता-बंद करता है?",
+    "q_en": "Does the baby open and close its eyes in the ninth month?",
+    "a_hi": "हाँ, नौवें महीने में शिशु की दृष्टि अधिक स्पष्ट हो जाती है और वह जागने पर आँखें खोलता-बंद करता है।",
+    "a_en": "Yes, in the ninth month, the baby's visual pathways are mature and it regularly opens and closes its eyes while awake.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "Langman’s Medical Embryology (Ninth Month Fetal Milestones).",
+    "record_ids": [
+      "SU-SHA-3-30-m8",
+      "SU-SHA-3-30-m9"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 107,
+    "ref": "Q-115",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "क्या बच्चे को पता चलता है कि वह जन्म लेने वाला है?",
+    "q_en": "Does the baby sense that it is about to be born?",
+    "a_hi": "जब शिशु के फेफड़े और मस्तिष्क पूरी तरह परिपक्व हो जाते हैं, तो शिशु के एड्रेनल ग्लैंड से कोर्टिसोल जैसे हार्मोन स्रावित होते हैं जो गर्भाशय में प्रसव पीड़ा (Labor) शुरू करने में प्रमुख भूमिका निभाते हैं।",
+    "a_en": "When the baby's lungs and brain reach full maturity, fetal adrenal glands release cortisol and signaling hormones that actually help trigger the onset of labor in the mother's uterus.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२५ (प्रसव काल की स्वाभाविक प्रवृत्ति)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (Causes of Onset of Labor, p. 134).",
+    "record_ids": [
+      "CH-SHA-4-25"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 108,
+    "ref": "Q-116",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "क्या बच्चा गर्भ में मल त्याग करता है?",
+    "q_en": "Does the baby pass stool inside the womb?",
+    "a_hi": "सामान्यतः स्वस्थ शिशु गर्भ के अंदर मल त्याग नहीं करता, बल्कि जन्म के पहले 24 घंटों में करता है; लेकिन कभी-कभी 40 सप्ताह के बाद या तनाव (Fetal Distress) की स्थिति में वह एमनियोटिक द्रव में मल त्याग सकता है।",
+    "a_en": "Normally, a healthy fetus does not pass stool until after birth; however, in post-term pregnancies (>40 weeks) or fetal stress, it may pass meconium into the amniotic fluid.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान १०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 11 & Ch. 33 (Meconium-Stained Liquor).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 109,
+    "ref": "Q-117",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "Meconium क्या होता है और यह कब निकलता है?",
+    "q_en": "What is Meconium and when is it passed?",
+    "a_hi": "मीकोनियम नवजात शिशु का पहला गाढ़ा, गहरे हरे-काले रंग का चिपचिपा मल है, जो निगले गए एमनियोटिक द्रव और कोशिकाओं से बनता है। यह सामान्यतः जन्म के पहले 24–48 घंटों में निकलता है।",
+    "a_en": "Meconium is the baby's first thick, dark greenish-black, sticky stool composed of ingested amniotic fluid and intestinal cells. It is normally passed within 24–48 hours after birth.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान १० (नवजात शिशु परिचर्या)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 14 & Ch. 31 (Meconium Passage).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 110,
+    "ref": "Q-118",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "क्या नौवें महीने में पानी की थैली कभी भी फट सकती है?",
+    "q_en": "Can the water bag break at any time in the ninth month?",
+    "a_hi": "हाँ, नौवें महीने में प्रसव पीड़ा शुरू होने से पहले या दर्द के दौरान कभी भी एमनियोटिक थैली फट (Rupture of Membranes) सकती है—ऐसा होने पर संक्रमण से बचने के लिए तुरंत अस्पताल जाना चाहिए।",
+    "a_en": "Yes, the amniotic sac can rupture spontaneously before or during labor in the ninth month; go to the hospital immediately when this happens to prevent infection.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८ (गर्भोदक स्राव एवं प्रसव लक्षण)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (p. 140) & Ch. 21 (PROM).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 111,
+    "ref": "Q-119",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "Labour Pain की शुरुआत कैसे होती है?",
+    "q_en": "How does true labor pain begin?",
+    "a_hi": "असली प्रसव पीड़ा कमर के निचले हिस्से से शुरू होकर पेट के आगे की ओर आती है; शुरुआत में दर्द हर 15–20 मिनट में 30 सेकंड के लिए होता है और धीरे-धीरे अधिक तेज व नजदीक (हर 3–5 मिनट में) होता जाता है।",
+    "a_en": "True labor pain typically starts in the lower back and radiates to the lower abdomen, beginning every 15–20 minutes and progressively becoming stronger, longer, and closer together (every 3–5 minutes).",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८ (आसन्नप्रसवा के लक्षण — कटिपृष्ठवेदना व आवी)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (Clinical Course of First Stage of Labor, p. 151).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 112,
+    "ref": "Q-120",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "असली Labour Pain और False Labour Pain में क्या अंतर है?",
+    "q_en": "What is the difference between true labor pain and false labor pain?",
+    "a_hi": "असली प्रसव पीड़ा नियमित अंतराल पर आती है, समय के साथ तेज होती है, चलने या आराम करने से नहीं रुकती और इससे बच्चेदानी का मुँह (Cervix) खुलता है; जबकि झूठा दर्द (False Pain) अनियमित होता है और आराम से ठीक हो जाता है।",
+    "a_en": "True labor contractions occur at regular intervals, intensify over time, do not stop with rest, and dilate the cervix; false labor pains are irregular and subside with rest or hydration.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८ (अकाल आवी बनाम प्रसव आवी)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (True vs False Labor Pain Table, p. 151).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 113,
+    "ref": "Q-121",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "Cervix खुलना क्या होता है?",
+    "q_en": "What is cervical dilatation?",
+    "a_hi": "प्रसव के दौरान बच्चेदानी के निचले मुँह (Cervix) के धीरे-धीरे चौड़ा होने की प्रक्रिया को Cervical Dilatation कहते हैं—यह 0 सेंटीमीटर (बंद) से बढ़कर 10 सेंटीमीटर (पूर्ण रूप से खुला) तक पहुँचता है।",
+    "a_en": "Cervical dilatation is the gradual opening of the neck of the womb (cervix) during labor, widening from 0 cm (closed) to 10 cm (fully dilated) so the baby can pass through.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८ (योनिमुख विस्फारण)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (First Stage of Labor, p. 140).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 114,
+    "ref": "Q-122",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "Delivery से पहले Mucus Plug क्यों निकलता है?",
+    "q_en": "Why does the mucus plug come out before delivery?",
+    "a_hi": "गर्भावस्था के दौरान बच्चेदानी के मुँह को संक्रमण से बचाने वाला गाढ़ा श्लेष्मा (Mucus Plug) जब सर्विक्स नरम होकर खुलना शुरू करता है, तो हल्के गुलाबी या भूरे रक्त के साथ बाहर निकल जाता है (इसे 'Show' कहते हैं)।",
+    "a_en": "The thick mucus plug that seals the cervix against infection during pregnancy dislodges and passes out—often tinged with pink or brown blood ('bloody show')—as the cervix softens and dilates.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८ (श्लेष्म स्राव व प्रसव पूर्व लक्षण)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (Show in Labor, p. 151).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 115,
+    "ref": "Q-123",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "क्या पानी की थैली फटने के बाद दर्द होना जरूरी है?",
+    "q_en": "Does labor pain always start immediately after the water breaks?",
+    "a_hi": "हमेशा तुरंत नहीं—कई महिलाओं में पानी की थैली फटने (PROM) के कुछ घंटों बाद दर्द शुरू होता है, लेकिन 12–24 घंटे के भीतर प्रसव न होने पर संक्रमण का खतरा बढ़ता है, इसलिए तुरंत अस्पताल जाना अनिवार्य है।",
+    "a_en": "Not always immediately—contractions may take a few hours to start after water breaks, but waiting too long increases infection risk, so immediate hospital admission is mandatory.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८; सुश्रुत संहिता शारीरस्थान १०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 21 (Premature Rupture of Membranes).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 116,
+    "ref": "Q-124",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "क्या पहली Delivery में ज्यादा समय लगता है?",
+    "q_en": "Does a first delivery take longer than subsequent deliveries?",
+    "a_hi": "हाँ, पहली डिलीवरी (Primigravida) में सर्विक्स को 0 से 10 सेमी तक खुलने में औसतन 12 से 16 घंटे लग सकते हैं, जबकि दूसरी या अगली डिलीवरी में यह समय घटकर लगभग 6 से 8 घंटे रह जाता है।",
+    "a_en": "Yes, in a first delivery (primigravida), the first stage of labor averages 12 to 16 hours as the cervix softens and dilates, compared to about 6 to 8 hours in subsequent deliveries.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८; सुश्रुत संहिता शारीरस्थान १०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (Duration of Labor, p. 154).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 117,
+    "ref": "Q-125",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "क्या Normal Delivery का दर्द अचानक शुरू होता है?",
+    "q_en": "Does normal labor pain start suddenly?",
+    "a_hi": "आमतौर पर यह धीरे-धीरे हल्के कमर दर्द या पीरियड जैसे खिंचाव से शुरू होता है और घंटों में धीरे-धीरे तीव्र होता जाता है, हालांकि कुछ महिलाओं में यह अचानक तेज भी शुरू हो सकता है।",
+    "a_en": "Usually, labor begins gradually with mild backache or period-like cramps that build in intensity over several hours, though in some women it can start more abruptly.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८।",
+    "modern_ref": "NHS Stages of Labor Guide; DC Dutta’s Textbook of Obstetrics, Ch. 13.",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 118,
+    "ref": "Q-126",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "क्या नौवें महीने में बच्चे का वजन अचानक बढ़ता है?",
+    "q_en": "Does the baby gain weight rapidly in the ninth month?",
+    "a_hi": "हाँ, नौवें महीने (36–40 सप्ताह) में शिशु की त्वचा के नीचे वसा (Fat) जमा होने से उसका वजन हर सप्ताह लगभग 200 से 250 ग्राम तक बढ़ता है।",
+    "a_en": "Yes, during the ninth month (36–40 weeks), subcutaneous fat accumulates rapidly and the baby gains roughly 200 to 250 grams per week.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२५ (गर्भ की पूर्ण पुष्टि)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4 (Fetal Weight Gain at Term, p. 84).",
+    "record_ids": [
+      "CH-SHA-4-25"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 119,
+    "ref": "Q-127",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "37 सप्ताह और 40 सप्ताह की Pregnancy में क्या अंतर है?",
+    "q_en": "What is the difference between a 37-week and a 40-week pregnancy?",
+    "a_hi": "आधुनिक प्रसूति विज्ञान के अनुसार 37 से 38+6 सप्ताह को 'Early Term' और 39 से 40+6 सप्ताह को 'Full Term' कहा जाता है—39–40 सप्ताह पर शिशु के मस्तिष्क, फेफड़े और यकृत सर्वाधिक परिपक्व होते हैं।",
+    "a_en": "Clinically, 37 to 38+6 weeks is classified as 'Early Term' and 39 to 40+6 weeks as 'Full Term'—babies born at 39–40 weeks have optimal brain, lung, and liver maturity.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ४/२५ (नवम मास पूर्ण होने से दशम मास तक प्रसव काल); सुश्रुत संहिता शारीरस्थान ३/३०।",
+    "modern_ref": "ACOG / WHO Term Pregnancy Definitions; DC Dutta’s Textbook of Obstetrics, Ch. 13.",
+    "record_ids": [
+      "CH-SHA-4-25",
+      "SU-SHA-3-30-m9"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 120,
+    "ref": "Q-128",
+    "stage": "pregnancy",
+    "month": 9,
+    "q_hi": "कब अस्पताल जाना चाहिए?",
+    "q_en": "When should a pregnant woman go to the hospital for delivery?",
+    "a_hi": "जब संकुचन (दर्द) हर 5 मिनट में 1 मिनट तक रहें, पानी की थैली फट जाए, योनि से ताजा खून आए, या शिशु की हलचल कम लगे—तो तुरंत अस्पताल जाना चाहिए।",
+    "a_en": "Go to the hospital immediately when contractions occur every 5 minutes lasting 1 minute, when the water bag breaks, if there is fresh vaginal bleeding, or if baby movements decrease.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८ (आसन्नप्रसवा लक्षण एवं सूतिकागार प्रवेश)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (Management of Normal Labor, p. 155); NHS Labor Guide.",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 121,
+    "ref": "Q-129",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "Labour Pain सबसे पहले कहाँ महसूस होता है – पेट या कमर?",
+    "q_en": "Where is labor pain felt first—in the abdomen or the lower back?",
+    "a_hi": "अधिकांश महिलाओं को असली प्रसव पीड़ा की शुरुआत कमर के निचले हिस्से (Lower Back) में दबाव या दर्द से होती है, जो धीरे-धीरे घूमकर पेट के निचले हिस्से और जांघों तक फैलती है।",
+    "a_en": "Most women first feel true labor pain as a dull ache or pressure in the lower back that gradually radiates around to the lower abdomen and upper thighs.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८/३६ (कटिपृष्ठवेदना व आवी का वर्णन)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (Clinical Course of Labor, p. 151).",
+    "record_ids": [
+      "CH-SHA-8-36"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 122,
+    "ref": "Q-130",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "क्या Labour Pain Period Pain जैसा होता है?",
+    "q_en": "Does early labor pain feel like period cramps?",
+    "a_hi": "हाँ, प्रसव पीड़ा की शुरुआत तेज मासिक धर्म (Period Cramps) जैसी मरोड़ और कमर दर्द से होती है, जो समय के साथ अधिक तीव्र और लहरदार (Wave-like) हो जाती है।",
+    "a_en": "Yes, early labor contractions often resemble strong menstrual cramps and lower backache, gradually building into stronger, wave-like tightening.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८/३६।",
+    "modern_ref": "NHS Signs of Labor Guide; DC Dutta’s Textbook of Obstetrics, Ch. 13.",
+    "record_ids": [
+      "CH-SHA-8-36"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 123,
+    "ref": "Q-131",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "Cervix 1 cm, 2 cm और 10 cm खुलने का क्या मतलब है?",
+    "q_en": "What does it mean when the cervix is dilated 1 cm, 2 cm, and 10 cm?",
+    "a_hi": "0–4 सेमी खुलना लेबर का प्रारंभिक (Latent) चरण है, 4–9 सेमी सक्रिय (Active) चरण है, और 10 सेमी (Full Dilatation) का अर्थ है कि बच्चेदानी का मुँह शिशु के सिर को बाहर निकालने के लिए पूरी तरह खुल चुका है।",
+    "a_en": "0–4 cm represents the early (latent) phase of labor, 4–9 cm is the active phase, and 10 cm (full dilatation) means the cervix has opened completely for the baby's head to pass.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८/३८; सुश्रुत संहिता शारीरस्थान १०/८।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (WHO Partograph & Cervical Dilatation, p. 140).",
+    "record_ids": [
+      "CH-SHA-8-38",
+      "SU-SHA-10-8"
+    ],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 124,
+    "ref": "Q-132",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "क्या बच्चे का सिर नीचे आने पर ही Delivery होती है?",
+    "q_en": "Does delivery happen only when the baby is head-down?",
+    "a_hi": "सामान्य योनि प्रसव (Normal Vaginal Delivery) के लिए सिर नीचे (Cephalic Presentation) होना सबसे सुरक्षित और सामान्य स्थिति है (96% मामलों में); उल्टा (Breech) या आड़ा होने पर विशेष मूल्यांकन या सिजेरियन की आवश्यकता होती है।",
+    "a_en": "Head-down (cephalic) presentation is the safest and most common position for a normal vaginal delivery (96% of births); breech or transverse lies require specialized assessment or C-section.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८/३८ (अवाक्शिरसः प्रसव — सिर नीचे होकर स्वाभाविक प्रसव)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 8 (p. 87) & Ch. 13 (Mechanism of Normal Labor, p. 145).",
+    "record_ids": [
+      "CH-SHA-8-38"
+    ],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 125,
+    "ref": "Q-133",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "Water Breaking क्या होता है?",
+    "q_en": "What is 'water breaking' during labor?",
+    "a_hi": "गर्भ में शिशु को चारों ओर से घेरे रखने वाली एमनियोटिक थैली (Amniotic Sac) के फटने से योनि मार्ग से गर्म, साफ पानी जैसा द्रव बाहर निकलने को 'Water Breaking' (Rupture of Membranes) कहते हैं।",
+    "a_en": "Water breaking is the rupture of the fluid-filled amniotic sac surrounding the baby, causing a gush or steady trickle of warm, clear fluid from the vagina.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८/३६ (गर्भोदक स्राव); सुश्रुत संहिता शारीरस्थान १०/८।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (Rupture of Membranes, p. 140).",
+    "record_ids": [
+      "CH-SHA-8-36",
+      "SU-SHA-10-8"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 126,
+    "ref": "Q-134",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "क्या पानी की थैली बिना दर्द के भी फट सकती है?",
+    "q_en": "Can the water bag break without any labor pain?",
+    "a_hi": "हाँ, लगभग 8–10% गर्भवती महिलाओं में प्रसव पीड़ा शुरू होने से पहले ही पानी की थैली फट जाती है (Prelabor Rupture of Membranes - PROM)—ऐसी स्थिति में तुरंत अस्पताल जाना आवश्यक है।",
+    "a_en": "Yes, in about 8–10% of pregnancies, the membranes rupture before contractions begin (PROM)—prompt hospital evaluation is essential to prevent infection.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान १०/८।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 21 (Prelabor Rupture of Membranes).",
+    "record_ids": [
+      "SU-SHA-10-8"
+    ],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 127,
+    "ref": "Q-135",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "क्या पानी का रंग देखकर बच्चे की स्थिति का अंदाजा लगाया जा सकता है?",
+    "q_en": "Can the color of the amniotic fluid indicate the baby's condition?",
+    "a_hi": "हाँ—साफ या हल्का पीला पानी शिशु के स्वस्थ होने का संकेत है, जबकि हरा या भूरा पानी (Meconium-Stained Liquor) शिशु द्वारा पेट में मल त्यागने और संभावित तनाव (Fetal Distress) का संकेत देता है, जिस पर तत्काल निगरानी जरूरी है।",
+    "a_en": "Yes—clear or pale straw-colored fluid is normal, whereas green or brownish fluid (meconium-stained liquor) indicates the baby passed stool in utero and needs immediate fetal monitoring.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान १०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 & Ch. 33 (Meconium-Stained Amniotic Fluid).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 128,
+    "ref": "Q-136",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "Bloody Show क्या होता है?",
+    "q_en": "What is 'Bloody Show'?",
+    "a_hi": "प्रसव शुरू होने से ठीक पहले सर्विक्स के खुलने पर हल्के गुलाबी या भूरे रंग के रक्त मिश्रित श्लेष्मा (Mucus) के स्राव को 'Bloody Show' कहते हैं—यह लेबर शुरू होने का सामान्य संकेत है (तेज लाल ब्लीडिंग नहीं)।",
+    "a_en": "Bloody show is the passage of thick mucus tinged with pink or brown blood as the cervix begins to dilate—a normal early sign of labor (distinct from heavy bright-red bleeding).",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८/३६ (प्रसव पूर्व स्राव वर्णन)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (Show in First Stage of Labor, p. 151).",
+    "record_ids": [
+      "CH-SHA-8-36"
+    ],
+    "reference_only": false,
+    "show_in_app": true
+  },
+  {
+    "n": 129,
+    "ref": "Q-137",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "Labour के दौरान बच्चा कैसे बाहर आता है?",
+    "q_en": "How does the baby move out during labor?",
+    "a_hi": "गर्भाशय के शक्तिशाली संकुचनों और माँ के जोर लगाने से शिशु का सिर श्रोणि के भीतर घूमते हुए (Engagement, Descent, Flexion, Internal Rotation, Extension) जन्म नाल से बाहर आता है।",
+    "a_en": "Driven by uterine contractions and maternal pushing, the baby's head navigates the birth canal through coordinated cardinal movements (engagement, descent, flexion, internal rotation, and extension).",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८/३८–३९ (प्रवाहन व प्रसव प्रक्रिया); सुश्रुत संहिता शारीरस्थान १०/९।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (Mechanism of Normal Labor, p. 145–148).",
+    "record_ids": [
+      "CH-SHA-8-38",
+      "CH-SHA-8-39",
+      "SU-SHA-10-9"
+    ],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 130,
+    "ref": "Q-138",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "बच्चा पैदा होते समय सिर पहले क्यों आता है?",
+    "q_en": "Why does the baby's head come out first during birth?",
+    "a_hi": "सिर शिशु के शरीर का सबसे बड़ा और कठोर हिस्सा होता है—जब सिर जन्म नाल को चौड़ा करते हुए बाहर निकल आता है, तो बाकी कोमल शरीर आसानी से और सुरक्षित रूप से बाहर आ जाता है।",
+    "a_en": "The head is the largest and firmest part of the baby's body—once the head stretches and clears the birth canal, the rest of the softer body follows easily and safely.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८/३८ (अवाक्शिरसः प्रसव को ही स्वाभाविक प्रसव माना गया है)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 8 & Ch. 13 (Cephalic Presentation).",
+    "record_ids": [
+      "CH-SHA-8-38"
+    ],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 131,
+    "ref": "Q-139",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "क्या बच्चे के सिर का आकार Delivery के समय बदलता है?",
+    "q_en": "Does the shape of the baby's head change during delivery?",
+    "a_hi": "हाँ, जन्म नाल से गुजरते समय शिशु की खोपड़ी की कोमल हड्डियाँ हल्का सा एक-दूसरे के ऊपर खिसककर (Molding) सिर को संकरा बनाती हैं, जो जन्म के 24–48 घंटों में स्वतः गोल हो जाता है।",
+    "a_en": "Yes, the soft cranial bones slightly overlap (molding) to help the head pass smoothly through the birth canal; the head naturally returns to a round shape within 24–48 hours.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान १०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 9 (Fetal Skull Molding, p. 96).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 132,
+    "ref": "Q-140",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "क्या Placenta भी बच्चे के साथ बाहर आता है?",
+    "q_en": "Does the placenta also come out after the baby is born?",
+    "a_hi": "हाँ, शिशु के जन्म के लगभग 5 से 15 मिनट बाद गर्भाशय के हल्के संकुचनों के साथ गर्भनाल (Placenta और झिल्लियाँ) बाहर आती है—इसे प्रसव का तीसरा चरण (Third Stage of Labor) कहते हैं।",
+    "a_en": "Yes, about 5 to 15 minutes after the baby is delivered, uterine contractions expel the placenta and membranes—this is called the third stage of labor.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८/४१ (अपरा पातन — गर्भनाल के बाहर आने की विधि); सुश्रुत संहिता शारीरस्थान १०/११।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (Third Stage & Active Management, p. 162–164).",
+    "record_ids": [
+      "CH-SHA-8-41",
+      "SU-SHA-10-11"
+    ],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 133,
+    "ref": "Q-141",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "Episiotomy क्या है और इसकी जरूरत कब पड़ती है?",
+    "q_en": "What is an Episiotomy and when is it needed?",
+    "a_hi": "योनि द्वार (Perineum) को अनियंत्रित रूप से फटने से बचाने या शिशु के सिर को जल्दी बाहर निकालने के लिए लोकल एनेस्थीसिया देकर लगाया जाने वाला छोटा सर्जिकल चीरा Episiotomy कहलाता है (यह हर डिलीवरी में जरूरी नहीं होता)।",
+    "a_en": "An episiotomy is a small surgical incision made under local anesthesia at the vaginal opening (perineum) to prevent severe tearing or expedite birth when needed (not required in every delivery).",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान १० (प्रसव रक्षा)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 36 (Episiotomy); WHO Intrapartum Care Guidelines.",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 134,
+    "ref": "Q-142",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "C-section और Normal Delivery में क्या अंतर है?",
+    "q_en": "What is the difference between a C-section and a Normal Delivery?",
+    "a_hi": "नॉर्मल डिलीवरी में शिशु प्राकृतिक रूप से योनि मार्ग से जन्म लेता है और रिकवरी तेज (2–3 दिन) होती है, जबकि सी-सेक्शन (Cesarean) एक सर्जरी है जिसमें पेट और गर्भाशय में चीरा लगाकर शिशु को सुरक्षित निकाला जाता है।",
+    "a_en": "In a normal delivery, the baby is born naturally through the birth canal with faster recovery (2–3 days), whereas a C-section is a surgical procedure through the abdomen and uterus when vaginal birth poses risks.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८ (स्वाभाविक प्रसव) एवं सुश्रुत संहिता शारीरस्थान १० (शल्य प्रसव संदर्भ)।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 & Ch. 36 (Cesarean Section).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 135,
+    "ref": "Q-143",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "क्या C-section के बाद अगली बार Normal Delivery संभव है?",
+    "q_en": "Is a normal delivery possible after a previous C-section (VBAC)?",
+    "a_hi": "हाँ, यदि पिछला सी-सेक्शन निचले हिस्से (Lower Segment) में हुआ हो, गर्भाशय का घाव मजबूत हो और कोई अन्य जटिलता न हो, तो डॉक्टर की निगरानी में VBAC (Vaginal Birth After Cesarean) संभव है।",
+    "a_en": "Yes, if the previous C-section had a low transverse uterine incision and there are no recurring complications, a Vaginal Birth After Cesarean (VBAC) is possible under close hospital supervision.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान १०।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 22 (Previous Cesarean Section / VBAC).",
+    "record_ids": [],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 136,
+    "ref": "Q-144",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "बच्चे के जन्म के तुरंत बाद उसे रोना क्यों चाहिए?",
+    "q_en": "Why must a baby cry immediately after birth?",
+    "a_hi": "जन्म के तुरंत बाद रोने से शिशु के फेफड़ों में भरा तरल बाहर निकलता है, वायुकोषिकाएँ (Alveoli) हवा से खुलती हैं और शिशु स्वयं सांस लेना शुरू करता है।",
+    "a_en": "Crying right after birth clears fluid from the airways, expands the lung alveoli with air, and establishes independent breathing.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८/४२ (नवजात शिशु के प्राणप्रत्यागमन के उपाय); सुश्रुत संहिता शारीरस्थान १०/१२।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 13 (Immediate Care of Newborn, p. 161).",
+    "record_ids": [
+      "CH-SHA-8-42",
+      "SU-SHA-10-12"
+    ],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 137,
+    "ref": "Q-145",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "क्या बच्चा जन्म के समय अपनी आंखें खोल सकता है?",
+    "q_en": "Can a baby open its eyes right at birth?",
+    "a_hi": "हाँ, अधिकांश नवजात शिशु जन्म के कुछ ही मिनटों में अपनी आँखें खोल लेते हैं और लगभग 8 से 12 इंच की दूरी (स्तनपान के समय माँ के चेहरे की दूरी) तक धुंधला देख सकते हैं।",
+    "a_en": "Yes, most newborns open their eyes within minutes of birth and can focus at a distance of about 8 to 12 inches—the exact distance to the mother's face while breastfeeding.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान १०/१२।",
+    "modern_ref": "AAP Newborn Vision & Senses Guidelines; DC Dutta’s Textbook of Obstetrics, Ch. 31.",
+    "record_ids": [
+      "SU-SHA-10-12"
+    ],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 138,
+    "ref": "Q-146",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "बच्चे की पहली सांस कैसे शुरू होती है?",
+    "q_en": "How does the baby take its first breath?",
+    "a_hi": "गर्भनाल कटने पर रक्त में कार्बन डाइऑक्साइड का हल्का बढ़ना, बाहरी ठंडी हवा का स्पर्श और जन्म नाल का दबाव मस्तिष्क के श्वसन केंद्र को सक्रिय करता है, जिससे शिशु पहली सांस लेता है।",
+    "a_en": "Clamping of the umbilical cord raises blood carbon dioxide slightly, which along with cooler room air and tactile stimulation activates the brain's respiratory center to trigger the first breath.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८/४२ (प्राणप्रत्यागमन विधि); सुश्रुत संहिता शारीरस्थान १०/१२।",
+    "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 4 (Changes in Fetal Circulation at Birth, p. 50) & Ch. 13.",
+    "record_ids": [
+      "CH-SHA-8-42",
+      "SU-SHA-10-12"
+    ],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 139,
+    "ref": "Q-147",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "जन्म के तुरंत बाद बच्चे को माँ की छाती पर क्यों रखा जाता है?",
+    "q_en": "Why is the baby placed on the mother's chest immediately after birth?",
+    "a_hi": "इसे 'Skin-to-Skin Contact (Kangaroo Care)' कहते हैं—इससे शिशु का शरीर गर्म रहता है, धड़कन व सांस स्थिर होती है, माँ-शिशु का भावनात्मक जुड़ाव बनता है और स्तनपान जल्दी शुरू होता है।",
+    "a_en": "Immediate skin-to-skin contact regulates the newborn's body temperature, stabilizes heart rate and breathing, promotes bonding, and encourages early breastfeeding.",
+    "ayur_ref": "चरक संहिता शारीरस्थान ८/४२–४६ (नवजात परिचर्या व स्तनपान प्रारंभ)।",
+    "modern_ref": "WHO Early Essential Newborn Care Guidelines; DC Dutta’s Textbook of Obstetrics, Ch. 13 (p. 161).",
+    "record_ids": [
+      "CH-SHA-8-42",
+      "CH-SHA-8-43",
+      "CH-SHA-8-44",
+      "CH-SHA-8-45",
+      "CH-SHA-8-46"
+    ],
+    "reference_only": true,
+    "show_in_app": true
+  },
+  {
+    "n": 140,
+    "ref": "Q-148",
+    "stage": "delivery",
+    "month": null,
+    "q_hi": "क्या बच्चे को जन्म के पहले घंटे में दूध पिलाना जरूरी है?",
+    "q_en": "Is it necessary to breastfeed the baby within the first hour of birth?",
+    "a_hi": "हाँ, जन्म के पहले 1 घंटे (Golden Hour) के भीतर स्तनपान शुरू करना अत्यंत आवश्यक है—इससे शिशु को रोग प्रतिरोधक 'कोलोस्ट्रम' मिलता है और माँ का गर्भाशय सिकुड़कर रक्तस्राव रुकता है।",
+    "a_en": "Yes, initiating breastfeeding within the first hour ('Golden Hour') provides immunity-rich colostrum to the baby and releases oxytocin in the mother to prevent postpartum bleeding.",
+    "ayur_ref": "सुश्रुत संहिता शारीरस्थान १०/१५ (प्रथम स्तनपान विधि); अष्टांग हृदय उत्तरस्थान १।",
+    "modern_ref": "WHO Early Initiation of Breastfeeding Guidelines; MoHFW MAA Programme.",
+    "record_ids": [
+      "SU-SHA-10-15"
+    ],
+    "reference_only": true,
+    "show_in_app": true
+  }
+]

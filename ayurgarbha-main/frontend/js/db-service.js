@@ -165,13 +165,34 @@
       }
       return this._records;
     },
+    _sanitizeForUi(r) {
+      if (!r) return r;
+      if (r.text_verified === true && r.display_mode !== "summary_only") return r;
+      const copy = Object.assign({}, r);
+      delete copy.sanskrit;
+      return copy;
+    },
+    getRecords() {
+      return (this._records || [])
+        .filter((r) => r && r.ui_blocked !== true)
+        .map((r) => this._sanitizeForUi(r));
+    },
     getVerifiedRecords(tag, month) {
-      return this._records.filter((r) => {
-        if (!r || r.text_verified !== true || r.tier !== "A") return false;
-        if (tag && (!Array.isArray(r.section_tag) || !r.section_tag.includes(tag))) return false;
-        if (month != null && r.month != null && Number(r.month) !== Number(month)) return false;
-        return true;
-      });
+      return this._records
+        .filter((r) => {
+          if (!r || r.tier !== "A" || r.ui_blocked === true) return false;
+          if (r.text_verified !== true && r.display_mode !== "summary_only") return false;
+          const tags = Array.isArray(r.section_tags) ? r.section_tags : (Array.isArray(r.section_tag) ? r.section_tag : []);
+          if (tag && !tags.includes(tag)) return false;
+          if (month != null && r.month != null && Number(r.month) !== Number(month)) return false;
+          return true;
+        })
+        .map((r) => this._sanitizeForUi(r));
+    },
+    getRecordById(id) {
+      const found = this._records.find((r) => r && r.id === id) || null;
+      if (!found || found.ui_blocked === true) return null;
+      return this._sanitizeForUi(found);
     },
 
     /* ---------- Institutional Suprajaa Diet Table Loader ---------- */
@@ -242,6 +263,104 @@
     },
     getConcernSources() {
       return this._concerns.sources || [];
+    },
+
+    /* ---------- FAQ Loader (only show_in_app !== false) ---------- */
+    _faq: [],
+    _faqLoaded: false,
+    setFaq(list) {
+      this._faq = Array.isArray(list) ? list.filter((x) => x && x.show_in_app !== false) : [];
+      this._faqLoaded = true;
+    },
+    async loadFaq() {
+      if (this._faqLoaded && this._faq.length) return this._faq;
+      const urls = ["data/faq.json", "../data/faq.json"];
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            const data = await res.json();
+            this.setFaq(data);
+            emit();
+            return this._faq;
+          }
+        } catch (e) { /* try next */ }
+      }
+      return this._faq;
+    },
+    getFaq() {
+      return this._faq;
+    },
+
+    /* ---------- Investigation & Immunization Loader ---------- */
+    _investImmun: null,
+    _investImmunLoaded: false,
+    async loadInvestImmun() {
+      if (this._investImmunLoaded && this._investImmun) return this._investImmun;
+      const urls = ["data/invest_immun.json", "../data/invest_immun.json"];
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            this._investImmun = await res.json();
+            this._investImmunLoaded = true;
+            emit();
+            return this._investImmun;
+          }
+        } catch (e) { /* try next */ }
+      }
+      return this._investImmun;
+    },
+    getInvestImmun() {
+      return this._investImmun;
+    },
+
+    /* ---------- High-Risk Modern Loader ---------- */
+    _highriskModern: null,
+    _highriskModernLoaded: false,
+    async loadHighriskModern() {
+      if (this._highriskModernLoaded && this._highriskModern) return this._highriskModern;
+      const urls = ["data/highrisk_modern.json", "../data/highrisk_modern.json"];
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            this._highriskModern = await res.json();
+            this._highriskModernLoaded = true;
+            emit();
+            return this._highriskModern;
+          }
+        } catch (e) { /* try next */ }
+      }
+      return this._highriskModern;
+    },
+    getHighriskModern() {
+      return this._highriskModern;
+    },
+
+    /* ---------- Fetal Modern (Months 1-10) Loader ---------- */
+    _fetalModern: [],
+    _fetalModernLoaded: false,
+    async loadFetalModern() {
+      if (this._fetalModernLoaded && this._fetalModern.length) return this._fetalModern;
+      const urls = ["data/fetal_modern.json", "../data/fetal_modern.json"];
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            const data = await res.json();
+            this._fetalModern = Array.isArray(data) ? data : (data.months || []);
+            this._fetalModernLoaded = true;
+            emit();
+            return this._fetalModern;
+          }
+        } catch (e) { /* try next */ }
+      }
+      return this._fetalModern;
+    },
+    getFetalModern(month) {
+      if (month == null) return this._fetalModern;
+      return this._fetalModern.find((m) => Number(m.month) === Number(month)) || null;
     }
   };
 

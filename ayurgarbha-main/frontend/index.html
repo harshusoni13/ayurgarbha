@@ -27,9 +27,9 @@
     <div class="strip-content">
       <span class="strip-pill">⚕️ Advisory</span>
       <span class="strip-text">
-        <strong>मार्गदर्शन:</strong> यह प्लेटफ़ॉर्म केवल शैक्षिक एवं स्वास्थ्य संवर्धन हेतु है। किसी भी औषधि, बस्ति या आहार परिवर्तन से पूर्व योग्य चिकित्सक से परामर्श अवश्य लें।
+        <strong>मार्गदर्शन:</strong> यह प्लेटफ़ॉर्म केवल जानकारी, शैक्षिक एवं स्वास्थ्य संवर्धन हेतु है। किसी भी औषधि, उपचार, बस्ति या आहार परिवर्तन से पूर्व योग्य चिकित्सक से परामर्श अवश्य लें।
         <span class="strip-sep">·</span>
-        <strong>Guidance:</strong> For educational &amp; wellness support based on Charaka &amp; Sushruta Samhitas. Always consult a qualified physician before starting any treatment.
+        <strong>Guidance:</strong> For information, educational &amp; health-promotion purposes based on Charaka &amp; Sushruta Samhitas. Always consult a qualified physician before starting any medicine, treatment, basti or diet change.
       </span>
     </div>
   </aside>
@@ -47,6 +47,11 @@
 
   <div class="toast" id="toast" hidden></div>
 
+  <script type="module">
+    import { initLotusOmBreathing } from "./js/lotus-om-breathing.js";
+    window.initLotusOmBreathing = initLotusOmBreathing;
+  </script>
+  <script src="js/sections-config.js"></script>
   <script src="js/rag-engine.js"></script>
   <script src="js/db-service.js"></script>
   <script src="js/app.js"></script>
