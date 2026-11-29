@@ -8,6 +8,33 @@
   const DB = window.DB;
   const ASSET_VER = "20261129ph";
   const assetUrl = (p) => `${p}${p.includes("?") ? "&" : "?"}v=${ASSET_VER}`;
+  let cachedWebglSupport = null;
+  function hasWebGLSupport() {
+    if (cachedWebglSupport !== null) return cachedWebglSupport;
+    try {
+      const c = document.createElement("canvas");
+      const gl = c.getContext("webgl2") || c.getContext("webgl") || c.getContext("experimental-webgl");
+      cachedWebglSupport = Boolean(gl);
+      if (gl) {
+        const ext = gl.getExtension("WEBGL_lose_context");
+        if (ext) ext.loseContext();
+      }
+    } catch (e) {
+      cachedWebglSupport = false;
+    }
+    return cachedWebglSupport;
+  }
+  function motherMovementNoteText(m) {
+    const isHi = S.lang === "hi";
+    if (Number(m) < 4) {
+      return isHi
+        ? "शिशु की हलचल आमतौर पर चौथे-पाँचवें माह से महसूस होने लगती है।"
+        : "Baby's movements are usually felt from around the 4th-5th month.";
+    }
+    return isHi
+      ? "हलचल महसूस होने का समय हर महिला में थोड़ा अलग हो सकता है।"
+      : "The time when movements are felt can differ slightly from woman to woman.";
+  }
   let prefetchedMonths = false;
   function ensureMonthPreload(m) {
     const id = "fetusPreloadLink";
@@ -630,6 +657,7 @@
     const profileM = Math.max(1, Math.min(9, Number(month) || 1));
     const viewM = Math.max(1, Math.min(9, Number(S.motherViewMonth || profileM)));
     const is2dActive = S.motherMode === "2d" || S.mother3dFallback;
+    const canKick = viewM >= 4;
     return `
     <div class="mother-stage-col">
       <div class="mother-mode-bar" role="group" aria-label="${isHi ? "दृश्य चुनें" : "Select view"}">
@@ -637,7 +665,7 @@
         <button type="button" id="motherMode3dBtn" class="btn btn-sm ${!is2dActive ? "btn-ok" : "btn-ghost"}" data-action="set-mother-mode" data-v="3d" ${S.mother3dFallback ? "disabled hidden" : ""}>🧊 3D</button>
       </div>
       <div class="mother-stage-box" id="motherStageBox" data-month="${viewM}">
-        <div id="mother2dWrap" class="mother-2d-wrap" role="button" tabindex="0" aria-label="${isHi ? "गर्भ पर स्पर्श करें" : "Touch gently"}" data-action="baby-kick">
+        <div id="mother2dWrap" class="mother-2d-wrap" ${canKick ? `role="button" tabindex="0" aria-label="${isHi ? "गर्भ पर स्पर्श करें" : "Touch gently"}" data-action="baby-kick"` : ""}>
           <img class="mother-2d-img" src="${assetUrl("assets/img/mother-2d.webp")}" width="220" height="245" loading="eager" decoding="async" alt="${isHi ? "मातृ एवं गर्भ चित्र" : "Mother and womb illustration"}" />
           <div class="mother-belly-glow" aria-hidden="true"></div>
           <div class="mother-belly-ripple" aria-hidden="true"></div>
@@ -651,7 +679,8 @@
         <button type="button" class="btn btn-ghost btn-xs" data-action="mother-month-today" title="${isHi ? "वर्तमान माह पर लौटें" : "Return to current month"}">${isHi ? "आज" : "Now"}</button>
         <button type="button" class="btn btn-ghost btn-xs" data-action="mother-expand">🔍 ${isHi ? "बड़ा देखें" : "Expand"}</button>
       </div>
-      <div id="kickMsg" class="kick-msg" role="button" tabindex="0" data-action="baby-kick">${isHi ? "👆 गर्भ पर स्पर्श करें" : "👆 Touch gently"}</div>
+      <div id="kickMsg" class="kick-msg" role="button" tabindex="0" data-action="baby-kick" ${canKick ? "" : "hidden"}>${isHi ? "👆 गर्भ पर स्पर्श करें" : "👆 Touch gently"}</div>
+      <p id="motherMovementNote" class="small muted mb0" style="font-size:.74rem;text-align:center;max-width:280px;margin-top:6px;">${E(motherMovementNoteText(viewM))}</p>
       <p class="illus-caption">${isHi ? "यह समझने के लिए सरलीकृत चित्र है।" : "Simplified educational illustration."}</p>
     </div>`;
   }
@@ -2220,6 +2249,25 @@
     if (nextBtn) nextBtn.disabled = m >= 9;
     const box = $("#motherStageBox");
     if (box) box.dataset.month = String(m);
+    const noteEl = $("#motherMovementNote");
+    if (noteEl) noteEl.textContent = motherMovementNoteText(m);
+    const kickMsg = $("#kickMsg");
+    if (kickMsg) {
+      kickMsg.hidden = m < 4;
+      if (m >= 4) kickMsg.textContent = isHi ? "👆 गर्भ पर स्पर्श करें" : "👆 Touch gently";
+    }
+    const wrap2d = $("#mother2dWrap");
+    if (wrap2d) {
+      if (m >= 4) {
+        wrap2d.setAttribute("data-action", "baby-kick");
+        wrap2d.setAttribute("role", "button");
+        wrap2d.setAttribute("tabindex", "0");
+      } else {
+        wrap2d.removeAttribute("data-action");
+        wrap2d.removeAttribute("role");
+        wrap2d.removeAttribute("tabindex");
+      }
+    }
   }
 
   function scheduleMother3DMount(month) {
@@ -2240,9 +2288,7 @@
       }
       const t0 = performance.now();
       try {
-        const testCanvas = document.createElement("canvas");
-        const gl = testCanvas.getContext("webgl2") || testCanvas.getContext("webgl") || testCanvas.getContext("experimental-webgl");
-        if (!gl) throw new Error("WebGL unavailable");
+        if (!hasWebGLSupport()) throw new Error("WebGL unavailable");
         const mod = await import(`./mother-3d-viewer.js?v=${ASSET_VER}`);
         const initFn = mod.initMother3D || mod.default;
         if (typeof initFn !== "function") throw new Error("initMother3D missing");
@@ -2260,6 +2306,7 @@
           if (box) box.classList.add("is-3d-ready");
         });
       } catch (e) {
+        console.error("[AyurGarbha mother-3d] load failed:", e);
         S.mother3dFallback = true;
         const curLayer = $("#mother3dLayer");
         if (curLayer) {
@@ -2307,6 +2354,7 @@
     const container = $("#fetus3dContainer");
     const mountEl = $("#fetus3dMount") || container;
     if (!container || !mountEl) return;
+    disposeMother3D();
     disposeFetus3D();
     const p = DB.getSelfProfile() || {};
     const m = Math.max(1, Math.min(9, Number(S.fetusMonth || p.month || 1)));
@@ -2319,9 +2367,7 @@
     };
     mountEl.addEventListener("f3d-ready", markReady, { once: true });
     try {
-      const testCanvas = document.createElement("canvas");
-      const gl = testCanvas.getContext("webgl2") || testCanvas.getContext("webgl") || testCanvas.getContext("experimental-webgl");
-      if (!gl) throw new Error("WebGL unavailable");
+      if (!hasWebGLSupport()) throw new Error("WebGL unavailable");
       const mod = await import(`./fetus-3d-viewer.js?v=${ASSET_VER}`);
       const initFn = mod.initFetus3D || mod.default;
       if (typeof initFn !== "function") throw new Error("initFetus3D missing");
@@ -2335,6 +2381,7 @@
       S.fetus3dError = false;
       setTimeout(markReady, 400);
     } catch (e) {
+      console.error("[AyurGarbha fetus-3d] load failed:", e);
       S.fetus3dError = true;
       S.fetus3dOpen = false;
       render();
@@ -2685,6 +2732,8 @@
           <button type="button" class="btn btn-ghost btn-sm" data-action="close-mother-expand">${isHi ? "बंद करें" : "Close"}</button>
         </div>
         <div id="motherExpandMount" class="mother-expand-mount"></div>
+        <p id="motherExpandMovementNote" class="small muted mb0" style="font-size:.76rem;text-align:center;margin-top:8px;">${E(motherMovementNoteText(viewM))}</p>
+        <p class="illus-caption">${isHi ? "यह समझने के लिए सरलीकृत चित्र है।" : "Simplified educational illustration."}</p>
       `;
       modal.hidden = false;
       try {
@@ -3066,6 +3115,9 @@
       }, "image/png");
     },
     "baby-kick"() {
+      const p = DB.getSelfProfile() || {};
+      const activeM = Math.max(1, Math.min(9, Number(S.motherViewMonth || p.month || 1)));
+      if (activeM < 4) return;
       const isHi = S.lang === "hi";
       const wrap2d = $("#mother2dWrap");
       const msg = $("#kickMsg");

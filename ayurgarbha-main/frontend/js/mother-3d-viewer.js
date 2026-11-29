@@ -162,9 +162,9 @@ export function initMother3D(containerElement, initialMonth = 1) {
   const width = Math.max(containerElement.clientWidth || 260, 1);
   const height = Math.max(containerElement.clientHeight || 280, 1);
 
-  const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 30);
-  camera.position.set(0, -0.02, 3.25);
-  camera.lookAt(0, -0.04, 0.08);
+  const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 30);
+  camera.position.set(0, 0.14, 3.85);
+  camera.lookAt(0, 0.14, 0);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -709,7 +709,7 @@ export function initMother3D(containerElement, initialMonth = 1) {
   };
 
   function triggerKick(customLocalDir) {
-    if (animState.fetusScale < 0.35) return;
+    if (currentMonth < 4 || animState.fetusScale < 0.35) return;
     kickState.active = true;
     kickState.progress = 0;
     kickState.maternalSmileBoost = 1.0;
@@ -778,8 +778,8 @@ export function initMother3D(containerElement, initialMonth = 1) {
     const h = Math.max(containerElement.clientHeight || 280, 1);
     const aspect = w / h;
     camera.aspect = aspect;
-    camera.position.set(0, -0.02, aspect < 0.78 ? 3.55 : aspect > 1.15 ? 2.95 : 3.25);
-    camera.lookAt(0, -0.04, 0.08);
+    camera.position.set(0, 0.14, aspect < 0.78 ? 4.05 : 3.85);
+    camera.lookAt(0, 0.14, 0);
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
   }
@@ -1079,6 +1079,7 @@ export function initMother3D(containerElement, initialMonth = 1) {
     materials.forEach((m) => m.dispose());
     textures.forEach((t) => t.dispose());
     renderer.dispose();
+    try { renderer.forceContextLoss(); } catch (_) {}
     if (domElem.parentNode === containerElement) containerElement.removeChild(domElem);
   }
 
