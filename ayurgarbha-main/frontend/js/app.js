@@ -6,6 +6,38 @@
 (function () {
   "use strict";
   const DB = window.DB;
+  const ASSET_VER = "20261129ph";
+  const assetUrl = (p) => `${p}${p.includes("?") ? "&" : "?"}v=${ASSET_VER}`;
+  let prefetchedMonths = false;
+  function ensureMonthPreload(m) {
+    const id = "fetusPreloadLink";
+    let link = document.getElementById(id);
+    if (!link) {
+      link = document.createElement("link");
+      link.id = id;
+      link.rel = "preload";
+      link.as = "image";
+      document.head.appendChild(link);
+    }
+    link.href = assetUrl(`assets/fetus/month-${m}.webp`);
+  }
+  function prefetchAllFetusMonths(curM) {
+    if (prefetchedMonths) return;
+    prefetchedMonths = true;
+    const run = () => {
+      for (let i = 1; i <= 9; i++) {
+        if (i === curM) continue;
+        const img = new Image();
+        img.decoding = "async";
+        img.src = assetUrl(`assets/fetus/month-${i}.webp`);
+      }
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(run, { timeout: 2000 });
+    } else {
+      setTimeout(run, 800);
+    }
+  }
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const E = (s) =>
@@ -200,7 +232,10 @@
     askResult: null,
     askLoading: false,
     fetusInfoOpen: false,
+    motherMode: "auto", // auto | 2d | 3d
+    motherViewMonth: null,
     mother3dViewer: null,
+    motherExpandViewer: null,
     mother3dLoadMs: null,
     mother3dFallback: false,
     shlokaObserver: null
@@ -592,16 +627,29 @@
 
   function motherStageBlock(month) {
     const isHi = S.lang === "hi";
-    const m = Math.max(1, Math.min(9, Number(month) || 1));
+    const profileM = Math.max(1, Math.min(9, Number(month) || 1));
+    const viewM = Math.max(1, Math.min(9, Number(S.motherViewMonth || profileM)));
+    const is2dActive = S.motherMode === "2d" || S.mother3dFallback;
     return `
     <div class="mother-stage-col">
-      <div class="mother-stage-box" id="motherStageBox" data-month="${m}">
+      <div class="mother-mode-bar" role="group" aria-label="${isHi ? "दृश्य चुनें" : "Select view"}">
+        <button type="button" id="motherMode2dBtn" class="btn btn-sm ${is2dActive ? "btn-ok" : "btn-ghost"}" data-action="set-mother-mode" data-v="2d">🖼️ 2D</button>
+        <button type="button" id="motherMode3dBtn" class="btn btn-sm ${!is2dActive ? "btn-ok" : "btn-ghost"}" data-action="set-mother-mode" data-v="3d" ${S.mother3dFallback ? "disabled hidden" : ""}>🧊 3D</button>
+      </div>
+      <div class="mother-stage-box" id="motherStageBox" data-month="${viewM}">
         <div id="mother2dWrap" class="mother-2d-wrap" role="button" tabindex="0" aria-label="${isHi ? "गर्भ पर स्पर्श करें" : "Touch gently"}" data-action="baby-kick">
-          <img class="mother-2d-img" src="assets/img/mother-2d.webp" width="220" height="245" loading="eager" alt="${isHi ? "मातृ एवं गर्भ चित्र" : "Mother and womb illustration"}" />
+          <img class="mother-2d-img" src="${assetUrl("assets/img/mother-2d.webp")}" width="220" height="245" loading="eager" decoding="async" alt="${isHi ? "मातृ एवं गर्भ चित्र" : "Mother and womb illustration"}" />
           <div class="mother-belly-glow" aria-hidden="true"></div>
           <div class="mother-belly-ripple" aria-hidden="true"></div>
         </div>
         <div id="mother3dLayer" class="mother-3d-layer" hidden aria-label="${isHi ? "मातृ 3D दृश्य" : "Mother 3D view"}"></div>
+      </div>
+      <div id="mother3dStepper" class="mother-3d-stepper" ${is2dActive ? "hidden" : ""}>
+        <button type="button" class="btn btn-ghost btn-xs" id="motherPrevBtn" data-action="mother-month-prev" aria-label="${isHi ? "पिछला माह" : "Previous Month"}" ${viewM <= 1 ? "disabled" : ""}>−</button>
+        <span class="chip small" id="mother3dMonthLbl">${isHi ? `माह ${viewM}` : `Month ${viewM}`}</span>
+        <button type="button" class="btn btn-ghost btn-xs" id="motherNextBtn" data-action="mother-month-next" aria-label="${isHi ? "अगला माह" : "Next Month"}" ${viewM >= 9 ? "disabled" : ""}>+</button>
+        <button type="button" class="btn btn-ghost btn-xs" data-action="mother-month-today" title="${isHi ? "वर्तमान माह पर लौटें" : "Return to current month"}">${isHi ? "आज" : "Now"}</button>
+        <button type="button" class="btn btn-ghost btn-xs" data-action="mother-expand">🔍 ${isHi ? "बड़ा देखें" : "Expand"}</button>
       </div>
       <div id="kickMsg" class="kick-msg" role="button" tabindex="0" data-action="baby-kick">${isHi ? "👆 गर्भ पर स्पर्श करें" : "👆 Touch gently"}</div>
       <p class="illus-caption">${isHi ? "यह समझने के लिए सरलीकृत चित्र है।" : "Simplified educational illustration."}</p>
@@ -642,41 +690,6 @@
     </div>`;
   }
 
-  function monthStageSVG(m) {
-    const isHi = S.lang === "hi";
-    let inner = "";
-    if (m <= 2) {
-      inner = `
-        <circle cx="40" cy="40" r="8" fill="#fda4af" stroke="#be123c" stroke-width="1.6"/>
-        <circle cx="40" cy="40" r="3.5" fill="#f59e0b"/>`;
-    } else if (m <= 4) {
-      inner = `
-        <path d="M36,28 C48,26 52,39 45,50 C39,57 30,52 33,43 C35,38 30,31 36,28 Z" fill="#fda4af" stroke="#be123c" stroke-width="1.6"/>
-        <circle cx="39" cy="31" r="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.3"/>`;
-    } else if (m <= 6) {
-      inner = `
-        <circle cx="41" cy="27" r="8.5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-        <path d="M38,35 C27,40 28,55 40,56 C51,57 53,43 44,35 Z" fill="#fda4af" stroke="#be123c" stroke-width="1.6"/>
-        <path d="M33,44 C28,47 30,52 35,51" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-    } else {
-      inner = `
-        <circle cx="40" cy="27" r="9.5" fill="#fef3c7" stroke="#be123c" stroke-width="1.5"/>
-        <path d="M37,36 C24,41 25,58 39,60 C53,61 55,44 45,36 Z" fill="#fda4af" stroke="#be123c" stroke-width="1.6"/>
-        <path d="M32,45 C26,48 28,54 35,54" stroke="#f59e0b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-        <path d="M37,57 C33,63 40,66 46,61" stroke="#f59e0b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-        <path d="M42,26 Q45,28 47,26" stroke="#334155" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
-    }
-    return `
-    <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
-      <svg id="monthStageSvg" class="month-stage-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="button" tabindex="0" data-action="month-svg-tap" aria-label="${isHi ? `माह ${m} भ्रूण आकृति — टैप करें` : `Month ${m} fetal illustration — tap`}">
-        <circle class="ms-ring" cx="40" cy="40" r="35" fill="#fffbeb" stroke="#10b981" stroke-width="2.2"/>
-        <circle cx="40" cy="40" r="29" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-dasharray="4 3"/>
-        <g class="ms-inner">${inner}</g>
-      </svg>
-      <span class="small muted" style="font-size:.7rem;text-align:center;max-width:96px;margin-top:4px;">${isHi ? "यह समझने के लिए सरलीकृत चित्र है।" : "Simplified educational illustration."}</span>
-    </div>`;
-  }
-
   function thisMonthCard(p) {
     const isHi = S.lang === "hi";
     const m = Math.max(1, Math.min(9, Number(p.month) || 1));
@@ -693,8 +706,8 @@
       </div>
       <div class="row mt" style="align-items:center;gap:14px;">
         <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
-          <img id="monthStageImg" class="month-fetus-img" src="assets/fetus/month-${m}.webp" width="88" height="88" loading="eager" alt="${isHi ? `माह ${m} भ्रूण चित्र` : `Month ${m} fetal illustration`}" data-action="month-svg-tap" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;" />
-          <div hidden>${monthStageSVG(m)}</div>
+          <img id="monthStageImg" class="month-fetus-img" src="${assetUrl(`assets/fetus/month-${m}.webp`)}" width="88" height="88" loading="eager" decoding="async" alt="${isHi ? `माह ${m} भ्रूण चित्र` : `Month ${m} fetal illustration`}" data-action="month-svg-tap" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;" />
+          <div class="month-img-placeholder" hidden aria-hidden="true"></div>
           <span class="small muted" style="font-size:.7rem;text-align:center;max-width:98px;margin-top:4px;">${isHi ? "यह समझने के लिए सरलीकृत चित्र है।" : "Simplified educational illustration."}</span>
         </div>
         <p class="mb0" style="flex:1;min-width:190px;">${E(summary)}</p>
@@ -1743,90 +1756,6 @@
     </div>`;
   }
 
-  function fetusStageProps(m) {
-    const wombScale = (0.64 + m * 0.038).toFixed(3);
-    const babyScale = (0.35 + m * 0.072).toFixed(3);
-    const rot = m >= 8 ? 165 : (m >= 6 ? 35 : 0);
-    return { wombScale, babyScale, rot, showDot: m === 1, showBud: m >= 2 && m <= 3, showFetus: m >= 4 };
-  }
-
-  function fetusIllustrationSVG(m) {
-    const isHi = S.lang === "hi";
-    const p = fetusStageProps(m);
-    return `
-    <div class="illus-box">
-      <svg class="fetus-svg" viewBox="0 0 220 190" xmlns="http://www.w3.org/2000/svg" aria-label="${isHi ? `माह ${m} गर्भ विकास चित्र` : `Month ${m} fetal illustration`}">
-        <defs>
-          <radialGradient id="fetusWombGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fffbeb"/>
-            <stop offset="100%" stop-color="#fde68a" stop-opacity="0.55"/>
-          </radialGradient>
-        </defs>
-        <g id="fetusWombGroup" class="fetus-womb" style="transform:scale(${p.wombScale});">
-          <ellipse cx="110" cy="95" rx="74" ry="78" fill="url(#fetusWombGrad)" stroke="#f59e0b" stroke-width="2.5"/>
-          <!-- Umbilical line -->
-          <path d="M168,95 C148,95 138,108 120,104" stroke="#e11d48" stroke-width="2.2" fill="none" stroke-dasharray="3 2" opacity="0.7"/>
-        </g>
-
-        <!-- Stage 1: Month 1 Kalala dot -->
-        <g id="fetusDot" class="fetus-stage" style="opacity:${p.showDot ? 1 : 0};transform:scale(${p.showDot ? 1 : 0.4});">
-          <circle cx="110" cy="95" r="10" fill="#f43f5e" opacity="0.85"/>
-          <circle cx="110" cy="95" r="16" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
-        </g>
-
-        <!-- Stage 2: Month 2-3 Early embryo / Panchapindaka -->
-        <g id="fetusBud" class="fetus-stage" style="opacity:${p.showBud ? 1 : 0};transform:scale(${m === 2 ? 0.8 : 1.05});">
-          <path d="M102,74 C122,70 130,90 120,110 C112,122 96,118 98,104 C100,94 90,82 102,74 Z" fill="#fda4af" stroke="#be123c" stroke-width="2"/>
-          <circle cx="108" cy="82" r="9" fill="#fecdd3" stroke="#be123c" stroke-width="1.6"/>
-        </g>
-
-        <!-- Stage 3: Month 4-10 Formed Fetus (scales & rotates head-down at M8-10) -->
-        <g id="fetusFull" class="fetus-stage" style="opacity:${p.showFetus ? 1 : 0};transform:scale(${p.babyScale}) rotate(${p.rot}deg);">
-          <circle cx="110" cy="70" r="19" fill="#f5d0b5" stroke="#be123c" stroke-width="2"/>
-          <path d="M106,89 C84,96 86,126 108,132 C128,136 134,110 120,90 Z" fill="#fda4af" stroke="#be123c" stroke-width="2"/>
-          <!-- Arms & Legs -->
-          <path d="M94,102 C82,108 84,120 96,120" stroke="#f5d0b5" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <path d="M102,130 C94,144 106,152 118,144" stroke="#f5d0b5" stroke-width="7" fill="none" stroke-linecap="round"/>
-          <!-- Closed peaceful eye -->
-          <path d="M114,68 Q118,71 122,68" stroke="#334155" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-        </g>
-      </svg>
-      <p class="illus-caption">${isHi ? "यह समझने के लिए सरलीकृत चित्र है (Simplified educational illustration)।" : "Simplified educational illustration for understanding."}</p>
-    </div>`;
-  }
-
-  function updateFetusView(m) {
-    const isHi = S.lang === "hi";
-    const p = fetusStageProps(m);
-    const wg = $("#fetusWombGroup");
-    const dot = $("#fetusDot");
-    const bud = $("#fetusBud");
-    const full = $("#fetusFull");
-    if (wg) wg.style.transform = `scale(${p.wombScale})`;
-    if (dot) {
-      dot.style.opacity = p.showDot ? "1" : "0";
-      dot.style.transform = `scale(${p.showDot ? 1 : 0.4})`;
-    }
-    if (bud) {
-      bud.style.opacity = p.showBud ? "1" : "0";
-      bud.style.transform = `scale(${m === 2 ? 0.8 : 1.05})`;
-    }
-    if (full) {
-      full.style.opacity = p.showFetus ? "1" : "0";
-      full.style.transform = `scale(${p.babyScale}) rotate(${p.rot}deg)`;
-    }
-    const lbl = $("#fetusSliderLabel");
-    if (lbl) lbl.innerHTML = isHi ? `गर्भ माह चुनें: <b>माह ${m}</b> (1 से 10)` : `Select Month: <b>Month ${m}</b> (1 to 10)`;
-    const badge = $("#fetusBadge");
-    if (badge) badge.textContent = isHi ? `माह ${m} / 10` : `Month ${m} / 10`;
-    const st = $("#fetusSamhitaTitle");
-    if (st) st.textContent = `📜 ${isHi ? `संहिता-वर्णन (माह ${m})` : `Samhita Description (Month ${m})`}`;
-    const sb = $("#fetusSamhitaBody");
-    if (sb) sb.innerHTML = renderVerifiedBlock("fetus", m);
-    const mt = $("#fetusModernTitle");
-    if (mt) mt.textContent = `🔬 ${isHi ? `आधुनिक दृष्टि (माह ${m})` : `Modern Perspective (Month ${m})`}`;
-  }
-
   function buildFetusInfoInner(m) {
     const isHi = S.lang === "hi";
     const fm = DB.getFetalModern ? DB.getFetalModern(m) : null;
@@ -1859,7 +1788,7 @@
         ${S.fetus3dOpen ? `
           <div id="fetus3dContainer" class="fetus-3d-wrap">
             <div id="fetus3dLoader" class="fetus-3d-loader">
-              <img id="fetus3dLoaderBg" class="fetus-3d-loader-bg" src="assets/fetus/month-${m}.webp" alt="" aria-hidden="true" />
+              <img id="fetus3dLoaderBg" class="fetus-3d-loader-bg" src="${assetUrl(`assets/fetus/month-${m}.webp`)}" alt="" aria-hidden="true" decoding="async" />
               <div class="f3d-spinner" aria-hidden="true"></div>
               <span class="small" style="position:relative;z-index:1;font-weight:700;color:#92400e;">${isHi ? "3D लोड हो रही है…" : "Loading 3D…"}</span>
             </div>
@@ -1868,8 +1797,8 @@
           ${S.fetus3dError ? `<p class="small muted mt mb0" style="text-align:center;">${isHi ? "3D इस उपकरण पर उपलब्ध नहीं।" : "3D is not available on this device."}</p>` : ""}
         ` : `
           <div class="illus-box">
-            <img class="fetus-big-img" src="assets/fetus/month-${m}.webp" width="240" height="240" loading="eager" alt="${isHi ? `माह ${m} भ्रूण विकास चित्र` : `Month ${m} fetal development`}" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;" />
-            <div hidden>${fetusIllustrationSVG(m)}</div>
+            <img class="fetus-big-img" src="${assetUrl(`assets/fetus/month-${m}.webp`)}" width="240" height="240" loading="eager" decoding="async" alt="${isHi ? `माह ${m} भ्रूण विकास चित्र` : `Month ${m} fetal development`}" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;" />
+            <div class="fetus-img-placeholder" hidden aria-hidden="true"></div>
             <p class="illus-caption">${isHi ? "यह समझने के लिए सरलीकृत चित्र है।" : "Simplified educational illustration."}</p>
           </div>
           ${S.fetus3dError ? `<p class="small muted mt mb0" style="text-align:center;">${isHi ? "3D इस उपकरण पर उपलब्ध नहीं।" : "3D is not available on this device."}</p>` : ""}
@@ -2232,7 +2161,14 @@
     const isHomeScreen = S.screen === "home" || !["splash", "consent", "acts", "form", "section", "help", "ask"].includes(S.screen);
     if (isHomeScreen) {
       const p = DB.getSelfProfile() || {};
-      scheduleMother3DMount(Math.max(1, Math.min(9, Number(p.month) || 1)));
+      const profileM = Math.max(1, Math.min(9, Number(p.month) || 1));
+      ensureMonthPreload(profileM);
+      prefetchAllFetusMonths(profileM);
+      if (S.motherMode !== "2d") {
+        scheduleMother3DMount(Math.max(1, Math.min(9, Number(S.motherViewMonth || profileM))));
+      } else {
+        disposeMother3D();
+      }
     } else {
       disposeMother3D();
     }
@@ -2268,17 +2204,38 @@
       try { S.mother3dViewer.dispose(); } catch (e) {}
     }
     S.mother3dViewer = null;
+    if (S.motherExpandViewer && typeof S.motherExpandViewer.dispose === "function") {
+      try { S.motherExpandViewer.dispose(); } catch (e) {}
+    }
+    S.motherExpandViewer = null;
+  }
+
+  function updateMotherStepperUI(m) {
+    const isHi = S.lang === "hi";
+    const lbl = $("#mother3dMonthLbl");
+    if (lbl) lbl.textContent = isHi ? `माह ${m}` : `Month ${m}`;
+    const prevBtn = $("#motherPrevBtn");
+    const nextBtn = $("#motherNextBtn");
+    if (prevBtn) prevBtn.disabled = m <= 1;
+    if (nextBtn) nextBtn.disabled = m >= 9;
+    const box = $("#motherStageBox");
+    if (box) box.dataset.month = String(m);
   }
 
   function scheduleMother3DMount(month) {
     disposeMother3D();
+    if (S.motherMode === "2d") return;
     const run = async () => {
       const layer = $("#mother3dLayer");
-      if (!layer) return;
+      if (!layer || S.motherMode === "2d") return;
       const cores = navigator.hardwareConcurrency || 4;
       const saveData = Boolean(navigator.connection && navigator.connection.saveData);
       if (cores < 4 || saveData) {
         S.mother3dFallback = true;
+        const btn3d = $("#motherMode3dBtn");
+        if (btn3d) { btn3d.disabled = true; btn3d.hidden = true; }
+        const stp = $("#mother3dStepper");
+        if (stp) stp.hidden = true;
         return;
       }
       const t0 = performance.now();
@@ -2286,15 +2243,17 @@
         const testCanvas = document.createElement("canvas");
         const gl = testCanvas.getContext("webgl2") || testCanvas.getContext("webgl") || testCanvas.getContext("experimental-webgl");
         if (!gl) throw new Error("WebGL unavailable");
-        const mod = await import("./mother-3d-viewer.js");
+        const mod = await import(`./mother-3d-viewer.js?v=${ASSET_VER}`);
         const initFn = mod.initMother3D || mod.default;
         if (typeof initFn !== "function") throw new Error("initMother3D missing");
         const curLayer = $("#mother3dLayer");
-        if (!curLayer) return;
+        if (!curLayer || S.motherMode === "2d") return;
         curLayer.hidden = false;
         S.mother3dViewer = initFn(curLayer, month);
         S.mother3dLoadMs = Math.round(performance.now() - t0);
         S.mother3dFallback = false;
+        const stp = $("#mother3dStepper");
+        if (stp) stp.hidden = false;
         requestAnimationFrame(() => {
           curLayer.classList.add("ready");
           const box = $("#motherStageBox");
@@ -2307,6 +2266,10 @@
           curLayer.classList.remove("ready");
           curLayer.hidden = true;
         }
+        const btn3d = $("#motherMode3dBtn");
+        if (btn3d) { btn3d.disabled = true; btn3d.hidden = true; }
+        const stp = $("#mother3dStepper");
+        if (stp) stp.hidden = true;
       }
     };
     if (typeof window.requestIdleCallback === "function") {
@@ -2359,7 +2322,7 @@
       const testCanvas = document.createElement("canvas");
       const gl = testCanvas.getContext("webgl2") || testCanvas.getContext("webgl") || testCanvas.getContext("experimental-webgl");
       if (!gl) throw new Error("WebGL unavailable");
-      const mod = await import("./fetus-3d-viewer.js");
+      const mod = await import(`./fetus-3d-viewer.js?v=${ASSET_VER}`);
       const initFn = mod.initFetus3D || mod.default;
       if (typeof initFn !== "function") throw new Error("initFetus3D missing");
       if (!$("#fetus3dContainer") || !S.fetus3dOpen) return;
@@ -2654,8 +2617,98 @@
       if (!S.fetus3dOpen) disposeFetus3D();
       render();
     },
+    "set-mother-mode"(el) {
+      const mode = el.dataset.v === "2d" ? "2d" : "3d";
+      if (mode === "3d" && S.mother3dFallback) return;
+      S.motherMode = mode;
+      const box = $("#motherStageBox");
+      const layer = $("#mother3dLayer");
+      const stp = $("#mother3dStepper");
+      const b2 = $("#motherMode2dBtn");
+      const b3 = $("#motherMode3dBtn");
+      if (mode === "2d") {
+        disposeMother3D();
+        if (box) box.classList.remove("is-3d-ready");
+        if (layer) { layer.classList.remove("ready"); layer.hidden = true; }
+        if (stp) stp.hidden = true;
+        if (b2) { b2.classList.add("btn-ok"); b2.classList.remove("btn-ghost"); }
+        if (b3) { b3.classList.remove("btn-ok"); b3.classList.add("btn-ghost"); }
+      } else {
+        if (b3) { b3.classList.add("btn-ok"); b3.classList.remove("btn-ghost"); }
+        if (b2) { b2.classList.remove("btn-ok"); b2.classList.add("btn-ghost"); }
+        const p = DB.getSelfProfile() || {};
+        const viewM = Math.max(1, Math.min(9, Number(S.motherViewMonth || p.month || 1)));
+        scheduleMother3DMount(viewM);
+      }
+    },
+    "mother-month-prev"() {
+      const p = DB.getSelfProfile() || {};
+      const cur = Math.max(1, Math.min(9, Number(S.motherViewMonth || p.month || 1)));
+      if (cur > 1) {
+        S.motherViewMonth = cur - 1;
+        updateMotherStepperUI(S.motherViewMonth);
+        if (S.mother3dViewer && typeof S.mother3dViewer.setMonth === "function") {
+          S.mother3dViewer.setMonth(S.motherViewMonth);
+        }
+      }
+    },
+    "mother-month-next"() {
+      const p = DB.getSelfProfile() || {};
+      const cur = Math.max(1, Math.min(9, Number(S.motherViewMonth || p.month || 1)));
+      if (cur < 9) {
+        S.motherViewMonth = cur + 1;
+        updateMotherStepperUI(S.motherViewMonth);
+        if (S.mother3dViewer && typeof S.mother3dViewer.setMonth === "function") {
+          S.mother3dViewer.setMonth(S.motherViewMonth);
+        }
+      }
+    },
+    "mother-month-today"() {
+      const p = DB.getSelfProfile() || {};
+      const profM = Math.max(1, Math.min(9, Number(p.month) || 1));
+      S.motherViewMonth = null;
+      updateMotherStepperUI(profM);
+      if (S.mother3dViewer && typeof S.mother3dViewer.setMonth === "function") {
+        S.mother3dViewer.setMonth(profM);
+      }
+    },
+    async "mother-expand"() {
+      const isHi = S.lang === "hi";
+      const modal = $("#modal");
+      const card = $("#modalCard");
+      if (!modal || !card) return;
+      const p = DB.getSelfProfile() || {};
+      const viewM = Math.max(1, Math.min(9, Number(S.motherViewMonth || p.month || 1)));
+      card.innerHTML = `
+        <div class="row between mb0" style="margin-bottom:10px;">
+          <h3 class="mb0">🧊 ${isHi ? `मातृ एवं गर्भ 3D दृश्य · माह ${viewM}` : `Mother & Womb 3D · Month ${viewM}`}</h3>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="close-mother-expand">${isHi ? "बंद करें" : "Close"}</button>
+        </div>
+        <div id="motherExpandMount" class="mother-expand-mount"></div>
+      `;
+      modal.hidden = false;
+      try {
+        const mod = await import(`./mother-3d-viewer.js?v=${ASSET_VER}`);
+        const initFn = mod.initMother3D || mod.default;
+        const mount = $("#motherExpandMount");
+        if (mount && typeof initFn === "function") {
+          if (S.motherExpandViewer && typeof S.motherExpandViewer.dispose === "function") {
+            try { S.motherExpandViewer.dispose(); } catch (e) {}
+          }
+          S.motherExpandViewer = initFn(mount, viewM);
+        }
+      } catch (e) {}
+    },
+    "close-mother-expand"() {
+      if (S.motherExpandViewer && typeof S.motherExpandViewer.dispose === "function") {
+        try { S.motherExpandViewer.dispose(); } catch (e) {}
+      }
+      S.motherExpandViewer = null;
+      const modal = $("#modal");
+      if (modal) modal.hidden = true;
+    },
     "month-svg-tap"() {
-      const el = $("#monthStageImg") || $("#monthStageSvg");
+      const el = $("#monthStageImg");
       if (!el) return;
       el.classList.remove("pulsing");
       void el.getBoundingClientRect();
@@ -3067,13 +3120,6 @@
       S.lang = e.target.value === "en" ? "en" : "hi";
       localStorage.setItem("ayur_lang", S.lang);
       render();
-    }
-  });
-
-  document.addEventListener("input", (e) => {
-    if (e.target.id === "fetusSlider") {
-      S.fetusMonth = Number(e.target.value) || 1;
-      updateFetusView(S.fetusMonth);
     }
   });
 

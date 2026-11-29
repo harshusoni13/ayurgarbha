@@ -159,16 +159,16 @@ export function initMother3D(containerElement, initialMonth = 1) {
 
   // ===== 1. Scene / camera / renderer =====
   const scene = new THREE.Scene();
-  const width = Math.max(containerElement.clientWidth || 360, 280);
-  const height = Math.max(containerElement.clientHeight || 480, 360);
+  const width = Math.max(containerElement.clientWidth || 260, 1);
+  const height = Math.max(containerElement.clientHeight || 280, 1);
 
   const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 30);
-  camera.position.set(0, 0.25, 4.75);
-  camera.lookAt(0, 0.12, 0);
+  camera.position.set(0, -0.02, 3.25);
+  camera.lookAt(0, -0.04, 0.08);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(width, height);
+  renderer.setSize(width, height, false);
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -228,7 +228,7 @@ export function initMother3D(containerElement, initialMonth = 1) {
 
   const palluMaterial = trackMat(new THREE.MeshPhysicalMaterial({
     color: 0xf6a488, roughness: 0.3, metalness: 0.08,
-    transparent: true, opacity: 0.5,
+    transparent: true, opacity: 0.22,
     sheen: 0.9, sheenRoughness: 0.25, sheenColor: new THREE.Color(0xffe094),
     side: THREE.DoubleSide, depthWrite: false
   }));
@@ -774,16 +774,19 @@ export function initMother3D(containerElement, initialMonth = 1) {
 
   // ===== 12. Resize =====
   function handleResize() {
-    const w = Math.max(containerElement.clientWidth || 320, 260);
-    const h = Math.max(containerElement.clientHeight || 420, 320);
-    camera.aspect = w / h;
-    camera.position.z = w / h < 0.78 ? 5.15 : 4.75;
+    const w = Math.max(containerElement.clientWidth || 260, 1);
+    const h = Math.max(containerElement.clientHeight || 280, 1);
+    const aspect = w / h;
+    camera.aspect = aspect;
+    camera.position.set(0, -0.02, aspect < 0.78 ? 3.55 : aspect > 1.15 ? 2.95 : 3.25);
+    camera.lookAt(0, -0.04, 0.08);
     camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
+    renderer.setSize(w, h, false);
   }
   const resizeObserver = new ResizeObserver(handleResize);
   resizeObserver.observe(containerElement);
   handleResize();
+  requestAnimationFrame(() => { if (!isDisposed) handleResize(); });
 
   // ===== 13. Animation loop =====
   const clock = new THREE.Clock();

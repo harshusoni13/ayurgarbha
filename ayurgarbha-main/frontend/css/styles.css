@@ -733,23 +733,6 @@ table.t { width: 100%; border-collapse: collapse; font-size: .85rem; } table.t t
   100% { opacity: 0; transform: scale(1.85); }
 }
 
-/* Know Your Fetus Growing SVG */
-.fetus-svg {
-  width: 220px;
-  height: 190px;
-  overflow: visible;
-}
-.fetus-womb {
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-}
-.fetus-stage {
-  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .garbhini-body,
   .garbhini-baby,
@@ -757,10 +740,6 @@ table.t { width: 100%; border-collapse: collapse; font-size: .85rem; } table.t t
   .kick-ripple.active {
     animation: none !important;
     transform: none !important;
-  }
-  .fetus-womb,
-  .fetus-stage {
-    transition: none !important;
   }
 }
 
@@ -1126,40 +1105,25 @@ input, select, textarea {
 .container {
   padding-bottom: 96px;
 }
-.month-stage-svg {
-  width: 74px;
-  height: 74px;
-  flex-shrink: 0;
-  cursor: pointer;
-  transition: transform 0.35s ease;
+.fetus-img-placeholder {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #fffaf2 0%, #fde6dc 100%);
+  border: 1.5px dashed rgba(217, 119, 6, 0.35);
 }
-.month-stage-svg .ms-inner {
-  transform-origin: 40px 40px;
-  animation: msBreathe 4.2s ease-in-out infinite;
+.month-img-placeholder {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #fffaf2 0%, #ecfdf5 100%);
+  border: 1.5px dashed rgba(16, 185, 129, 0.35);
 }
-.month-stage-svg.pulsing {
-  animation: msTapPulse 1.2s ease-in-out;
+.fetus-big-img {
+  transition: opacity 0.25s ease;
 }
-.month-stage-svg.pulsing .ms-ring {
-  stroke: #be123c;
-  fill: #fff1f2;
-}
-@keyframes msBreathe {
-  0%, 100% { transform: scale(0.96); }
-  50% { transform: scale(1.05); }
-}
-@keyframes msTapPulse {
-  0% { transform: scale(1); }
-  30% { transform: scale(1.13); }
-  65% { transform: scale(0.97); }
-  100% { transform: scale(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .month-stage-svg .ms-inner,
-  .month-stage-svg.pulsing {
-    animation: none !important;
-    transition: none !important;
-  }
+.fetus-big-img.is-fading {
+  opacity: 0.35;
 }
 .api-chip-stack {
   display: inline-flex;
@@ -1317,14 +1281,54 @@ input, select, textarea {
   flex-direction: column;
   align-items: center;
   flex-shrink: 0;
+  max-width: 100%;
+}
+.mother-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
 }
 .mother-stage-box {
-  width: 220px;
+  width: 260px;
   max-width: 100%;
-  height: 245px;
+  height: 280px;
   border-radius: 18px;
   overflow: hidden;
   position: relative;
+  background: radial-gradient(circle at 50% 45%, #fffaf2 0%, #ecfdf5 75%);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  touch-action: pan-y;
+}
+@media (max-width: 640px) {
+  .mother-stage-col {
+    width: 100%;
+  }
+  .mother-stage-box {
+    width: min(100%, 280px);
+    height: 280px;
+  }
+}
+.mother-3d-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.mother-3d-stepper .btn-xs {
+  padding: 4px 9px;
+  font-size: 0.78rem;
+  min-height: 30px;
+}
+.mother-expand-mount {
+  width: 100%;
+  height: min(65vh, 440px);
+  border-radius: 16px;
+  overflow: hidden;
   background: radial-gradient(circle at 50% 45%, #fffaf2 0%, #ecfdf5 75%);
   border: 1px solid rgba(16, 185, 129, 0.22);
   touch-action: pan-y;
