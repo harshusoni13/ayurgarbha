@@ -1,0 +1,117 @@
+/* AyurGarbha animation kit — Phase 1 (mother hero, month 1) */
+:root {
+  --aa-bg: #FBF6EE;
+  --aa-dress: #A9D1C2;
+  --aa-dress-shade: #8BBCAA;
+  --aa-skin: #F3BA9A;
+  --aa-skin-shade: #DE8E68;
+  --aa-skin-deep: #C9704F;
+  --aa-hair: #2C373D;
+  --aa-blush: #F2928A;
+  --aa-gold: #E9B949;
+  --aa-womb-ring: #F8C4A2;
+  --aa-womb: #F07563;
+  --aa-baby: #FBEBD6;
+}
+
+.aa-hero {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--aa-bg);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.aa-hero svg { display: block; width: 100%; height: auto; }
+
+/* Mark transformed SVG parts so transform-origin is relative to their own box */
+.aa-breathe, .aa-strand, .aa-dust, .aa-bubble, .aa-baby, .aa-hand, .aa-blush {
+  transform-box: fill-box;
+}
+
+/* Breathing: upper body rises and chest expands gently */
+.aa-breathe {
+  transform-origin: 50% 100%;
+  animation: aa-breathe 4.8s ease-in-out infinite;
+}
+@keyframes aa-breathe {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  45%      { transform: translateY(-2.5px) scale(1.012, 1.018); }
+}
+
+/* Hand softly caresses the belly */
+.aa-hand {
+  transform-origin: 0% 0%;
+  animation: aa-caress 4.8s ease-in-out infinite;
+}
+@keyframes aa-caress {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50%      { transform: translate(1.5px, 1px) rotate(-2deg); }
+}
+
+/* Loose hair strands sway from their root */
+.aa-strand {
+  transform-origin: 50% 0%;
+  animation: aa-sway 3.6s ease-in-out infinite;
+}
+.aa-strand:nth-of-type(2) { animation-duration: 4.3s; animation-delay: -1.2s; }
+.aa-strand:nth-of-type(3) { animation-duration: 3.1s; animation-delay: -2.1s; }
+@keyframes aa-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(7deg); }
+}
+
+/* Blush pulses very faintly */
+.aa-blush {
+  transform-origin: 50% 50%;
+  animation: aa-blush 4.8s ease-in-out infinite;
+}
+@keyframes aa-blush {
+  0%, 100% { opacity: .45; }
+  50%      { opacity: .7; }
+}
+
+/* Golden dust: rises, drifts, twinkles. Per-particle vars set in JS. */
+.aa-dust {
+  fill: var(--aa-gold);
+  opacity: 0;
+  transform-origin: 50% 50%;
+  animation: aa-dust var(--t, 7s) ease-in-out var(--d, 0s) infinite;
+}
+@keyframes aa-dust {
+  0%   { opacity: 0;    transform: translate(0, 0) scale(.6); }
+  20%  { opacity: .95; }
+  50%  { opacity: .4;   transform: translate(calc(var(--dx, 0px) * .5), -35px) scale(1); }
+  70%  { opacity: .9; }
+  100% { opacity: 0;    transform: translate(var(--dx, 0px), -80px) scale(.5); }
+}
+
+/* Thought bubble floats; the baby inside rocks */
+.aa-bubble {
+  transform-origin: 0% 100%;
+  animation: aa-float 6s ease-in-out infinite;
+}
+@keyframes aa-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.aa-bubble-dot { animation: aa-dot 2.4s ease-in-out infinite; }
+.aa-bubble-dot:nth-of-type(2) { animation-delay: .3s; }
+.aa-bubble-dot:nth-of-type(3) { animation-delay: .6s; }
+@keyframes aa-dot {
+  0%, 100% { opacity: .55; }
+  50%      { opacity: 1; }
+}
+.aa-baby {
+  transform-origin: 50% 50%;
+  animation: aa-rock 5s ease-in-out infinite;
+}
+@keyframes aa-rock {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aa-hero * { animation: none !important; }
+  .aa-dust { opacity: .6; }
+}

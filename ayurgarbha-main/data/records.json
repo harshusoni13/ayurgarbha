@@ -176,7 +176,7 @@
     "expert_approved": false,
     "english_summary": "If an intense craving is unwholesome, gently satisfy a small part of it mixed with something beneficial; completely suppressing strong cravings can aggravate Vata and harm the fetus.",
     "section_tags": [
-      "opening_abnormal",
+      "dos_donts",
       "psychology",
       "highrisk"
     ]
@@ -410,7 +410,7 @@
     "shloka_no_niimh": "23",
     "samhita": "charaka",
     "sanskrit": "सा चेदपचाराद् द्वयोस्त्रिषु वा मासेषु पुष्पं पश्येन्नास्या गर्भः स्थास्यतीति विद्यात्; अजातसारो हि तस्मिन् काले भवति गर्भः",
-    "hindi_summary": "यदि अनुचित आचरण (अपचार) के कारण दूसरे या तीसरे महीने में रक्तस्राव दिखे, तो गर्भ के टिकने में कठिनाई समझनी चाहिए, क्योंकि उस समय गर्भ अजातसार (अपरिपक्व, सार-रहित) होता है। तुरंत चिकित्सीय जाँच आवश्यक है।",
+    "hindi_summary": "यदि अनुचित आचरण (अपचार) के कारण दूसरे या तीसरे महीने में रक्तस्राव दिखे, तो गर्भ के टिकने में कठिनाई समझनी चाहिए, क्योंकि उस समय गर्भ अजातसार (अपरिपक्व, सार-रहित) होता है।",
     "month": null,
     "tier": "A",
     "tier_reason": "गर्भावस्था में रक्तस्राव के जोखिम का सामान्य चेतावनी वर्णन।",
@@ -418,7 +418,7 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "If bleeding is seen in the second or third month due to improper conduct, the pregnancy may struggle to sustain as the fetus is still immature (ajatasara). Prompt medical evaluation is essential.",
+    "english_summary": "If bleeding is seen in the second or third month due to improper conduct, the pregnancy may struggle to sustain as the fetus is still immature (ajatasara).",
     "section_tags": [
       "opening_abnormal",
       "highrisk"

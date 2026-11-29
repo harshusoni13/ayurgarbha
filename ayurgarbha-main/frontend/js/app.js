@@ -447,7 +447,7 @@
     const calc = computeMetrics(mode, lmpVal, monthVal);
 
     return `
-    <section class="glass flow-card">
+    <section class="glass flow-card form-bg-card">
       <span class="chip chip-ok">🤰 Step 3 / 3 · Profile</span>
       <h2 class="mt">${E(t("formTitle"))}</h2>
       <p class="muted small">${E(t("formDesc"))}</p>
@@ -716,7 +716,11 @@
         <button type="button" class="btn btn-ghost btn-sm" data-action="open-section" data-v="dos_donts">${isHi ? "विस्तार देखें →" : "View Details →"}</button>
       </div>
       <div class="row mt" style="align-items:center;gap:14px;">
-        ${monthStageSVG(m)}
+        <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+          <img id="monthStageImg" class="month-fetus-img" src="assets/fetus/month-${m}.webp" width="88" height="88" loading="eager" alt="${isHi ? `माह ${m} भ्रूण चित्र` : `Month ${m} fetal illustration`}" data-action="month-svg-tap" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;" />
+          <div hidden>${monthStageSVG(m)}</div>
+          <span class="small muted" style="font-size:.7rem;text-align:center;max-width:98px;margin-top:4px;">${isHi ? "यह समझने के लिए सरलीकृत चित्र है।" : "Simplified educational illustration."}</span>
+        </div>
         <p class="mb0" style="flex:1;min-width:190px;">${E(summary)}</p>
       </div>
     </div>`;
@@ -906,6 +910,15 @@
   }
 
   /* ------------------- 6. SIX SECTION PAGES (Phase 3 Structure) ------------------- */
+  function sanitizeSourceText(raw) {
+    if (!raw) return "";
+    const parts = String(raw)
+      .split(/[;]/)
+      .map((s) => s.trim())
+      .filter((s) => s && !/(?:DC\s*Dutta|डीसी\s*दत्ता|\bDutta\b)/i.test(s));
+    return parts.join("; ").replace(/^[&,\s]+|[&,\s]+$/g, "").trim();
+  }
+
   function formatSamhita(key) {
     const isHi = S.lang === "hi";
     if (key === "charaka") return isHi ? "चरक संहिता" : "Charaka Samhita";
@@ -939,7 +952,7 @@
         <p class="mb0">📜 <b>${isHi ? "संहिता-स्रोत उपलब्ध नहीं / सामान्य सलाह" : "Samhita source not available / General advice"}</b></p>
       </div>`;
     }
-    return safeRecs.map((r) => {
+    return safeRecs.map((r, idx) => {
       const mainText = r.id === "CH-SHA-8-24-a"
         ? (isHi ? (r.summary_hi || r.hindi_summary || "") : (r.summary_en || r.english_summary || r.hindi_summary || ""))
         : (isHi ? (r.hindi_summary || "") : (r.english_summary || r.hindi_summary || ""));
@@ -960,9 +973,10 @@
       const refLine = (isHi ? r.reference_label_hi : (r.reference_label_en || r.reference_label_hi))
         || `${formatSamhita(r.samhita)} · ${formatSthana(r.sthana)} ${r.adhyaya || ""}/${verseNo}`;
       const extraTag = o.cardBadgeById && o.cardBadgeById[r.id] ? o.cardBadgeById[r.id] : "";
-      const showUrgent = Boolean(o.showUrgentNote) && !mainText.includes("तुरंत चिकित्सीय जाँच आवश्यक है") && !appAdvice.includes("तुरंत चिकित्सीय जाँच आवश्यक है");
+      const showUrgent = Boolean(o.showUrgentNote) && r.id !== "CH-SHA-4-19" && !mainText.includes("तुरंत चिकित्सीय जाँच आवश्यक है") && !appAdvice.includes("तुरंत चिकित्सीय जाँच आवश्यक है");
+      const pastelCls = `shloka-pastel-${idx % 6}`;
       return `
-      <div class="shloka">
+      <div class="shloka ${pastelCls}">
         ${extraTag ? `<div class="mb0" style="margin-bottom:6px;"><span class="chip chip-ok">${E(extraTag)}</span></div>` : ""}
         <p class="mb0">${E(mainText)}</p>
         ${bhavarthaText ? `<div class="bhavartha-box"><b>${isHi ? "आधुनिक भावार्थ:" : "Modern Interpretation:"}</b> ${E(bhavarthaText)}</div>` : ""}
@@ -1064,7 +1078,7 @@
               <ul class="clean mt mb0" style="padding-left:18px;">
                 ${dangerList.map((d) => `<li style="margin:5px 0;">${E(isHi ? d.hi : d.en)}</li>`).join("")}
               </ul>
-              <p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(hrModern.source || "DC Dutta Ch.10; MoHFW/NHM (PMSMA)")}</p>
+              <p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(sanitizeSourceText(hrModern.source) || "MoHFW/NHM (PMSMA)")}</p>
             ` : ""}
             <button type="button" class="btn btn-danger btn-sm mt" data-action="open-section" data-v="high_risk">
               ${E(hrLinkLabel)} →
@@ -1699,7 +1713,7 @@
     const rf = evaluateRedFlags({ selectedIds: S.highRiskSelected });
     const hrModern = DB.getHighriskModern ? DB.getHighriskModern() : null;
     const dangerSigns = (hrModern && hrModern.danger_signs) || [];
-    const riskFactors = (hrModern && hrModern.risk_factors) || [];
+    const hrSrc = sanitizeSourceText(hrModern && hrModern.source) || "MoHFW/NHM (PMSMA)";
     return `
     <div class="section-page">
       ${sectionHeader("high_risk")}
@@ -1736,13 +1750,7 @@
           <ol class="mt mb0" style="padding-left:20px;line-height:1.6;">
             ${dangerSigns.map((d) => `<li style="margin:4px 0;">${E(isHi ? d.hi : d.en)}</li>`).join("")}
           </ol>
-          <hr class="mt" style="border:none;border-top:1px solid var(--line);" />
-          <h4 class="mt mb0">${E(isHi ? hrModern.risk_factors_title_hi : hrModern.risk_factors_title_en)}</h4>
-          <ul class="mt mb0" style="padding-left:20px;line-height:1.55;">
-            ${riskFactors.map((rfItem) => `<li style="margin:3px 0;">${E(isHi ? rfItem.hi : rfItem.en)}</li>`).join("")}
-          </ul>
-          <p class="small mt mb0"><b>${E(isHi ? hrModern.risk_factors_note_hi : hrModern.risk_factors_note_en)}</b></p>
-          <p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(hrModern.source || "")}</p>
+          <p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(hrSrc)}</p>
         </div>
       ` : ""}
 
@@ -1843,11 +1851,29 @@
     const m = Math.max(1, Math.min(9, Number(S.fetusMonth || p.month || 1)));
     const fm = DB.getFetalModern ? DB.getFetalModern(m) : null;
     const fmText = fm ? (isHi ? fm.text_hi : (fm.text_en || fm.text_hi)) : "";
+    const fmSrc = sanitizeSourceText(fm && fm.source);
     return `
     <div class="section-page">
       ${sectionHeader("fetus")}
       <div class="glass card">
-        ${fetusIllustrationSVG(m)}
+        ${S.fetus3dOpen ? `
+          <div id="fetus3dContainer" class="fetus-3d-wrap"></div>
+          ${S.fetus3dError ? `<p class="small muted mt mb0" style="text-align:center;">${isHi ? "3D इस उपकरण पर उपलब्ध नहीं।" : "3D is not available on this device."}</p>` : ""}
+        ` : `
+          <div class="illus-box">
+            <img class="fetus-big-img" src="assets/fetus/month-${m}.webp" width="240" height="240" loading="eager" alt="${isHi ? `माह ${m} भ्रूण विकास चित्र` : `Month ${m} fetal development`}" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;" />
+            <div hidden>${fetusIllustrationSVG(m)}</div>
+            <p class="illus-caption">${isHi ? "यह समझने के लिए सरलीकृत चित्र है।" : "Simplified educational illustration."}</p>
+          </div>
+          ${S.fetus3dError ? `<p class="small muted mt mb0" style="text-align:center;">${isHi ? "3D इस उपकरण पर उपलब्ध नहीं।" : "3D is not available on this device."}</p>` : ""}
+        `}
+
+        <div class="row mt" style="justify-content:center;">
+          <button type="button" id="fetus3dToggleBtn" class="btn btn-ghost btn-sm" data-action="toggle-fetus-3d">
+            ${S.fetus3dOpen ? (isHi ? "🖼️ चित्र पर लौटें" : "🖼️ Back to Image") : (isHi ? "🧬 3D में देखें" : "🧬 View in 3D")}
+          </button>
+        </div>
+
         <div class="fetus-stepper">
           <button type="button" class="stepper-btn" data-action="fetus-prev" aria-label="${isHi ? "पिछला माह" : "Previous Month"}" ${m <= 1 ? "disabled" : ""}>−</button>
           <div class="stepper-label">${isHi ? `माह ${m} / 9` : `Month ${m} / 9`}</div>
@@ -1863,7 +1889,7 @@
           <div class="modern-box" id="fetusModernBox">
             <h4 id="fetusModernTitle" class="mb0">🔬 ${isHi ? `आधुनिक दृष्टि (माह ${m}${fm.weeks ? ` · सप्ताह ${fm.weeks}` : ""})` : `Modern Perspective (Month ${m}${fm.weeks ? ` · Weeks ${fm.weeks}` : ""})`}</h4>
             <p class="mt mb0">${E(fmText)}</p>
-            <p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(fm.source || "DC Dutta Standard")}</p>
+            ${fmSrc ? `<p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(fmSrc)}</p>` : ""}
             <p class="small muted mt mb0" style="border-top:1px dashed var(--line);padding-top:6px;">
               ${isHi ? "आधुनिक सप्ताह अंतिम मासिक धर्म से गिने जाते हैं; आयुर्वेदिक माह गर्भाधान से। दोनों में थोड़ा अंतर होना स्वाभाविक है।" : "Modern weeks are counted from the last menstrual period; Ayurvedic months from conception. A slight difference between the two is natural."}
             </p>
@@ -1894,41 +1920,47 @@
           </div>
         </div>
         <p class="small mt mb0">${E(isHi ? anc.intervals_hi : anc.intervals_en)}</p>
-        <p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(anc.source || "")}</p>
+        ${sanitizeSourceText(anc.source) ? `<p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(sanitizeSourceText(anc.source))}</p>` : ""}
       </div>
 
       <div class="glass card mt">
         <h3 class="mb0">🧪 ${isHi ? "अवधि-अनुसार जाँचें एवं सोनोग्राफी" : "Trimester-wise Investigations & Ultrasound"}</h3>
-        ${(data.investigations || []).map((inv) => `
+        ${(data.investigations || []).map((inv) => {
+          const invSrc = sanitizeSourceText(inv.source);
+          return `
           <div class="glass card mt" style="background:var(--glass2);">
             <div class="row between">
               <h4 class="mb0">${E(isHi ? inv.period_hi : inv.period_en)}</h4>
-              <span class="chip small">${E(inv.source || "")}</span>
+              ${invSrc ? `<span class="chip small">${E(invSrc)}</span>` : ""}
             </div>
             <p class="small mt mb0"><b>${isHi ? "नियमित जाँचें:" : "Routine Tests:"}</b> ${E(isHi ? inv.routine_hi : inv.routine_en)}</p>
             <p class="small mt mb0"><b>${isHi ? "सोनोग्राफी (USG):" : "Ultrasound (USG):"}</b> ${E(isHi ? inv.usg_hi : inv.usg_en)}</p>
             <p class="small muted mt mb0">⚕️ ${E(isHi ? inv.note_hi : inv.note_en)}</p>
-          </div>
-        `).join("")}
+          </div>`;
+        }).join("")}
       </div>
 
       <div class="glass card mt">
         <h3 class="mb0">💉 ${isHi ? "टीकाकरण एवं पूरक पोषण" : "Immunisation & Antenatal Supplementation"}</h3>
         <div class="grid g2 mt">
-          ${(data.immunization || []).map((im) => `
+          ${(data.immunization || []).map((im) => {
+            const imSrc = sanitizeSourceText(im.source);
+            return `
             <div class="ok-card mb0">
               <h4 class="mb0">${E(isHi ? im.name_hi : im.name_en)}</h4>
               <p class="small mt mb0">${E(isHi ? im.timing_hi : im.timing_en)}</p>
-              <p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(im.source || "")}</p>
-            </div>
-          `).join("")}
-          ${(data.supplements || []).map((sp) => `
+              ${imSrc ? `<p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(imSrc)}</p>` : ""}
+            </div>`;
+          }).join("")}
+          ${(data.supplements || []).map((sp) => {
+            const spSrc = sanitizeSourceText(sp.source);
+            return `
             <div class="ok-card mb0">
               <h4 class="mb0">${E(isHi ? sp.name_hi : sp.name_en)}</h4>
               <p class="small mt mb0">${E(isHi ? sp.timing_hi : sp.timing_en)}</p>
-              <p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(sp.source || "")}</p>
-            </div>
-          `).join("")}
+              ${spSrc ? `<p class="small muted mt mb0">${isHi ? "स्रोत:" : "Source:"} ${E(spSrc)}</p>` : ""}
+            </div>`;
+          }).join("")}
         </div>
       </div>
     </div>`;
@@ -2019,7 +2051,7 @@
               ` : ""}
               ${faqSummaryOnlyLabels.length ? `<p class="small muted mt mb0">📜 ${E(faqSummaryOnlyLabels.join("; "))}</p>` : ""}
               ${hasAyur ? `<p class="small muted mt mb0">📜 <b>${isHi ? "आयुर्वेद संदर्भ:" : "Ayurveda Ref:"}</b> ${E(f.ayur_ref)}</p>` : ""}
-              ${f.modern_ref ? `<p class="small muted mt mb0">🩺 <b>${isHi ? "आधुनिक संदर्भ:" : "Modern Ref:"}</b> ${E(f.modern_ref)}</p>` : ""}
+              ${sanitizeSourceText(f.modern_ref) ? `<p class="small muted mt mb0">🩺 <b>${isHi ? "आधुनिक संदर्भ:" : "Modern Ref:"}</b> ${E(sanitizeSourceText(f.modern_ref))}</p>` : ""}
             </div>`;
           }).join("") : `<p class="muted mt">${isHi ? "कोई प्रश्न नहीं मिला।" : "No FAQs matched your search."}</p>`}
           ${filtered.length > 40 ? `<p class="small muted mt">${isHi ? `शीर्ष 40 प्रश्न दिखाए जा रहे हैं (कुल ${filtered.length}) — सटीक परिणाम के लिए माह चुनें या खोजें।` : `Showing top 40 of ${filtered.length} — select a month or search to narrow down.`}</p>` : ""}
@@ -2173,6 +2205,44 @@
       }
     } else {
       disposeLotusBreathing();
+    }
+
+    if (S.screen === "section" && S.activeSection === "fetus" && S.fetus3dOpen) {
+      mountFetus3D();
+    } else {
+      disposeFetus3D();
+    }
+  }
+
+  function disposeFetus3D() {
+    if (S.fetus3dViewer && typeof S.fetus3dViewer.dispose === "function") {
+      try { S.fetus3dViewer.dispose(); } catch (e) {}
+    }
+    S.fetus3dViewer = null;
+  }
+
+  async function mountFetus3D() {
+    const container = $("#fetus3dContainer");
+    if (!container) return;
+    disposeFetus3D();
+    const p = DB.getSelfProfile() || {};
+    const m = Math.max(1, Math.min(9, Number(S.fetusMonth || p.month || 1)));
+    const t0 = performance.now();
+    try {
+      const testCanvas = document.createElement("canvas");
+      const gl = testCanvas.getContext("webgl2") || testCanvas.getContext("webgl") || testCanvas.getContext("experimental-webgl");
+      if (!gl) throw new Error("WebGL unavailable");
+      const mod = await import("./fetus-3d-viewer.js");
+      const initFn = mod.initFetus3D || mod.default;
+      if (typeof initFn !== "function") throw new Error("initFetus3D missing");
+      if (!$("#fetus3dContainer") || !S.fetus3dOpen) return;
+      S.fetus3dViewer = initFn(container, m, S.lang);
+      S.fetus3dLoadMs = Math.round(performance.now() - t0);
+      S.fetus3dError = false;
+    } catch (e) {
+      S.fetus3dError = true;
+      S.fetus3dOpen = false;
+      render();
     }
   }
 
@@ -2378,8 +2448,14 @@
       S.scrollToBreathing = true;
       render();
     },
+    "toggle-fetus-3d"() {
+      S.fetus3dError = false;
+      S.fetus3dOpen = !S.fetus3dOpen;
+      if (!S.fetus3dOpen) disposeFetus3D();
+      render();
+    },
     "month-svg-tap"() {
-      const el = $("#monthStageSvg");
+      const el = $("#monthStageImg") || $("#monthStageSvg");
       if (!el) return;
       el.classList.remove("pulsing");
       void el.getBoundingClientRect();

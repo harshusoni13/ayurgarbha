@@ -1177,6 +1177,83 @@ input, select, textarea {
   font-weight: 600;
   opacity: 0.85;
 }
+
+/* =====================================================================
+ * P-F — Pastel Shloka Cards, Mother-Baby BG, Fetus Images & 3D Box
+ * ===================================================================== */
+.shloka.shloka-pastel-0 { background: #fefce8; border-left: 4px solid var(--amber); }
+.shloka.shloka-pastel-1 { background: #fdf2f8; border-left: 4px solid var(--amber); }
+.shloka.shloka-pastel-2 { background: #f0fdf4; border-left: 4px solid var(--amber); }
+.shloka.shloka-pastel-3 { background: #eff6ff; border-left: 4px solid var(--amber); }
+.shloka.shloka-pastel-4 { background: #f5f3ff; border-left: 4px solid var(--amber); }
+.shloka.shloka-pastel-5 { background: #fff7ed; border-left: 4px solid var(--amber); }
+
+.form-bg-card {
+  position: relative;
+  overflow: hidden;
+}
+.form-bg-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/img/mother-baby-bg.webp") right bottom / 65% auto no-repeat;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+.form-bg-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.month-fetus-img {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid var(--emerald);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+  cursor: pointer;
+  animation: fetusFloat 4.5s ease-in-out infinite;
+}
+.month-fetus-img.pulsing {
+  animation: msTapPulse 1.2s ease-in-out;
+  border-color: var(--crimson);
+}
+.fetus-big-img {
+  width: 240px;
+  max-width: 100%;
+  height: 240px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--amber);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.22);
+  animation: fetusCrossFade 0.45s ease-out;
+}
+@keyframes fetusFloat {
+  0%, 100% { transform: translateY(0) scale(0.98); }
+  50% { transform: translateY(-4px) scale(1.03); }
+}
+@keyframes fetusCrossFade {
+  from { opacity: 0.35; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .month-fetus-img,
+  .month-fetus-img.pulsing,
+  .fetus-big-img {
+    animation: none !important;
+  }
+}
+.fetus-3d-wrap {
+  width: 100%;
+  height: 360px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #140f1a;
+  position: relative;
+}
 .bhavartha-box {
   margin-top: 8px;
   padding: 8px 12px;
