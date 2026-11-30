@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const DB = window.DB;
-  const ASSET_VER = "20261130pn";
+  const ASSET_VER = "20261130po";
   const AI_ASK_ENDPOINT = ""; // Set to "/api/ask" or AyurParam endpoint when connected; empty = local Samhita search only
   const assetUrl = (p) => `${p}${p.includes("?") ? "&" : "?"}v=${ASSET_VER}`;
   function formatAyurRefEn(raw) {
@@ -1223,7 +1223,6 @@
               <div class="sup-slot-label">${E(isHi ? sl.hi : sl.en)}</div>
               <div>
                 <span>${E(isHi ? rec.items : (rec.items_en || rec.items))}</span>
-                ${rec.needs_check ? ` <span class="chip chip-warn" title="${isHi ? "छपी प्रति से मिलान अपेक्षित" : "Needs verification against print"}">⚠</span>` : ""}
                 ${isTierB ? `<div class="mt" style="margin-top:4px;"><b style="color:var(--crimson-d);">${isHi ? "चिकित्सक की सलाह के बिना न लें।" : "Do not take without physician advice."}</b></div>` : ""}
               </div>
             </div>`;
@@ -1535,30 +1534,38 @@
       <div class="pillbar mt">
         ${grpItems.map((c) => `
           <button type="button" class="pill ${sel && sel.id === c.id ? "active" : ""}" data-action="concern-select" data-v="${E(c.id)}">
-            ${E(c.title)}
+            ${E(isHi ? c.title : (c.title_en || c.title))}
           </button>
         `).join("")}
       </div>
 
-      ${sel ? `
+      ${sel ? (() => {
+        const cTitle = isHi ? sel.title : (sel.title_en || sel.title);
+        const cSrc = isHi ? sel.src : (sel.src_en || sel.src);
+        const cWhat = isHi ? sel.what_is_happening : (sel.what_is_happening_en || sel.what_is_happening);
+        const cDo = isHi ? sel.what_to_do : (sel.what_to_do_en || sel.what_to_do);
+        const cWhenLbl = isHi ? (sel.when_to_see_label || "चिकित्सक से कब मिलें") : "When to consult a physician";
+        const cWhen = isHi ? sel.when_to_see : (sel.when_to_see_en || sel.when_to_see);
+        const cExtra = isHi ? sel.extra_helpline : (sel.extra_helpline_en || sel.extra_helpline);
+        return `
         <div class="glass card mt" id="concernDetailCard" style="background:var(--glass2);">
           <div class="placeholder-box" style="margin-top:0;">
             <p class="small mb0">⚕️ ${isHi ? "यह सामान्य जानकारी है, चिकित्सा सलाह नहीं।" : "This is general information, not medical advice."}</p>
           </div>
           <div class="row between mt">
-            <h3 class="mb0">${sel.num}. ${E(sel.title)}</h3>
+            <h3 class="mb0">${sel.num}. ${E(cTitle)}</h3>
             <div class="row" style="gap:6px;">
               ${sel.is_gen_only ? `<span class="chip chip-warn">${isHi ? "सामान्य सुझाव" : "General suggestion"}</span>` : ""}
-              ${sel.has_who_source ? `<button type="button" class="btn btn-ghost btn-sm" data-action="open-concern-sources">📚 ${isHi ? `स्रोत (${sel.src})` : `Sources (${sel.src})`}</button>` : `<span class="chip small">${E(sel.src)}</span>`}
+              ${sel.has_who_source ? `<button type="button" class="btn btn-ghost btn-sm" data-action="open-concern-sources">📚 ${isHi ? `स्रोत (${cSrc})` : `Sources (${cSrc})`}</button>` : `<span class="chip small">${E(cSrc)}</span>`}
             </div>
           </div>
 
           <div class="mt">
-            <p class="mb0"><b>${isHi ? "क्या हो रहा है:" : "What is happening:"}</b> ${linkifyHelplines(sel.what_is_happening)}</p>
-            <p class="mt mb0"><b>${isHi ? "घर पर क्या करें:" : "What to do at home:"}</b> ${linkifyHelplines(sel.what_to_do)}</p>
-            <p class="mt mb0"><b>${E(sel.when_to_see_label || (isHi ? "चिकित्सक से कब मिलें" : "When to see a physician"))}:</b> ${linkifyHelplines(sel.when_to_see)}</p>
-            ${sel.extra_helpline ? `<p class="mt mb0"><b>${isHi ? "बात करने के लिए:" : "To talk:"}</b> ${linkifyHelplines(sel.extra_helpline)}</p>` : ""}
-            <p class="small muted mt mb0"><i>EN:</i> ${linkifyHelplines(sel.en)}</p>
+            <p class="mb0"><b>${isHi ? "क्या हो रहा है:" : "What is happening:"}</b> ${linkifyHelplines(cWhat)}</p>
+            <p class="mt mb0"><b>${isHi ? "घर पर क्या करें:" : "What to do at home:"}</b> ${linkifyHelplines(cDo)}</p>
+            ${cWhen ? `<p class="mt mb0"><b>${E(cWhenLbl)}:</b> ${linkifyHelplines(cWhen)}</p>` : ""}
+            ${cExtra ? `<p class="mt mb0"><b>${isHi ? "बात करने के लिए:" : "To talk:"}</b> ${linkifyHelplines(cExtra)}</p>` : ""}
+            ${isHi && sel.en ? `<p class="small muted mt mb0"><i>EN:</i> ${linkifyHelplines(sel.en)}</p>` : ""}
           </div>
 
           ${sel.show_telemanas ? `
@@ -1566,8 +1573,8 @@
               <p class="small mb0">💚 <b>Tele-MANAS:</b> <a class="tel-chip" href="tel:14416">📞 14416</a> <a class="tel-chip" href="tel:18008914416">📞 1-800-891-4416</a> (${isHi ? "निःशुल्क, 24x7" : "Toll-free, 24x7"})</p>
             </div>
           ` : ""}
-        </div>
-      ` : ""}
+        </div>`;
+      })() : ""}
     </div>`;
   }
 
@@ -2528,7 +2535,11 @@
     "toggle-lang"() {
       S.lang = S.lang === "hi" ? "en" : "hi";
       localStorage.setItem("ayur_lang", S.lang);
-      render();
+      if (S.screen === "ask" && S.askResult && S.askQuery) {
+        runAsk(S.askQuery);
+      } else {
+        render();
+      }
       toast(S.lang === "hi" ? "भाषा बदलकर हिन्दी की गई" : "Language switched to English");
     },
     home() {
@@ -2892,7 +2903,7 @@
     },
     "open-concern-sources"() {
       const isHi = S.lang === "hi";
-      const sources = DB.getConcernSources ? DB.getConcernSources() : [];
+      const sources = DB.getConcernSources ? DB.getConcernSources(S.lang) : [];
       const m = $("#modal");
       const mc = $("#modalCard");
       if (!m || !mc) return;

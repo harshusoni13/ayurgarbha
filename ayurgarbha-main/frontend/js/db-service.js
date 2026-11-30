@@ -232,11 +232,11 @@
     },
 
     /* ---------- Concerns ("तुरंत समाधान") Loader ---------- */
-    _concerns: { sources: [], items: [] },
+    _concerns: { sources: [], sources_en: [], items: [] },
     _concernsLoaded: false,
     setConcerns(data) {
       if (data && Array.isArray(data.items)) {
-        this._concerns = { sources: data.sources || [], items: data.items };
+        this._concerns = { sources: data.sources || [], sources_en: data.sources_en || [], items: data.items };
       }
       this._concernsLoaded = true;
     },
@@ -261,7 +261,10 @@
     getConcerns() {
       return this._concerns.items || [];
     },
-    getConcernSources() {
+    getConcernSources(lang) {
+      if (lang === "en" && Array.isArray(this._concerns.sources_en) && this._concerns.sources_en.length) {
+        return this._concerns.sources_en;
+      }
       return this._concerns.sources || [];
     },
 

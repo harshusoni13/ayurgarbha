@@ -22,7 +22,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "लगातार उल्टी, पानी या खाना बिल्कुल न टिकना, बहुत कमज़ोरी या चक्कर, पेशाब बहुत कम आना।",
       "extra_helpline": "",
-      "en": "Nausea in early pregnancy is common. Small light meals help. WHO lists ginger or vitamin B6 as options based on preference and availability; do not take any without your physician's advice. Consult a physician for persistent vomiting."
+      "en": "Nausea in early pregnancy is common. Small light meals help. WHO lists ginger or vitamin B6 as options based on preference and availability; do not take any without your physician's advice. Consult a physician for persistent vomiting.",
+      "title_en": "Nausea / Chhardi",
+      "src_en": "WHO-ANC D.1, SU Sharira 3.15",
+      "what_is_happening_en": "Nausea or vomiting in the early months is common. Sushruta (Sharira 3.15) mentions it as a sign of pregnancy (nausea without desire and aversion to strong smells).",
+      "what_to_do_en": "Eat small, light meals frequently. Avoid very oily food or strong odors. WHO lists options such as ginger or vitamin B6 for early pregnancy nausea based on preference and availability; do not take any of these without consulting your physician.",
+      "when_to_see_en": "Persistent vomiting, inability to keep food or water down, severe weakness or dizziness, or very little urine output.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-2",
@@ -38,7 +44,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "बहुत ज़्यादा थकान, साँस फूलना, धड़कन तेज़ लगना, चेहरा बहुत पीला दिखना।",
       "extra_helpline": "",
-      "en": "Tiredness is common. WHO names the full blood count as the recommended test for anaemia. Take iron-folic acid only as your doctor advises."
+      "en": "Tiredness is common. WHO names the full blood count as the recommended test for anaemia. Take iron-folic acid only as your doctor advises.",
+      "title_en": "Fatigue / Tiredness",
+      "src_en": "WHO-ANC B.1.1 + GEN",
+      "what_is_happening_en": "Fatigue is common during pregnancy. Sometimes it may be a sign of anaemia.",
+      "what_to_do_en": "Get adequate rest, take short daytime breaks, and eat a balanced diet. According to WHO, the recommended test for anaemia is a full blood count, so get tested by your physician. Take iron-folic acid tablets only as advised by your physician.",
+      "when_to_see_en": "Extreme tiredness, shortness of breath, rapid heartbeat, or marked paleness of the face.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-3",
@@ -54,7 +66,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "तेज़ या लगातार दर्द, बुख़ार के साथ दर्द, पेशाब में जलन या ख़ून, योनि से ख़ून या पानी आना, पेट में सिकुड़न जैसा दर्द।",
       "extra_helpline": "",
-      "en": "Back pain is common. Sit and lie in a comfortable resting posture; consult a physician if pain is severe or persistent."
+      "en": "Back pain is common. Sit and lie in a comfortable resting posture; consult a physician if pain is severe or persistent.",
+      "title_en": "Backache",
+      "src_en": "GEN",
+      "what_is_happening_en": "Lower back and waist pain is common as the womb grows.",
+      "what_to_do_en": "Sit and lie down in a comfortable resting posture; if pain is severe or persistent, consult your physician.",
+      "when_to_see_en": "Severe or continuous pain, pain with fever, burning or blood in urine, vaginal bleeding or fluid leak, or cramping abdominal pain.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-4",
@@ -70,7 +88,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "कई दिन तक बिल्कुल नींद न आना, बहुत उदासी या घबराहट के साथ नींद की समस्या।",
       "extra_helpline": "",
-      "en": "Disturbed sleep is common. Keep a regular routine and try the breathing practice. WHO advises lowering high daily tea or coffee intake. See a doctor if there is no sleep for days or it comes with deep sadness or anxiety."
+      "en": "Disturbed sleep is common. Keep a regular routine and try the breathing practice. WHO advises lowering high daily tea or coffee intake. See a doctor if there is no sleep for days or it comes with deep sadness or anxiety.",
+      "title_en": "Sleep Disturbance",
+      "src_en": "GEN",
+      "what_is_happening_en": "Disturbed sleep is common during pregnancy.",
+      "what_to_do_en": "Keep a regular sleep and wake schedule. Have lukewarm milk or a light meal before bed, keep the room quiet and dark, and try the app's breathing practice. Reduce tea or coffee in the evening. WHO advises women with high daily intake of tea or coffee to lower it to reduce pregnancy-loss risk.",
+      "when_to_see_en": "Complete inability to sleep for several days, or sleep trouble accompanied by deep sadness or anxiety.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-5",
@@ -86,7 +110,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "जलन के साथ ऊपरी पेट में तेज़ दर्द, उल्टी, तेज़ सिरदर्द या धुँधला दिखना।",
       "extra_helpline": "",
-      "en": "WHO advises diet and lifestyle changes for heartburn; antacids only if symptoms persist and on your doctor's advice."
+      "en": "WHO advises diet and lifestyle changes for heartburn; antacids only if symptoms persist and on your doctor's advice.",
+      "title_en": "Heartburn / Acidity",
+      "src_en": "WHO-ANC D.2",
+      "what_is_happening_en": "Burning in the chest or throat after meals is common in pregnancy.",
+      "what_to_do_en": "WHO recommends diet and lifestyle adjustments (general advice: eat small meals slowly and avoid lying down right after eating). Antacids should be used only if lifestyle measures do not help and with a physician's advice.",
+      "when_to_see_en": "Severe upper abdominal pain with burning, vomiting, severe headache, or blurred vision.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-6",
@@ -102,7 +132,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "अचानक चेहरे या हाथों में सूजन, साथ में तेज़ सिरदर्द, धुँधला दिखना, ऊपरी पेट में दर्द या दौरा।",
       "extra_helpline": "",
-      "en": "Mild foot swelling is common; WHO lists leg elevation, compression stockings and water immersion. Sudden swelling of face/hands with severe headache or blurred vision needs immediate care."
+      "en": "Mild foot swelling is common; WHO lists leg elevation, compression stockings and water immersion. Sudden swelling of face/hands with severe headache or blurred vision needs immediate care.",
+      "title_en": "Swelling (Feet / Hands / Face)",
+      "src_en": "WHO-ANC D.6 + GEN",
+      "what_is_happening_en": "Mild swelling in the feet is common.",
+      "what_to_do_en": "WHO notes non-pharmacological options such as leg elevation, compression stockings, and water immersion (after asking your physician). Avoid staying in one posture for too long.",
+      "when_to_see_en": "Sudden swelling of the face or hands, especially with severe headache, blurred vision, upper abdominal pain, or seizures.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-7",
@@ -118,7 +154,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "तेज़ या लगातार सिरदर्द, ख़ासकर धुँधला दिखने, सूजन, ऊपरी पेट के दर्द या दौरे के साथ।",
       "extra_helpline": "",
-      "en": "Mild headaches can follow poor sleep or too little water. Severe or persistent headache, especially with blurred vision or swelling, needs immediate care. No painkiller without your doctor's advice."
+      "en": "Mild headaches can follow poor sleep or too little water. Severe or persistent headache, especially with blurred vision or swelling, needs immediate care. No painkiller without your doctor's advice.",
+      "title_en": "Headache",
+      "src_en": "GEN",
+      "what_is_happening_en": "Mild headache can occur due to tiredness, lack of sleep, or dehydration.",
+      "what_to_do_en": "Rest, drink enough water, and sit in a quiet place. Do not take any painkiller without consulting your physician.",
+      "when_to_see_en": "Severe or persistent headache, especially with blurred vision, swelling, upper abdominal pain, or seizures.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-8",
@@ -134,7 +176,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "पेशाब में जलन, ख़ून, बुख़ार, पीठ के किनारे दर्द।",
       "extra_helpline": "",
-      "en": "Frequent urination is common. Burning, blood or fever needs a doctor. WHO names midstream urine culture as the test for asymptomatic bacteriuria."
+      "en": "Frequent urination is common. Burning, blood or fever needs a doctor. WHO names midstream urine culture as the test for asymptomatic bacteriuria.",
+      "title_en": "Frequent Urination",
+      "src_en": "WHO-ANC B.1.2 + GEN",
+      "what_is_happening_en": "Frequent urination is common as the uterus enlarges.",
+      "what_to_do_en": "Drink adequate water during the day and reduce excess fluids right before sleep. Get urine tests done as advised by your physician (WHO notes asymptomatic urinary infection in pregnancy is detected by urine culture).",
+      "when_to_see_en": "Burning during urination, blood in urine, fever, or pain in the sides of the back.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-9",
@@ -150,7 +198,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "अचानक बहुत तेज़ वज़न बढ़ना या सूजन के साथ, या भोजन बिल्कुल न ले पाना।",
       "extra_helpline": "",
-      "en": "Weight gain differs for every woman. WHO recommends counselling on healthy eating and staying active. Ask your doctor what is right for you."
+      "en": "Weight gain differs for every woman. WHO recommends counselling on healthy eating and staying active. Ask your doctor what is right for you.",
+      "title_en": "Weight Concerns",
+      "src_en": "WHO-ANC A.1.1",
+      "what_is_happening_en": "Weight gain is a normal part of pregnancy and differs for each woman.",
+      "what_to_do_en": "WHO recommends a balanced diet and staying physically active. This app will not set any numeric target; ask your physician what weight gain is appropriate for you.",
+      "when_to_see_en": "Sudden rapid weight gain with swelling, or complete inability to eat.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-10",
@@ -166,7 +220,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "तेज़ खुजली, दाने, पूरे शरीर में खुजली।",
       "extra_helpline": "",
-      "en": "Marks and skin darkening are common and often fade after delivery. Use no cream or oil without your doctor's advice. See a doctor for severe itching or rash."
+      "en": "Marks and skin darkening are common and often fade after delivery. Use no cream or oil without your doctor's advice. See a doctor for severe itching or rash.",
+      "title_en": "Stretch Marks / Skin Darkening",
+      "src_en": "GEN",
+      "what_is_happening_en": "Skin stretching and hormonal pigmentation changes are common and often fade after delivery. (No claim is made here for any cream or oil.)",
+      "what_to_do_en": "Keep skin clean and moisturized, wear loose cotton clothes, and avoid scratching if itchy. Do not apply any cream, oil, or medicine without your physician's advice.",
+      "when_to_see_en": "Severe itching, rashes, or generalized itching all over the body.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-11",
@@ -182,7 +242,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "कई दिन मल न आना, पेट में तेज़ दर्द या फूलना। चरक शारीर 8.29 के अनुसार आठवें माह की गंभीर मलबद्धता की उपेक्षा न करें; वैद्य/चिकित्सक को दिखाएँ।",
       "extra_helpline": "",
-      "en": "Try more fruit, vegetables, pulses and water first. WHO lists wheat bran or other fibre if diet fails, on your doctor's advice."
+      "en": "Try more fruit, vegetables, pulses and water first. WHO lists wheat bran or other fibre if diet fails, on your doctor's advice.",
+      "title_en": "Constipation",
+      "src_en": "WHO-ANC D.5",
+      "what_is_happening_en": "Constipation is common during pregnancy.",
+      "what_to_do_en": "Adjust diet first: fruits, green vegetables, lentils, and adequate water. WHO notes fiber supplements such as wheat bran as an option if diet does not relieve it, with a physician's advice.",
+      "when_to_see_en": "No bowel movement for several days, severe abdominal pain, or bloating. As per Charaka Sharira 8.29, do not ignore severe eighth-month constipation; consult a physician.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-12",
@@ -198,7 +264,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "एक पैर में सूजन, लालिमा और दर्द (ख़ून के थक्के की आशंका)",
       "extra_helpline": "",
-      "en": "WHO lists magnesium, calcium or non-drug options. No supplement without your doctor. Swelling, redness and pain in one leg needs urgent care."
+      "en": "WHO lists magnesium, calcium or non-drug options. No supplement without your doctor. Swelling, redness and pain in one leg needs urgent care.",
+      "title_en": "Leg Cramps",
+      "src_en": "WHO-ANC D.3",
+      "what_is_happening_en": "Calf cramps, especially at night, are common.",
+      "what_to_do_en": "WHO lists magnesium, calcium, or non-pharmacological options (based on preference and availability). Do not take supplements without a physician's advice. Gentle stretching and massage may bring comfort.",
+      "when_to_see_en": "Swelling, redness, and pain in one leg (possible sign of a blood clot).",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-13",
@@ -214,7 +286,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "योनि से ख़ून, पेट के निचले हिस्से में तेज़ दर्द, पानी जैसा स्राव।",
       "extra_helpline": "Tele-MANAS 14416 या 1-800-891-4416 (निःशुल्क, 24x7)।",
-      "en": "Fear of miscarriage is very common. Keep your check-ups; WHO advises lowering high daily tea or coffee intake to reduce miscarriage and low birth weight risk. Bleeding or severe lower abdominal pain needs care. Tele-MANAS 14416 can listen."
+      "en": "Fear of miscarriage is very common. Keep your check-ups; WHO advises lowering high daily tea or coffee intake to reduce miscarriage and low birth weight risk. Bleeding or severe lower abdominal pain needs care. Tele-MANAS 14416 can listen.",
+      "title_en": "Fear of Miscarriage",
+      "src_en": "WHO-ANC A.10, TM + GEN",
+      "what_is_happening_en": "This fear is very common in the early months. Feeling afraid is normal and does not mean something is wrong.",
+      "what_to_do_en": "Get your physician check-ups done on time. WHO advises women with high daily intake of tea or coffee to reduce it (to lower risk of pregnancy loss and low birth weight). Focus on what is in your control (nutrition, rest, check-ups) and try the app's breathing practice.",
+      "when_to_see_en": "Vaginal bleeding, severe lower abdominal pain, or watery discharge.",
+      "extra_helpline_en": "Tele-MANAS 14416 or 1-800-891-4416 (Toll-free, 24x7)."
     },
     {
       "id": "CON-14",
@@ -230,7 +308,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "बच्चे की हलचल अचानक बहुत कम लगे या रुक जाए तो उसी दिन चिकित्सक को दिखाएँ।",
       "extra_helpline": "",
-      "en": "WHO (2016, E.7): minimum 8 contacts. Govt. of India (MoHFW/NHM): minimum 4 ANC visits. Write your questions down for your physician. Reduced or stopped baby movements need same-day medical advice."
+      "en": "WHO (2016, E.7): minimum 8 contacts. Govt. of India (MoHFW/NHM): minimum 4 ANC visits. Write your questions down for your physician. Reduced or stopped baby movements need same-day medical advice.",
+      "title_en": "Worry About Baby's Health",
+      "src_en": "WHO-ANC E.7, GEN",
+      "what_is_happening_en": "Thinking constantly about the baby's wellbeing is natural.",
+      "what_to_do_en": "WHO (2016, E.7): at least 8 contacts; Govt. of India (MoHFW/NHM): at least 4 ANC visits. Searching too much online can increase fear; ask a trusted physician directly and write down your questions beforehand.",
+      "when_to_see_en": "If baby's movements suddenly feel noticeably reduced or stop, see a physician the same day.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-15",
@@ -246,7 +330,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "उदासी, चिड़चिड़ापन या घबराहट दो हफ़्ते से ज़्यादा रहे, रोज़मर्रा के काम न हो पाएँ, या अपने को नुकसान पहुँचाने के विचार आएँ, तुरंत Tele-MANAS 14416 पर बात करें।",
       "extra_helpline": "",
-      "en": "Mood swings are common. WHO emphasises a judgment-free place to share feelings, family involvement and counselling when needed. If it lasts over two weeks or you think of harming yourself, call Tele-MANAS 14416."
+      "en": "Mood swings are common. WHO emphasises a judgment-free place to share feelings, family involvement and counselling when needed. If it lasts over two weeks or you think of harming yourself, call Tele-MANAS 14416.",
+      "title_en": "Mood Swings",
+      "src_en": "WHO-MH + GEN",
+      "what_is_happening_en": "Hormones, sleep changes, worries, and shifting responsibilities can cause quick mood changes.",
+      "what_to_do_en": "WHO emphasizes sharing feelings in a non-judgmental space, talking with family, and seeking counseling when needed. Talk to someone close, take a short walk, or do breathing practice.",
+      "when_to_see_en": "If sadness, irritability, or anxiety lasts more than two weeks, interferes with daily tasks, or you have thoughts of self-harm, contact Tele-MANAS 14416 immediately.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-16",
@@ -262,7 +352,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "अपराधभाव के साथ बहुत उदासी, भूख-नींद बिगड़ना, जीने की इच्छा कम लगना, Tele-MANAS 14416।",
       "extra_helpline": "",
-      "en": "Guilt is common. Ask your doctor about specific worries and talk to someone you trust. Call Tele-MANAS 14416 if guilt comes with deep sadness or hopelessness."
+      "en": "Guilt is common. Ask your doctor about specific worries and talk to someone you trust. Call Tele-MANAS 14416 if guilt comes with deep sadness or hopelessness.",
+      "title_en": "Feelings of Guilt",
+      "src_en": "WHO-MH + GEN",
+      "what_is_happening_en": "Thoughts like \"I ate something wrong\" or \"I am not a good mother\" affect many women.",
+      "what_to_do_en": "Do not be harsh on yourself. Ask your physician about whatever worries you; often the worry is bigger than the actual risk. Talk to someone you trust.",
+      "when_to_see_en": "Guilt accompanied by deep sadness, disrupted appetite or sleep, or loss of will to live — call Tele-MANAS 14416.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-17",
@@ -278,7 +374,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "डर इतना हो कि नींद, भोजन या दिनचर्या बिगड़े; या कोई भी आपातकालीन चिह्न दिखे।",
       "extra_helpline": "",
-      "en": "Fear of delivery is common. Ask where and how you will deliver, visit the hospital beforehand and keep papers ready. Seek support if fear disrupts sleep or eating."
+      "en": "Fear of delivery is common. Ask where and how you will deliver, visit the hospital beforehand and keep papers ready. Seek support if fear disrupts sleep or eating.",
+      "title_en": "Fear of Labour / Delivery",
+      "src_en": "GEN",
+      "what_is_happening_en": "Fear of childbirth is very common.",
+      "what_to_do_en": "Ask your physician or hospital where and how delivery will take place. Visit the hospital beforehand, pack your bag and documents early, talk with your birth companion, and practice breathing.",
+      "when_to_see_en": "Fear so intense that sleep, eating, or daily routine breaks down, or if any emergency warning sign appears.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-18",
@@ -294,7 +396,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "WHO मानता है कि स्वास्थ्यकर्मियों को हिंसा की संभावना के बारे में पूछना चाहिए। यह आपकी ग़लती नहीं है। तुरंत 112 पर कॉल करें, या राष्ट्रीय महिला हेल्पलाइन 181 (राष्ट्रीय महिला आयोग की सूची के अनुसार), या NCW की 24x7 हेल्पलाइन 14490।",
       "extra_helpline": "",
-      "en": "Talk calmly about your needs. WHO says clinicians should consider asking about intimate partner violence. If you feel unsafe, call 112, Women Helpline 181 or NCW 14490."
+      "en": "Talk calmly about your needs. WHO says clinicians should consider asking about intimate partner violence. If you feel unsafe, call 112, Women Helpline 181 or NCW 14490.",
+      "title_en": "Relationship / Family Stress",
+      "src_en": "WHO-ANC B.1.3, GEN",
+      "what_is_happening_en": "Stress in relationships can arise during pregnancy.",
+      "what_to_do_en": "Express your needs clearly during calm moments, or visit the physician together if helpful.",
+      "when_to_see_en": "WHO notes health workers should ask about possible violence. It is never your fault. Call 112 immediately, Women Helpline 181, or NCW 24x7 helpline 14490.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-19",
@@ -310,7 +418,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "उदासी या निराशा बनी रहे, Tele-MANAS 14416।",
       "extra_helpline": "",
-      "en": "WHO suggests connecting with community resources and peer groups. Call Tele-MANAS 14416 if low mood persists."
+      "en": "WHO suggests connecting with community resources and peer groups. Call Tele-MANAS 14416 if low mood persists.",
+      "title_en": "Loneliness",
+      "src_en": "WHO-MH + GEN",
+      "what_is_happening_en": "Loneliness can occur, especially in a first pregnancy or when living away from family.",
+      "what_to_do_en": "WHO recommends connecting with community resources and peer groups of women with similar experiences. Ask at your Anganwadi/health centre and call someone close daily.",
+      "when_to_see_en": "If sadness or hopelessness persists, contact Tele-MANAS 14416.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-20",
@@ -326,7 +440,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "शरीर को लेकर इतनी चिंता कि भोजन छूटने या ख़ुद को कष्ट देने के विचार आएँ।",
       "extra_helpline": "",
-      "en": "Body changes can feel unsettling. Seek help if worry leads to skipping meals or thoughts of self-harm."
+      "en": "Body changes can feel unsettling. Seek help if worry leads to skipping meals or thoughts of self-harm.",
+      "title_en": "Body Image Concerns",
+      "src_en": "GEN",
+      "what_is_happening_en": "Feeling uncomfortable with body changes is common.",
+      "what_to_do_en": "Remember your body is adapting to nurture new life. Wear comfortable clothes and avoid comparing yourself with others.",
+      "when_to_see_en": "Body-image distress leading to skipping meals or thoughts of harming yourself.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-21",
@@ -342,7 +462,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "उदासी, घबराहट या शिशु के प्रति रुचि न रहना, Tele-MANAS 14416।",
       "extra_helpline": "",
-      "en": "WHO states mental health around pregnancy, birth and after birth matters for both mother and baby. Asking for help is not weakness."
+      "en": "WHO states mental health around pregnancy, birth and after birth matters for both mother and baby. Asking for help is not weakness.",
+      "title_en": "Postpartum Worries",
+      "src_en": "WHO-MH + TM",
+      "what_is_happening_en": "Worrying about baby care, sleep, and body recovery after birth is common.",
+      "what_to_do_en": "WHO highlights that maternal mental health during pregnancy, birth, and postpartum is vital for both mother and baby. Asking for help is not weakness; share chores with family.",
+      "when_to_see_en": "Persistent sadness, anxiety, or lack of interest in the baby — contact Tele-MANAS 14416.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-22",
@@ -358,7 +484,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "जानकारी पढ़कर बेचैनी बहुत बढ़े।",
       "extra_helpline": "",
-      "en": "Choose one or two trusted sources and write your questions for the doctor."
+      "en": "Choose one or two trusted sources and write your questions for the doctor.",
+      "title_en": "Information Overload",
+      "src_en": "GEN",
+      "what_is_happening_en": "Conflicting advice from the internet and relatives can feel overwhelming.",
+      "what_to_do_en": "Choose one or two trusted sources (your physician, government health centre). Write down questions for visits and avoid late-night searching.",
+      "when_to_see_en": "If reading information causes severe restlessness or panic.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-23",
@@ -374,7 +506,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "चक्कर, बहुत थकान, पेट में सिकुड़न।",
       "extra_helpline": "",
-      "en": "Take short breaks and talk to your employer about adjustments."
+      "en": "Take short breaks and talk to your employer about adjustments.",
+      "title_en": "Work Stress",
+      "src_en": "GEN",
+      "what_is_happening_en": "Balancing work and pregnancy can be exhausting.",
+      "what_to_do_en": "Take short breaks between tasks, avoid staying in one posture for long hours, and discuss workplace adjustments with your employer.",
+      "when_to_see_en": "Dizziness, extreme fatigue, or cramping abdominal pain.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-24",
@@ -390,7 +528,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "डर रोज़मर्रा का काम रोके या दिल तेज़ धड़के, Tele-MANAS 14416।",
       "extra_helpline": "",
-      "en": "Try the breathing practice and talk to someone. Call Tele-MANAS 14416 if fear stops daily life."
+      "en": "Try the breathing practice and talk to someone. Call Tele-MANAS 14416 if fear stops daily life.",
+      "title_en": "Unexplained Fear / Anxiety",
+      "src_en": "WHO-MH + TM",
+      "what_is_happening_en": "Restlessness or fear without a specific cause.",
+      "what_to_do_en": "Try the app's breathing practice and talk with someone you trust.",
+      "when_to_see_en": "If fear disrupts daily work or causes a racing heart, call Tele-MANAS 14416.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-25",
@@ -406,7 +550,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "",
       "extra_helpline": "",
-      "en": "Charaka and Sushruta give guidance on pregnancy diet and conduct. Tell your doctor before trying any remedy; if they conflict, follow your doctor's safety advice."
+      "en": "Charaka and Sushruta give guidance on pregnancy diet and conduct. Tell your doctor before trying any remedy; if they conflict, follow your doctor's safety advice.",
+      "title_en": "Traditional vs Modern Advice",
+      "src_en": "GEN + CH/SU",
+      "what_is_happening_en": "Elders at home may suggest one thing while your physician advises another.",
+      "what_to_do_en": "Charaka and Sushruta provide pregnancy diet and conduct guidance (see our Samhita cards), but inform your physician before adopting any remedy or diet change. If there is a conflict, prioritize your physician's safety advice.",
+      "when_to_see_en": "",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-26",
@@ -422,7 +572,13 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "मासिक रुकने के बाद पेट में तेज़ दर्द, योनि से ख़ून या चक्कर।",
       "extra_helpline": "",
-      "en": "These are signs, not confirmation. Get a test and see a doctor to confirm."
+      "en": "These are signs, not confirmation. Get a test and see a doctor to confirm.",
+      "title_en": "\"Am I Pregnant?\"",
+      "src_en": "CH Sharira 4.16, SU Sharira 3.13–3.15",
+      "what_is_happening_en": "Charaka (Sharira 4.16) lists missed periods, salivation, food aversion, vomiting, sour cravings, and breast changes among pregnancy signs; Sushruta (Sharira 3.13–3.15) describes early pregnancy signs.",
+      "what_to_do_en": "These are only signs, not confirmation. Get a pregnancy test and evaluation from a physician to confirm.",
+      "when_to_see_en": "Severe abdominal pain after a missed period, vaginal bleeding, or dizziness.",
+      "extra_helpline_en": ""
     },
     {
       "id": "CON-27",
@@ -438,7 +594,21 @@
       "when_to_see_label": "चिकित्सक से कब मिलें",
       "when_to_see": "",
       "extra_helpline": "",
-      "en": "Ask your health centre/anganwadi about available government support in your area."
+      "en": "Ask your health centre/anganwadi about available government support in your area.",
+      "title_en": "Future / Financial Planning",
+      "src_en": "GEN",
+      "what_is_happening_en": "Worrying about expenses and future arrangements for the baby is common.",
+      "what_to_do_en": "Ask your health centre or Anganwadi which government maternity schemes are available in your area (specific scheme names/terms are not listed here as they may change). Sit with family to make a simple budget.",
+      "when_to_see_en": "",
+      "extra_helpline_en": ""
     }
+  ],
+  "sources_en": [
+    "WHO recommendations on antenatal care for a positive pregnancy experience (2016), Recommendations A.1.1, A.2.1, A.3, A.10, B.1.1, B.1.2, B.1.3, B.2.1, C.1, D.1 to D.6, E.7.",
+    "WHO guide for integration of perinatal mental health in maternal and child health services (2022).",
+    "WHO presentation on how health workers can support women's mental health during pregnancy.",
+    "Tele-MANAS: 14416 / 1-800-891-4416.",
+    "National Commission for Women (NCW) helpline list (181, 112, 14490).",
+    "Charaka Samhita Sharira 4.16, 8.29; Sushruta Samhita Sharira 3.13 to 3.15 (verified records)."
   ]
 }

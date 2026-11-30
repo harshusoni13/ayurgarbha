@@ -420,7 +420,7 @@
       }
     } else {
       // Step 6: Extractive Fallback
-      directAnswer = buildExtractiveAnswer(hits, info.lang);
+      directAnswer = buildExtractiveAnswer(hits, ctx.lang || info.lang);
     }
 
     return {
