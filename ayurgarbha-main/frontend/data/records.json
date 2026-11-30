@@ -13,8 +13,8 @@
     "text_verified": true,
     "summary_reviewed": true,
     "sanskrit": "निष्ठीविका गौरवमङ्गमर्दस्तन्द्राप्रहर्षौ हृदये व्यथा च|\nतृप्तिश्च बीजग्रहणं च योन्यां गर्भस्य सद्योऽनुगतस्य लिङ्गम्||२३||",
-    "hindi_summary": "गर्भ के तुरंत प्रवेश करने पर ये लक्षण होते हैं: मुँह में लार या थूक आना, शरीर में भारीपन, अंगों में दर्द, तंद्रा, उत्साह की कमी, हृदय क्षेत्र में पीड़ा या बेचैनी, तृप्ति का अनुभव और योनि द्वारा बीज का ग्रहण।",
-    "english_summary": "Signs right after conception: salivation, heaviness, body ache, drowsiness, lack of cheerfulness, discomfort in the cardiac region, a feeling of satiety, and the receiving of the seed through the vagina.",
+    "hindi_summary": "गर्भ के तुरंत प्रवेश करने पर ये लक्षण होते हैं: मुँह में अत्यधिक लार या थूक आना, शरीर में भारीपन, अंगों में दर्द, तंद्रा, उत्साह की कमी, हृदय क्षेत्र में पीड़ा या बेचैनी, तृप्ति का अनुभव और गर्भ (निषिक्त अंश) का योनि द्वारा ग्रहण।",
+    "english_summary": "Signs right after conception: excessive salivation, heaviness, body ache, drowsiness, lack of cheerfulness, discomfort in the cardiac region, a feeling of satiety, and the receiving of the conceptus through the vagina.",
     "source": "Investigations v2 docx (चरक संहिता शारीरस्थान २/२३)"
   },
   {
@@ -35,7 +35,11 @@
     "english_summary": "In the first month, the fertilized embryo blends together and takes an unmanifest, jelly-like (Kalala) form without distinct limbs.",
     "section_tags": [
       "fetus"
-    ]
+    ],
+    "card_baby_hi": "पहले महीने में गर्भ सभी गुणों से युक्त होकर घुल-मिल जाता है और कफ/लसदार बूंद (कलल) जैसा अव्यक्त रूप धारण करता है, जिसमें अंग स्पष्ट नहीं दिखते।",
+    "card_baby_en": "In the first month, the fertilized embryo blends together and takes an unmanifest, jelly-like (Kalala) form without distinct limbs.",
+    "card_mother_hi": "",
+    "card_mother_en": ""
   },
   {
     "id": "CH-SHA-4-10",
@@ -75,7 +79,11 @@
     "english_summary": "In the third month, all sense faculties and body parts of the fetus begin to form simultaneously.",
     "section_tags": [
       "fetus"
-    ]
+    ],
+    "card_baby_hi": "तीसरे महीने में गर्भ की सभी इंद्रियाँ और शरीर के सभी अंग एक साथ बनना शुरू हो जाते हैं।",
+    "card_baby_en": "In the third month, all sense faculties and body parts of the fetus begin to form simultaneously.",
+    "card_mother_hi": "",
+    "card_mother_en": ""
   },
   {
     "id": "CH-SHA-4-15",
@@ -104,7 +112,7 @@
     "shloka_no_niimh": "16",
     "samhita": "charaka",
     "sanskrit": "तस्या गर्भापत्तेर्द्वैहृदय्यस्य च विज्ञानार्थं लिङ्गानि समासेनोपदेक्ष्यामः|\nउपचारसाधनं ह्यस्य ज्ञाने, ज्ञानं च लिङ्गतः, तस्मादिष्टो लिङ्गोपदेशः|\nतद्यथा- आर्तवादर्शनमास्यसंस्रवणमनन्नाभिलाषश्छर्दिररोचकोऽम्लकामता च विशेषेण श्रद्धाप्रणयनमुच्चावचेषु भावेषु गुरुगात्रत्वं चक्षुषोर्ग्लानिः स्तनयोः स्तन्यमोष्ठयोः स्तनमण्डलयोश्च कार्ष्ण्यमत्यर्थं श्वयथुः पादयोरीषल्लोमराज्युद्गमो योन्याश्चाटालत्वमिति गर्भे पर्यागते रूपाणि भवन्ति",
-    "hindi_summary": "मासिक धर्म का न दिखना, मुँह से लार का स्राव, अन्न की इच्छा न होना, उल्टी, अरुचि, खट्टे की इच्छा, भिन्न-भिन्न वस्तुओं की इच्छा, शरीर में भारीपन, आँखों में थकान, स्तनों में दूध आना, होंठों और स्तन मंडल का अत्यधिक काला पड़ना, पैरों में सूजन, हल्की रोमराजि का उभरना और योनि का 'चाटालत्व' (विस्तृत/फैला हुआ होना)।",
+    "hindi_summary": "मासिक धर्म का न दिखना, मुँह से अत्यधिक लार का स्राव, अन्न की इच्छा न होना, उल्टी, अरुचि, खट्टे की इच्छा, भिन्न-भिन्न वस्तुओं की इच्छा, शरीर में भारीपन, आँखों में थकान, स्तनों में दूध का दिखना, होंठों और स्तन मंडल का अत्यधिक काला पड़ना, पैरों में हल्की सूजन, हल्की रोमराजि का उभरना और योनि का 'चाटालत्व' (विस्तृति)।",
     "month": null,
     "tier": "A",
     "tier_reason": "सद्योगृहीत गर्भ और गर्भिणी के सामान्य शारीरिक लक्षण।",
@@ -112,7 +120,7 @@
     "text_verified": true,
     "summary_reviewed": true,
     "expert_approved": false,
-    "english_summary": "Absence of menstruation, salivation, lack of desire for food, vomiting, anorexia, craving for sour things and varied objects, heaviness of body, eye fatigue, milk in breasts, marked darkening of lips and areolae, swelling of feet, slight appearance of fine hair, and 'chatalatva' (widening/expansion) of the vagina.",
+    "english_summary": "Absence of menstruation, excessive salivation, lack of desire for food, vomiting, anorexia, craving for sour things and varied objects, heaviness of body, fatigue of the eyes, appearance of milk in the breasts, marked darkening of lips and areolae, minor swelling of feet, slight appearance of fine hair, and 'chatalatva' (hypertrophy) of the vagina.",
     "section_tags": [
       "opening_vyakta"
     ]
@@ -199,7 +207,11 @@
     "english_summary": "In the fourth month, the fetus attains stability, and the mother feels noticeable heaviness in her body.",
     "section_tags": [
       "fetus"
-    ]
+    ],
+    "card_baby_hi": "चौथे महीने में गर्भ में स्थिरता आती है।",
+    "card_baby_en": "In the fourth month, the fetus attains stability.",
+    "card_mother_hi": "इससे माता को शरीर में अधिक भारीपन महसूस होता है।",
+    "card_mother_en": "The mother feels noticeable heaviness in her body."
   },
   {
     "id": "CH-SHA-4-21",
@@ -219,7 +231,11 @@
     "english_summary": "In the fifth month, fetal muscle and blood tissue grow more than in other months, which may make the mother look slightly lean.",
     "section_tags": [
       "fetus"
-    ]
+    ],
+    "card_baby_hi": "पाँचवें महीने में अन्य महीनों की तुलना में गर्भ के मांस और रक्त की वृद्धि अधिक होती है।",
+    "card_baby_en": "In the fifth month, fetal muscle and blood tissue grow more than in other months.",
+    "card_mother_hi": "इससे माता कुछ दुबली हो सकती है।",
+    "card_mother_en": "This may make the mother look slightly lean."
   },
   {
     "id": "CH-SHA-4-22",
@@ -239,7 +255,11 @@
     "english_summary": "In the sixth month, fetal strength and complexion grow the most, so the mother may experience some loss of strength or glow.",
     "section_tags": [
       "fetus"
-    ]
+    ],
+    "card_baby_hi": "छठे महीने में गर्भ के बल और वर्ण की वृद्धि अधिक होती है।",
+    "card_baby_en": "In the sixth month, fetal strength and complexion grow the most.",
+    "card_mother_hi": "इससे माता में कुछ कमज़ोरी या कांति की कमी दिख सकती है।",
+    "card_mother_en": "The mother may experience some loss of strength or glow."
   },
   {
     "id": "CH-SHA-4-23",
@@ -259,7 +279,11 @@
     "english_summary": "In the seventh month, the fetus is nourished in all aspects and limbs, causing the mother to feel more fatigued overall.",
     "section_tags": [
       "fetus"
-    ]
+    ],
+    "card_baby_hi": "सातवें महीने में गर्भ सभी अंगों और अवयवों में पुष्ट होता है।",
+    "card_baby_en": "In the seventh month, the fetus is nourished in all aspects and limbs.",
+    "card_mother_hi": "इससे माता हर तरह से अधिक थकान अनुभव करती है।",
+    "card_mother_en": "The mother feels more fatigued overall."
   },
   {
     "id": "CH-SHA-4-24",
@@ -279,7 +303,11 @@
     "english_summary": "In the eighth month, Ojas (vital essence) moves back and forth between mother and fetus, making her feel alternately cheerful and fatigued; delivery in this month is classically considered risky.",
     "section_tags": [
       "fetus"
-    ]
+    ],
+    "card_baby_hi": "आठवें महीने में ओज (जीवन-शक्ति) माता और गर्भ के बीच बार-बार आता-जाता रहता है।",
+    "card_baby_en": "In the eighth month, Ojas (vital essence) moves back and forth between mother and fetus.",
+    "card_mother_hi": "इसलिए माता कभी प्रसन्न और कभी थकी हुई रहती है; इस माह में प्रसव जोखिमपूर्ण माना गया है।",
+    "card_mother_en": "This makes the mother feel alternately cheerful and fatigued; delivery in this month is classically considered risky."
   },
   {
     "id": "CH-SHA-4-25",
@@ -299,7 +327,11 @@
     "english_summary": "From the ninth month through the tenth month is considered the normal window for delivery; remaining in the womb beyond this is considered abnormal.",
     "section_tags": [
       "fetus"
-    ]
+    ],
+    "card_baby_hi": "नौवें महीने की शुरुआत से लेकर दसवें महीने तक प्रसव का सामान्य समय माना जाता है; इसके बाद गर्भ का गर्भाशय में रुकना असामान्य माना गया है।",
+    "card_baby_en": "From the ninth month through the tenth month is considered the normal window for delivery; remaining in the womb beyond this is considered abnormal.",
+    "card_mother_hi": "",
+    "card_mother_en": ""
   },
   {
     "id": "CH-SHA-4-26",
@@ -781,7 +813,7 @@
     "shloka_no_niimh": "15",
     "samhita": "sushruta",
     "sanskrit": "अकामतोऽथ छर्दिश्च गन्धादुद्विजते शुभात्|\nप्रसेकः सदनं चापि गर्भिण्या लिङ्गमुच्यते||१५||",
-    "hindi_summary": "बिना इच्छा उल्टी, अच्छी गंध से भी घबराहट/जी मिचलाना, मुँह में पानी भरना और शिथिलता।",
+    "hindi_summary": "बिना इच्छा उल्टी, अच्छी गंध से भी घबराहट/जी मिचलाना, मुँह में अत्यधिक पानी भरना और शिथिलता।",
     "month": null,
     "tier": "A",
     "tier_reason": "गर्भिणी में छर्दि (जी मिचलाना) का सामान्य लक्षण।",

@@ -24,6 +24,8 @@ code { background: var(--glass2); padding: 1px 6px; border-radius: 6px; font-siz
 .bg-orbs i { opacity: .12; }
 
 .topbar { position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 20px; background: var(--glass); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+.strip-line { display: block; }
+.strip-line + .strip-line { margin-top: 4px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
 .brand-mark { font-size: 1.8rem; } .brand-text { display: flex; flex-direction: column; line-height: 1.1; } .brand-text small { color: var(--muted); font-size: .72rem; }
 .top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

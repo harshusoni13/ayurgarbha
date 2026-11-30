@@ -138,8 +138,8 @@
     "month": 1,
     "q_hi": "Implantation Bleeding और Period में क्या अंतर है?",
     "q_en": "What is the difference between implantation bleeding and a regular period?",
-    "a_hi": "इम्प्लांटेशन ब्लीडिंग बहुत हल्की (Spotting), गुलाबी या भूरे रंग की होती है और 1–2 दिन में बंद हो जाती है, जबकि पीरियड का रक्तस्राव गहरे लाल रंग का, अधिक मात्रा में और 3–7 दिनों तक चलता है।",
-    "a_en": "Implantation bleeding is very light spotting (pink or brown) lasting 1–2 days without clots, whereas menstrual bleeding is heavier, bright-to-dark red, and lasts 3–7 days.",
+    "a_hi": "इम्प्लांटेशन ब्लीडिंग, यदि होती है, केवल शुरुआती कुछ सप्ताहों में (गर्भधारण के लगभग 1–2 सप्ताह बाद, माहवारी की संभावित तिथि के आसपास) होती है। यह बहुत हल्की (Spotting), गुलाबी या भूरे रंग की होती है और बिना थक्कों के 1–2 दिन में बंद हो जाती है। माहवारी का रक्तस्राव गहरे लाल रंग का, अधिक मात्रा में और 3–7 दिनों तक चलता है। उसके बाद का कोई भी रक्तस्राव इम्प्लांटेशन ब्लीडिंग नहीं है, कृपया चिकित्सक को दिखाएँ।",
+    "a_en": "Implantation bleeding, if it happens, is very light spotting (pink or brown) lasting 1–2 days without clots, and occurs only in the first few weeks (about 1–2 weeks after conception, around the time of the expected period). Menstrual bleeding is heavier, bright-to-dark red, and lasts 3–7 days. Bleeding at any later stage is not implantation bleeding; please consult a physician.",
     "ayur_ref": "चरक संहिता शारीरस्थान ४/१६ (गर्भधारण के पश्चात् आर्तव का अदर्शन — 'तद् यदाऽऽर्तवमस्या न दृश्यते')।",
     "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Amenorrhea in First Trimester, p. 73).",
     "record_ids": [
@@ -986,8 +986,8 @@
     "month": 5,
     "q_hi": "Anomaly Scan क्या है और यह क्यों किया जाता है?",
     "q_en": "What is an Anomaly Scan (TIFFA) and why is it done?",
-    "a_hi": "यह 18 से 20 सप्ताह के बीच किया जाने वाला सबसे महत्वपूर्ण लेवल-2 अल्ट्रासाउंड (TIFFA) है, जिसमें शिशु के मस्तिष्क, हृदय, रीढ़, गुर्दे, हाथ-पैर और गर्भनाल की बनावट की विस्तृत जांच की जाती है।",
-    "a_en": "It is a detailed Level-2 ultrasound (TIFFA) performed at 18–20 weeks to examine all fetal organs (brain, heart, spine, kidneys, limbs) and placental position for structural anomalies.",
+    "a_hi": "यह 18 से 22 सप्ताह के बीच किया जाने वाला सबसे महत्वपूर्ण लेवल-2 अल्ट्रासाउंड (TIFFA) है, जिसमें शिशु के मस्तिष्क, हृदय, रीढ़, गुर्दे, हाथ-पैर और गर्भनाल की बनावट की विस्तृत जांच की जाती है।",
+    "a_en": "It is a detailed Level-2 ultrasound (TIFFA) performed at 18–22 weeks to examine all fetal organs (brain, heart, spine, kidneys, limbs) and placental position for structural anomalies.",
     "ayur_ref": "चरक संहिता शारीरस्थान ४/२१ (गर्भ के अंगों के पोषण व वृद्धि का काल)।",
     "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 11 (p. 120) & Ch. 12 (p. 129).",
     "record_ids": [

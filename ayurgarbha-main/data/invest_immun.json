@@ -18,31 +18,33 @@
       "routine_en": "Blood grouping & Rh typing, CBC/Haemoglobin, blood glucose, TSH, infection screening (HIV, HBsAg, VDRL/Syphilis), haemoglobin electrophoresis/HPLC (where indicated), and routine urine examination.",
       "usg_hi": "प्रारंभिक (Dating/Viability) सोनोग्राफी (6–9 सप्ताह): गर्भ की आयु, संभावित प्रसव तिथि (EDD), और शिशु की धड़कन की पुष्टि के लिए।",
       "usg_en": "Early Dating/Viability Ultrasound (6–9 weeks): to confirm gestational age, expected due date, and cardiac activity.",
-      "note_hi": "सभी जाँचें अपने चिकित्सक/ANM की सलाह से कराएँ।",
-      "note_en": "All tests should be done on the advice of your physician/ANM.",
+      "note_hi": "",
+      "note_en": "",
       "source": "DC Dutta Obst. Ch. 10; MoHFW / NHM ANC Guidelines"
     },
     {
       "period_hi": "11 से 13+6 सप्ताह (तीसरा माह समाप्त होते समय)",
       "period_en": "11 to 13+6 weeks (end of 3rd month)",
-      "routine_hi": "प्रथम तिमाही क्रोमोसोमल स्क्रीनिंग (Dual Marker रक्त जाँच) — चिकित्सक की सलाह के अनुसार।",
-      "routine_en": "First-trimester chromosomal screening (Dual Marker blood test) as advised by your physician.",
+      "routine_hi": "प्रथम तिमाही की क्रोमोसोमल स्क्रीनिंग (Dual Marker रक्त जाँच) — मुख्यतः डाउन सिंड्रोम (ट्राइसोमी 21) तथा अन्य क्रोमोसोम संबंधी स्थितियों के जोखिम के आकलन हेतु, चिकित्सक की सलाह के अनुसार। यह स्क्रीनिंग जाँच है, निदान नहीं।",
+      "routine_en": "First-trimester chromosomal screening (Dual Marker blood test), mainly to assess the risk of Down syndrome (trisomy 21) and other chromosomal conditions, as advised by your physician. This is a screening test, not a diagnosis.",
       "usg_hi": "NT-NB स्कैन (Nuchal Translucency व Nasal Bone): शिशु की प्रारंभिक बनावट व स्क्रीनिंग आकलन के लिए।",
       "usg_en": "NT-NB Scan (Nuchal Translucency & Nasal Bone): for early fetal anatomical screening.",
-      "note_hi": "स्क्रीनिंग परिणामों का अर्थ अपने चिकित्सक से समझें; चिकित्सक/ANM की सलाह से।",
-      "note_en": "Discuss screening results with your physician; on physician/ANM advice.",
+      "note_hi": "स्क्रीनिंग परिणामों का अर्थ अपने चिकित्सक से समझें।",
+      "note_en": "Discuss screening results with your physician.",
       "source": "DC Dutta Obst. Ch. 12 (Prenatal Screening)"
     },
     {
-      "period_hi": "15 से 20 सप्ताह (चौथा – पाँचवाँ माह)",
-      "period_en": "15 to 20 weeks (4th–5th month)",
-      "routine_hi": "यदि प्रथम तिमाही की स्क्रीनिंग न हुई हो तो Triple/Quadruple Marker स्क्रीनिंग, तथा हीमोग्लोबिन व मूत्र जाँच दोहराव।",
-      "routine_en": "Triple/Quadruple Marker screening if first-trimester screening was missed, along with repeat haemoglobin and urine check.",
-      "usg_hi": "TIFFA / Level-2 Anomaly Scan (18–20 सप्ताह): शिशु के सभी अंगों की बनावट, नाल (Placenta) की स्थिति और गर्भाशय ग्रीवा की जाँच।",
-      "usg_en": "TIFFA / Level-2 Anomaly Scan (18–20 weeks): detailed check of fetal organs, placental position, and cervical length.",
-      "note_hi": "चिकित्सक/ANM की सलाह से।",
-      "note_en": "On physician/ANM advice.",
-      "source": "DC Dutta Obst. Ch. 11 & Ch. 12"
+      "period_hi": "18 से 22 सप्ताह (5वाँ माह)",
+      "period_en": "18 to 22 weeks (5th month)",
+      "routine_hi": "हीमोग्लोबिन व मूत्र जाँच दोहराव।",
+      "routine_en": "Repeat haemoglobin and urine check.",
+      "usg_hi": "TIFFA / Level-2 Anomaly Scan (18–22 सप्ताह): शिशु के सभी अंगों की बनावट, नाल (Placenta) की स्थिति और गर्भाशय ग्रीवा की जाँच।",
+      "usg_en": "TIFFA / Level-2 Anomaly Scan (18–22 weeks): detailed check of fetal organs, placental position, and cervical length.",
+      "note_hi": "",
+      "note_en": "",
+      "source": "DC Dutta Obst. Ch. 11 & Ch. 12",
+      "extra_hi": "Triple/Quadruple Marker स्क्रीनिंग (15–20 सप्ताह), यदि आप कराना चाहें या प्रथम तिमाही की स्क्रीनिंग न हुई हो — चिकित्सक की सलाह से।",
+      "extra_en": "Triple/Quadruple Marker screening (15–20 weeks), if you wish to do it or if first-trimester screening was missed — as advised."
     },
     {
       "period_hi": "24 से 28 सप्ताह (छठा – सातवाँ माह)",
@@ -51,8 +53,8 @@
       "routine_en": "Gestational diabetes (GDM) screening (OGTT), repeat haemoglobin, and Indirect Coombs Test (ICT) with Anti-D if advised for Rh-negative mothers.",
       "usg_hi": "सामान्यतः इस अवधि में नियमित सोनोग्राफी आवश्यक नहीं; उच्च जोखिम होने पर चिकित्सक Doppler जाँच कह सकते हैं।",
       "usg_en": "Routine ultrasound is generally not needed in this period unless Doppler is advised by your physician.",
-      "note_hi": "चिकित्सक/ANM की सलाह से।",
-      "note_en": "On physician/ANM advice.",
+      "note_hi": "",
+      "note_en": "",
       "source": "DC Dutta Obst. Ch. 10; MoHFW GDM Guidelines"
     },
     {
@@ -62,8 +64,8 @@
       "routine_en": "Pre-delivery haemoglobin (Hb/CBC) check and urine albumin/sugar check at each visit.",
       "usg_hi": "Growth Scan (32–36 सप्ताह): शिशु की वृद्धि, स्थिति (Presentation), गर्भोदक (Amniotic fluid) व नाल की स्थिति देखने के लिए।",
       "usg_en": "Growth Scan (32–36 weeks): to assess fetal growth, presentation, amniotic fluid, and placental position.",
-      "note_hi": "चिकित्सक/ANM की सलाह से।",
-      "note_en": "On physician/ANM advice.",
+      "note_hi": "",
+      "note_en": "",
       "source": "DC Dutta Obst. Ch. 11"
     }
   ],
@@ -71,22 +73,22 @@
     {
       "name_hi": "Td-1 (टिटनेस एवं डिप्थीरिया — पहली खुराक)",
       "name_en": "Td-1 (Tetanus & Adult Diphtheria — 1st dose)",
-      "timing_hi": "गर्भावस्था की पुष्टि होते ही जल्द से जल्द (प्रथम तिमाही में) — चिकित्सक/ANM की सलाह से।",
-      "timing_en": "As early as possible once pregnancy is confirmed (1st trimester) — on physician/ANM advice.",
+      "timing_hi": "गर्भावस्था की पुष्टि होते ही जल्द से जल्द (प्रथम तिमाही में) — चिकित्सक की सलाह से।",
+      "timing_en": "As early as possible once pregnancy is confirmed (1st trimester) — on physician advice.",
       "source": "MoHFW / NHM UIP India; DC Dutta Ch. 10"
     },
     {
       "name_hi": "Td-2 (दूसरी खुराक)",
       "name_en": "Td-2 (2nd dose)",
-      "timing_hi": "Td-1 के 4 सप्ताह बाद (प्रसव की संभावित तिथि से कम से कम 2 सप्ताह पहले) — चिकित्सक/ANM की सलाह से।",
-      "timing_en": "4 weeks after Td-1 (at least 2 weeks before expected delivery date) — on physician/ANM advice.",
+      "timing_hi": "Td-1 के 4 सप्ताह बाद (प्रसव की संभावित तिथि से कम से कम 2 सप्ताह पहले) — चिकित्सक की सलाह से।",
+      "timing_en": "4 weeks after Td-1 (at least 2 weeks before expected delivery date) — on physician advice.",
       "source": "MoHFW / NHM UIP India; DC Dutta Ch. 10"
     },
     {
       "name_hi": "Td Booster (बूस्टर खुराक)",
       "name_en": "Td Booster",
-      "timing_hi": "यदि पिछली गर्भावस्था में (पिछले 3 वर्षों के भीतर) दोनों Td खुराकें लग चुकी हों, तो केवल एक बूस्टर खुराक पर्याप्त होती है — चिकित्सक/ANM की सलाह से।",
-      "timing_en": "If both Td doses were received in a prior pregnancy within the last 3 years, a single booster dose suffices — on physician/ANM advice.",
+      "timing_hi": "यदि पिछली गर्भावस्था में (पिछले 3 वर्षों के भीतर) दोनों Td खुराकें लग चुकी हों, तो केवल एक बूस्टर खुराक पर्याप्त होती है — चिकित्सक की सलाह से।",
+      "timing_en": "If both Td doses were received in a prior pregnancy within the last 3 years, a single booster dose suffices — on physician advice.",
       "source": "MoHFW / NHM UIP India; DC Dutta Ch. 10"
     }
   ],
@@ -94,30 +96,25 @@
     {
       "name_hi": "फ़ोलिक एसिड (Folic Acid)",
       "name_en": "Folic Acid",
-      "timing_hi": "गर्भधारण से पहले व प्रथम तिमाही (12 सप्ताह) तक — चिकित्सक/ANM की सलाह से (बिना सलाह कोई मात्रा न लें)।",
-      "timing_en": "Pre-conception and through 1st trimester (12 weeks) — on physician/ANM advice.",
+      "timing_hi": "गर्भधारण से पहले व प्रथम तिमाही (12 सप्ताह) तक — चिकित्सक की सलाह से (बिना सलाह कोई मात्रा न लें)।",
+      "timing_en": "Pre-conception and through 1st trimester (12 weeks) — on physician advice.",
       "source": "MoHFW / NHM; DC Dutta Ch. 10"
     },
     {
       "name_hi": "आयरन और फ़ोलिक एसिड (IFA)",
       "name_en": "Iron + Folic Acid (IFA)",
-      "timing_hi": "दूसरी तिमाही (14वें सप्ताह) से प्रसव तक — चिकित्सक/ANM की सलाह से।",
-      "timing_en": "From 2nd trimester (14th week) until delivery — on physician/ANM advice.",
+      "timing_hi": "दूसरी तिमाही (14वें सप्ताह) से प्रसव तक — चिकित्सक की सलाह से।",
+      "timing_en": "From 2nd trimester (14th week) until delivery — on physician advice.",
       "source": "Anaemia Mukt Bharat (MoHFW); DC Dutta Ch. 10"
     },
     {
       "name_hi": "कैल्शियम और विटामिन D3",
       "name_en": "Calcium + Vitamin D3",
-      "timing_hi": "14वें सप्ताह से प्रसव तक — आयरन व कैल्शियम की गोली एक साथ न लें, बीच में अंतर रखें; चिकित्सक/ANM की सलाह से।",
-      "timing_en": "From 14th week until delivery — do not take iron and calcium tablets together; keep a gap; on physician/ANM advice.",
+      "timing_hi": "14वें सप्ताह से प्रसव तक — आयरन व कैल्शियम की गोली एक साथ न लें, बीच में अंतर रखें; चिकित्सक की सलाह से।",
+      "timing_en": "From 14th week until delivery — do not take iron and calcium tablets together; keep a gap; on physician advice.",
       "source": "MoHFW / NHM; DC Dutta Ch. 10"
-    },
-    {
-      "name_hi": "एल्बेंडाज़ोल (Albendazole — कृमि संक्रमण से बचाव)",
-      "name_en": "Albendazole (deworming)",
-      "timing_hi": "दूसरी तिमाही (14वें सप्ताह के बाद) — केवल चिकित्सक/ANM की सलाह से।",
-      "timing_en": "In 2nd trimester (after 14th week) — strictly on physician/ANM advice.",
-      "source": "MoHFW / NHM; WHO ANC Guidelines"
     }
-  ]
+  ],
+  "general_note_hi": "सभी जाँचें अपने चिकित्सक की सलाह से कराएँ।",
+  "general_note_en": "All tests should be done on the advice of your physician."
 }

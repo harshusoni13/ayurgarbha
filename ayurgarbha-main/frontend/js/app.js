@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const DB = window.DB;
-  const ASSET_VER = "20261130pp";
+  const ASSET_VER = "20261130pq";
   const AI_ASK_ENDPOINT = ""; // Set to "/api/ask" or AyurParam endpoint when connected; empty = local Samhita search only
   const assetUrl = (p) => `${p}${p.includes("?") ? "&" : "?"}v=${ASSET_VER}`;
   function formatAyurRefEn(raw) {
@@ -136,16 +136,16 @@
       consentAgree: "सहमत हूँ — मैंने उपरोक्त सभी बिंदु पढ़ और समझ लिए हैं।",
       consentNext: "आगे बढ़ें →",
       consentNeedCheck: "कृपया आगे बढ़ने के लिए 'सहमत हूँ' पर टिक करें।",
-      actsTitle: "कानूनी सूचना एवं स्वास्थ्य अस्वीकरण",
-      dpdpTitle: "🔒 DPDP Act 2023 (डेटा गोपनीयता)",
+      actsTitle: "कानूनी सूचना",
+      dpdpTitle: "🔒 डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम (DPDP Act), 2023 — डेटा गोपनीयता",
       dpdpText: "भारत के डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम 2023 के अनुरूप: आपका डेटा आपके डिवाइस पर ही रहता है और आप किसी भी समय 'मेरा डेटा मिटाएँ' से इसे स्थायी रूप से हटा सकती हैं।",
       medTitle: "⚕️ चिकित्सा अस्वीकरण (Medical Disclaimer)",
-      medText: "यहाँ दी गई जानकारी सामान्य जानकारी, शैक्षिक मार्गदर्शन हेतु है। किसी भी औषधि, उपचार, काढ़ा, बस्ति या आहार परिवर्तन से पूर्व योग्य आयुर्वेदिक/प्रसूति चिकित्सक से परामर्श अवश्य लें।",
+      medText: "यहाँ दी गई जानकारी सामान्य जानकारी, शैक्षिक मार्गदर्शन हेतु है। किसी भी औषधि, उपचार, काढ़ा या आहार परिवर्तन से पूर्व योग्य आयुर्वेदिक/प्रसूति चिकित्सक से परामर्श अवश्य लें।",
       emgTitle: "🚨 आपातकालीन सेवा — 108",
       emgText: "योनि से रक्तस्राव, पानी छूटना, तेज़ सिरदर्द, धुँधला दिखना, दौरे या शिशु की हलचल कम होने पर बिना देरी किए 108 पर कॉल करें या तुरंत अस्पताल जाएँ।",
       actsNext: "समझ लिया, आगे बढ़ें →",
       formTitle: "गर्भिणी विवरण फ़ॉर्म",
-      formDesc: "आपका डेटा केवल इसी फ़ोन में सेव होगा। कृपया अपनी जानकारी भरें:",
+      formDesc: "कृपया अपनी जानकारी भरें:",
       nameLabel: "नाम",
       namePh: "जैसे: प्रिया",
       ageLabel: "आयु (वर्ष) *",
@@ -156,7 +156,7 @@
       monthLabel: "वर्तमान गर्भ माह (1–9) *",
       langLabel: "पसंदीदा भाषा (Language)",
       firstPregLabel: "क्या यह आपकी पहली गर्भावस्था है?",
-      pregTestLabel: "क्या आपने प्रेगनेंसी टेस्ट किया?",
+      pregTestLabel: "क्या आपने प्रेगनेंसी टेस्ट करवाया है?",
       yes: "हाँ",
       no: "नहीं",
       calcTitle: "गणना परिणाम",
@@ -198,16 +198,16 @@
       consentAgree: "I Agree — I have read and understood the above points.",
       consentNext: "Continue →",
       consentNeedCheck: "Please tick 'I Agree' before continuing.",
-      actsTitle: "Acts & Disclaimers",
-      dpdpTitle: "🔒 DPDP Act 2023 (Data Privacy)",
+      actsTitle: "Legal Notice",
+      dpdpTitle: "🔒 Digital Personal Data Protection (DPDP) Act, 2023 — Data Privacy",
       dpdpText: "Aligned with India's Digital Personal Data Protection Act 2023: your records stay on your device, and you can permanently erase them anytime using 'Delete My Data'.",
       medTitle: "⚕️ Medical Disclaimer",
-      medText: "Information here is for general information and educational guidance only. Always consult a qualified physician before taking any medicine, treatment, herb, basti, or changing your diet.",
+      medText: "Information here is for general information and educational guidance only. Always consult a qualified physician before taking any medicine, treatment, herb, or changing your diet.",
       emgTitle: "🚨 Emergency Helpline — 108",
       emgText: "In case of vaginal bleeding, fluid leak, severe headache, blurred vision, seizures, or reduced fetal movement, call 108 or go to the nearest hospital immediately.",
       actsNext: "Understood, Continue →",
       formTitle: "Maternal Details Form",
-      formDesc: "Your details stay only on this device. Please fill in your information:",
+      formDesc: "Please fill in your information:",
       nameLabel: "Name",
       namePh: "e.g. Priya",
       ageLabel: "Age (Years) *",
@@ -218,7 +218,7 @@
       monthLabel: "Current Pregnancy Month (1–9) *",
       langLabel: "Preferred Language",
       firstPregLabel: "Is this your first pregnancy?",
-      pregTestLabel: "Have you taken a pregnancy test?",
+      pregTestLabel: "Have you done a pregnancy test?",
       yes: "Yes",
       no: "No",
       calcTitle: "Calculated Summary",
@@ -446,8 +446,6 @@
     clearSplashTimer();
     if (!DB.hasConsent()) {
       S.screen = "consent";
-    } else if (!DB.hasActsAck()) {
-      S.screen = "acts";
     } else if (!DB.getSelfProfile()) {
       S.screen = "form";
     } else {
@@ -502,10 +500,11 @@
 
   /* ------------------- 2. CONSENT ------------------- */
   function viewConsent() {
+    const isHi = S.lang === "hi";
     const pts = t("consentPoints");
     return `
     <section class="glass flow-card">
-      <span class="chip chip-ok">🔒 Step 1 / 3 · Consent</span>
+      <span class="chip chip-ok">${isHi ? "🔒 2 में से 1 · सहमति" : "🔒 Step 1 / 2 · Consent"}</span>
       <h2 class="mt">${E(t("consentTitle"))}</h2>
       <ul class="clean good-list mt">
         ${pts.map((p) => `<li>${E(p)}</li>`).join("")}
@@ -514,34 +513,16 @@
         <input type="checkbox" id="consentCheck" ${S.consentChecked ? "checked" : ""} data-action="toggle-consent" />
         <span>${E(t("consentAgree"))}</span>
       </label>
+      <div class="glass card mt" style="padding:14px 16px;">
+        <h3 class="mb0" style="font-size:1rem;">⚖️ ${E(t("actsTitle"))}</h3>
+        <div class="privacy-consent-box mt" style="margin-top:10px;">
+          <h4 class="mb0">${E(t("dpdpTitle"))}</h4>
+          <p class="small mb0 mt">${E(t("dpdpText"))}</p>
+        </div>
+      </div>
       <div class="row between mt">
         <span class="small muted">AyurGarbha · Local-First</span>
         <button class="btn btn-ok" data-action="accept-consent" ${S.consentChecked ? "" : "disabled"}>${E(t("consentNext"))}</button>
-      </div>
-    </section>`;
-  }
-
-  /* ------------------- 3. ACTS & DISCLAIMERS ------------------- */
-  function viewActs() {
-    return `
-    <section class="glass flow-card">
-      <span class="chip chip-ok">📜 Step 2 / 3 · Acts &amp; Disclaimers</span>
-      <h2 class="mt">${E(t("actsTitle"))}</h2>
-      <div class="privacy-consent-box">
-        <h3 class="mb0">${E(t("dpdpTitle"))}</h3>
-        <p class="small mb0 mt">${E(t("dpdpText"))}</p>
-      </div>
-      <div class="glass card mt">
-        <h3 class="mb0">${E(t("medTitle"))}</h3>
-        <p class="small mb0 mt">${E(t("medText"))}</p>
-      </div>
-      <div class="warn-card mt">
-        <h3 class="mb0">${E(t("emgTitle"))}</h3>
-        <p class="small mb0 mt">${E(getEmergencyActText(getProfileMonthOrNull()))}</p>
-      </div>
-      <div class="row between mt">
-        <button class="btn btn-ghost btn-sm" data-action="go-consent">← ${S.lang === "hi" ? "पीछे" : "Back"}</button>
-        <button class="btn btn-ok" data-action="accept-acts">${E(t("actsNext"))}</button>
       </div>
     </section>`;
   }
@@ -575,7 +556,7 @@
 
     return `
     <section class="glass flow-card form-bg-card">
-      <span class="chip chip-ok">🤰 Step 3 / 3 · Profile</span>
+      <span class="chip chip-ok">${S.lang === "hi" ? "🤰 2 में से 2 · प्रोफ़ाइल" : "🤰 Step 2 / 2 · Profile"}</span>
       <h2 class="mt">${E(t("formTitle"))}</h2>
       <p class="muted small">${E(t("formDesc"))}</p>
 
@@ -786,10 +767,14 @@
   function thisMonthCard(p) {
     const isHi = S.lang === "hi";
     const m = Math.max(1, Math.min(9, Number(p.month) || 1));
-    let recs = DB.getVerifiedRecords("dos_donts", m).filter((r) => Number(r.month) === m);
-    if (!recs.length) recs = DB.getVerifiedRecords("fetus", m);
-    const summary = recs.length
-      ? (isHi ? recs[0].hindi_summary : (recs[0].english_summary || recs[0].hindi_summary))
+    let recs = DB.getVerifiedRecords("fetus", m);
+    if (!recs.length) recs = DB.getVerifiedRecords("dos_donts", m).filter((r) => Number(r.month) === m);
+    const rec = recs.length ? recs[0] : null;
+    const babyText = rec
+      ? (isHi ? (rec.card_baby_hi || rec.hindi_summary) : (rec.card_baby_en || rec.english_summary || rec.hindi_summary))
+      : "";
+    const motherText = rec
+      ? (isHi ? (rec.card_mother_hi || "") : (rec.card_mother_en || ""))
       : (isHi ? "नियमित सात्विक आहार और पर्याप्त विश्राम लें।" : "Follow a regular wholesome diet and adequate rest.");
     return `
     <div class="ok-card" id="thisMonthCard">
@@ -803,7 +788,10 @@
           <div class="month-img-placeholder" hidden aria-hidden="true"></div>
           <span class="small muted" style="font-size:.7rem;text-align:center;max-width:98px;margin-top:4px;">${isHi ? "यह समझने के लिए सरलीकृत चित्र है।" : "Simplified educational illustration."}</span>
         </div>
-        <p class="mb0" style="flex:1;min-width:190px;">${E(summary)}</p>
+        <div style="flex:1;min-width:190px;">
+          ${babyText ? `<p class="mb0"><b>👶 ${isHi ? "शिशु के साथ क्या हो रहा है:" : "What is happening to the baby:"}</b> ${E(babyText)}</p>` : ""}
+          ${motherText ? `<p class="${babyText ? "mt " : ""}mb0"><b>🤰 ${isHi ? "माँ के साथ क्या हो रहा है:" : "What is happening to the mother:"}</b> ${E(motherText)}</p>` : ""}
+        </div>
       </div>
       <div class="month-dots-bar" aria-label="${isHi ? "माह 1 से 9" : "Months 1 to 9"}">
         ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `
@@ -876,18 +864,6 @@
     const isHi = S.lang === "hi";
     const cfg = window.SECTIONS_API && window.SECTIONS_API.getSection ? window.SECTIONS_API.getSection("lakshana") : null;
     const title = cfg ? (isHi ? cfg.name_hi : cfg.name_en) : (isHi ? "सद्योगृहीत गर्भा एवं व्यक्त गर्भा" : "Sadyogrihita & Vyakta Garbha");
-    const safeRecs = DB.getRecords ? DB.getRecords().filter((r) => {
-      const tags = Array.isArray(r.section_tags) ? r.section_tags : [];
-      return tags.includes("opening_sadyo") || tags.includes("opening_vyakta");
-    }) : [];
-    const bullets = safeRecs
-      .slice(0, 4)
-      .map((r) => {
-        const txt = isHi ? (r.hindi_summary || "") : (r.english_summary || r.hindi_summary || "");
-        const firstLine = txt.split(/[।.\n]/)[0].trim();
-        return firstLine;
-      })
-      .filter(Boolean);
 
     return `
     <div class="glass card" id="homeSadyoHeroCard" style="border-left:4px solid var(--emerald-d);">
@@ -900,11 +876,6 @@
           ${isHi ? "सभी लक्षण देखें →" : "View All Signs →"}
         </button>
       </div>
-      ${bullets.length ? `
-        <ul class="clean mt mb0" style="padding-left:18px;line-height:1.55;">
-          ${bullets.map((b) => `<li style="margin:4px 0;">${E(b)}</li>`).join("")}
-        </ul>
-      ` : ""}
     </div>`;
   }
 
@@ -1977,8 +1948,15 @@
 
       <div class="glass card mt">
         <h3 class="mb0">🧪 ${isHi ? "अवधि-अनुसार जाँचें एवं सोनोग्राफी" : "Trimester-wise Investigations & Ultrasound"}</h3>
+        ${(data.general_note_hi || data.general_note_en) ? `
+          <div class="ok-card mt mb0" style="padding:10px 14px;">
+            <b>⚕️ ${E(isHi ? data.general_note_hi : data.general_note_en)}</b>
+          </div>
+        ` : ""}
         ${(data.investigations || []).map((inv) => {
           const invSrc = sanitizeSourceText(inv.source);
+          const extraLine = isHi ? inv.extra_hi : inv.extra_en;
+          const noteLine = isHi ? inv.note_hi : inv.note_en;
           return `
           <div class="glass card mt" style="background:var(--glass2);">
             <div class="row between">
@@ -1987,7 +1965,8 @@
             </div>
             <p class="small mt mb0"><b>${isHi ? "नियमित जाँचें:" : "Routine Tests:"}</b> ${E(isHi ? inv.routine_hi : inv.routine_en)}</p>
             <p class="small mt mb0"><b>${isHi ? "सोनोग्राफी (USG):" : "Ultrasound (USG):"}</b> ${E(isHi ? inv.usg_hi : inv.usg_en)}</p>
-            <p class="small muted mt mb0">⚕️ ${E(isHi ? inv.note_hi : inv.note_en)}</p>
+            ${extraLine ? `<p class="small mt mb0">${E(extraLine)}</p>` : ""}
+            ${noteLine ? `<p class="small muted mt mb0">⚕️ ${E(noteLine)}</p>` : ""}
           </div>`;
         }).join("")}
       </div>
@@ -2224,6 +2203,9 @@
     const apiChipMain = $("#apiChipMain");
     if (apiChipMain) apiChipMain.textContent = S.lang === "hi" ? "आयुर्वेद" : "Ayurveda";
 
+    const adv = $("#advisoryStrip");
+    if (adv) adv.hidden = S.screen !== "consent";
+
     if (S.screen === "splash") {
       app.innerHTML = viewSplash();
       clearSplashTimer();
@@ -2233,7 +2215,8 @@
     } else if (S.screen === "consent") {
       app.innerHTML = viewConsent();
     } else if (S.screen === "acts") {
-      app.innerHTML = viewActs();
+      S.screen = DB.getSelfProfile() ? "home" : "form";
+      app.innerHTML = S.screen === "home" ? viewHome() : viewForm();
     } else if (S.screen === "form") {
       app.innerHTML = viewForm();
     } else if (S.screen === "section") {
@@ -2548,7 +2531,7 @@
       toast(S.lang === "hi" ? "भाषा बदलकर हिन्दी की गई" : "Language switched to English");
     },
     home() {
-      if (DB.hasConsent() && DB.hasActsAck() && DB.getSelfProfile()) {
+      if (DB.hasConsent() && DB.getSelfProfile()) {
         S.screen = "home";
         render();
         window.scrollTo(0, 0);
@@ -2566,15 +2549,6 @@
       const cb = $("#consentCheck");
       if (!cb || !cb.checked) return toast(t("consentNeedCheck"), true);
       DB.setConsent(true);
-      S.screen = "acts";
-      render();
-      window.scrollTo(0, 0);
-    },
-    "go-consent"() {
-      S.screen = "consent";
-      render();
-    },
-    "accept-acts"() {
       DB.setActsAck(true);
       S.screen = DB.getSelfProfile() ? "home" : "form";
       render();

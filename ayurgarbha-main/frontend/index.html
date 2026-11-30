@@ -6,7 +6,7 @@
   <title>AyurGarbha — Ayurveda Pregnancy Care Companion (Charaka &amp; Sushruta)</title>
   <meta name="description" content="Ayurvedic guidance for Garbhini Paricharya based on Charaka Samhita &amp; Sushruta Samhita. Deterministic red-flag triage." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>" />
-  <link rel="stylesheet" href="css/styles.css?v=20261130pp" />
+  <link rel="stylesheet" href="css/styles.css?v=20261130pq" />
 </head>
 <body>
   <div class="bg-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -25,14 +25,13 @@
     </div>
   </header>
 
-  <!-- Permanent bilingual clinical advisory strip outside #app -->
-  <aside class="global-clinical-strip" role="note" aria-label="Clinical Advisory">
+  <!-- Permanent bilingual clinical advisory strip outside #app (shown on Step 1 Consent only) -->
+  <aside class="global-clinical-strip" id="advisoryStrip" hidden role="note" aria-label="Clinical Advisory">
     <div class="strip-content">
       <span class="strip-pill">⚕️ Advisory</span>
       <span class="strip-text">
-        <strong>मार्गदर्शन:</strong> यह प्लेटफ़ॉर्म केवल जानकारी, शैक्षिक एवं स्वास्थ्य संवर्धन हेतु है। किसी भी औषधि, उपचार, बस्ति या आहार परिवर्तन से पूर्व योग्य चिकित्सक से परामर्श अवश्य लें।
-        <span class="strip-sep">·</span>
-        <strong>Guidance:</strong> For information, educational &amp; health-promotion purposes based on Charaka &amp; Sushruta Samhitas. Always consult a qualified physician before starting any medicine, treatment, basti or diet change.
+        <span class="strip-line"><strong>मार्गदर्शन:</strong> यह प्लेटफ़ॉर्म केवल जानकारी, शैक्षिक एवं स्वास्थ्य संवर्धन हेतु है। किसी भी औषधि, उपचार या आहार परिवर्तन से पूर्व योग्य चिकित्सक से परामर्श अवश्य लें।</span>
+        <span class="strip-line"><strong>Guidance:</strong> For information, educational &amp; health-promotion purposes based on Charaka &amp; Sushruta Samhitas. Always consult a qualified physician before starting any medicine, treatment or diet change.</span>
       </span>
     </div>
   </aside>
@@ -51,12 +50,12 @@
   <div class="toast" id="toast" hidden></div>
 
   <script type="module">
-    import { initLotusOmBreathing } from "./js/lotus-om-breathing.js?v=20261130pp";
+    import { initLotusOmBreathing } from "./js/lotus-om-breathing.js?v=20261130pq";
     window.initLotusOmBreathing = initLotusOmBreathing;
   </script>
-  <script src="js/sections-config.js?v=20261130pp"></script>
-  <script src="js/rag-engine.js?v=20261130pp"></script>
-  <script src="js/db-service.js?v=20261130pp"></script>
-  <script src="js/app.js?v=20261130pp"></script>
+  <script src="js/sections-config.js?v=20261130pq"></script>
+  <script src="js/rag-engine.js?v=20261130pq"></script>
+  <script src="js/db-service.js?v=20261130pq"></script>
+  <script src="js/app.js?v=20261130pq"></script>
 </body>
 </html>
