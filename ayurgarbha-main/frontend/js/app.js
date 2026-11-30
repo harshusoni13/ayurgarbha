@@ -6,8 +6,29 @@
 (function () {
   "use strict";
   const DB = window.DB;
-  const ASSET_VER = "20261129ph";
+  const ASSET_VER = "20261130pm";
+  const AI_ASK_ENDPOINT = ""; // Set to "/api/ask" or AyurParam endpoint when connected; empty = local Samhita search only
   const assetUrl = (p) => `${p}${p.includes("?") ? "&" : "?"}v=${ASSET_VER}`;
+  function formatAyurRefEn(raw) {
+    if (!raw) return "";
+    const devDigits = { "०": "0", "१": "1", "२": "2", "३": "3", "४": "4", "५": "5", "६": "6", "७": "7", "८": "8", "९": "9" };
+    let out = String(raw).replace(/[०-९]/g, (d) => devDigits[d] || d);
+    out = out
+      .replace(/चरक संहिता/g, "Charaka Samhita,")
+      .replace(/सुश्रुत संहिता/g, "Sushruta Samhita,")
+      .replace(/अष्टांग हृदय/g, "Ashtanga Hridaya,")
+      .replace(/काश्यप संहिता/g, "Kashyapa Samhita,")
+      .replace(/शारीरस्थान/g, "Sharirasthana")
+      .replace(/उत्तरस्थान/g, "Uttarasthana")
+      .replace(/सूत्रस्थान/g, "Sutrasthana")
+      .replace(/निदानस्थान/g, "Nidanasthana")
+      .replace(/चिकित्सास्थान/g, "Chikitsasthana")
+      .replace(/अध्याय/g, "Ch.")
+      .replace(/\s+एवं\s+/g, " and ");
+    // Strip untranslated Devanagari parenthetical notes in English mode
+    out = out.replace(/\s*\([^)]*[\u0900-\u097F][^)]*\)/g, "");
+    return out.replace(/,\s*([,;।.])/g, "$1").replace(/[।]+/g, ".").replace(/\s{2,}/g, " ").trim();
+  }
   let cachedWebglSupport = null;
   function hasWebGLSupport() {
     if (cachedWebglSupport !== null) return cachedWebglSupport;
@@ -1029,7 +1050,7 @@
         ? (isHi ? r.bhavartha : (r.bhavartha_en || r.bhavartha))
         : "";
       const commText = isHi ? (r.english_summary || "") : (r.hindi_summary || "");
-      const commLabel = isHi ? "💬 English commentary" : "💬 हिंदी टिप्पणी";
+      const commLabel = isHi ? "💬 English commentary" : "💬 View Hindi commentary";
       const shlokaLabel = isHi ? "📜 श्लोक देखें" : "📜 View Shloka";
       const isSummaryOnly = r.display_mode === "summary_only";
       const canShowShloka = !isSummaryOnly && r.text_verified === true && r.tier === "A" && r.ui_blocked !== true && Boolean(r.sanskrit);
@@ -1201,7 +1222,7 @@
             <div class="sup-row sup-slot-${idx}">
               <div class="sup-slot-label">${E(isHi ? sl.hi : sl.en)}</div>
               <div>
-                <span>${E(rec.items)}</span>
+                <span>${E(isHi ? rec.items : (rec.items_en || rec.items))}</span>
                 ${rec.needs_check ? ` <span class="chip chip-warn" title="${isHi ? "छपी प्रति से मिलान अपेक्षित" : "Needs verification against print"}">⚠</span>` : ""}
                 ${isTierB ? `<div class="mt" style="margin-top:4px;"><b style="color:var(--crimson-d);">${isHi ? "चिकित्सक की सलाह के बिना न लें।" : "Do not take without physician advice."}</b></div>` : ""}
               </div>
@@ -1210,7 +1231,7 @@
         </div>
       ` : `<div class="placeholder-box mt"><p class="mb0">${isHi ? "तालिका लोड हो रही है…" : "Loading table…"}</p></div>`}
 
-      <p class="small muted mt mb0"><b>*${isHi ? "सब्जी:" : "Sabzi:"}</b> ${isHi ? "हरे पत्तेदार सब्जियाँ जैसे पालक, मेथी, गिलकी, भिंडी, लोकी आदि" : "Green leafy & seasonal vegetables like spinach, fenugreek, ridge gourd, okra, bottle gourd, etc."}</p>
+      <p class="small muted mt mb0"><b>*${isHi ? "सब्जी:" : "Vegetable (Sabzi):"}</b> ${isHi ? "हरे पत्तेदार सब्जियाँ जैसे पालक, मेथी, गिलकी, भिंडी, लोकी आदि" : "Green leafy & seasonal vegetables like spinach, fenugreek, ridge gourd, okra, bottle gourd, etc."}</p>
       <div class="warn-card mt mb0" style="padding:10px 12px;">
         <p class="small mb0">⚕️ ${isHi ? "यह सुझाव है, चिकित्सा-योजना नहीं। मधुमेह, उच्च रक्तचाप या एलर्जी जैसी स्थिति में अपने चिकित्सक से पूछें।" : "This is a general suggestion, not a medical plan. Consult your physician if you have diabetes, high blood pressure, or food allergies."}</p>
       </div>
@@ -2059,7 +2080,7 @@
               ${faqSafety.map((sn) => `<div class="app-advice-box">🚨 ${E(sn)}</div>`).join("")}
               ${faqConflict.map((cn) => `<div class="warn-card mt mb0" style="padding:8px 12px;"><p class="small mb0">⚠️ ${E(cn)} <b>${isHi ? "चिकित्सक से परामर्श लें।" : "Consult your physician."}</b></p></div>`).join("")}
               <div class="row mt" style="gap:8px;">
-                ${commA ? `<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-faq-en">${isHi ? "💬 English commentary" : "💬 हिंदी टिप्पणी"}</button>` : ""}
+                ${commA ? `<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-faq-en">${isHi ? "💬 English commentary" : "💬 View Hindi commentary"}</button>` : ""}
                 ${verifiedRecs.length ? `<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-faq-shloka">📜 ${isHi ? "श्लोक देखें" : "View Shloka"}</button>` : ""}
               </div>
               ${commA ? `<div class="faq-comm-body mt small muted" hidden style="padding:8px 10px;background:var(--glass);border-radius:8px;border:1px solid var(--line);">${E(commA)}</div>` : ""}
@@ -2072,7 +2093,7 @@
                 </div>
               ` : ""}
               ${faqSummaryOnlyLabels.length ? `<p class="small muted mt mb0">📜 ${E(faqSummaryOnlyLabels.join("; "))}</p>` : ""}
-              ${hasAyur ? `<p class="small muted mt mb0">📜 <b>${isHi ? "आयुर्वेद संदर्भ:" : "Ayurveda Ref:"}</b> ${E(f.ayur_ref)}</p>` : ""}
+              ${hasAyur ? `<p class="small muted mt mb0">📜 <b>${isHi ? "आयुर्वेद संदर्भ:" : "Ayurveda Ref:"}</b> ${E(isHi ? f.ayur_ref : formatAyurRefEn(f.ayur_ref))}</p>` : ""}
               ${sanitizeSourceText(f.modern_ref) ? `<p class="small muted mt mb0">🩺 <b>${isHi ? "आधुनिक संदर्भ:" : "Modern Ref:"}</b> ${E(sanitizeSourceText(f.modern_ref))}</p>` : ""}
             </div>`;
           }).join("") : `<p class="muted mt">${isHi ? "कोई प्रश्न नहीं मिला।" : "No FAQs matched your search."}</p>`}
@@ -2823,8 +2844,8 @@
       const isHi = S.lang === "hi";
       body.hidden = !body.hidden;
       el.textContent = body.hidden
-        ? (isHi ? "💬 English commentary" : "💬 हिंदी टिप्पणी")
-        : (isHi ? "💬 Hide English commentary" : "💬 हिंदी टिप्पणी छिपाएँ");
+        ? (isHi ? "💬 English commentary" : "💬 View Hindi commentary")
+        : (isHi ? "💬 Hide English commentary" : "💬 Hide Hindi commentary");
     },
     "toggle-faq-shloka"(el) {
       const card = el.closest(".faq-card");
@@ -3038,8 +3059,8 @@
       const isHi = S.lang === "hi";
       body.hidden = !body.hidden;
       el.textContent = body.hidden
-        ? (isHi ? "💬 English commentary" : "💬 हिंदी टिप्पणी")
-        : (isHi ? "💬 Hide English commentary" : "💬 हिंदी टिप्पणी छिपाएँ");
+        ? (isHi ? "💬 English commentary" : "💬 View Hindi commentary")
+        : (isHi ? "💬 Hide English commentary" : "💬 Hide Hindi commentary");
     },
     async "ask-chip"(el) {
       const q = el.dataset.q || "";
@@ -3262,30 +3283,32 @@
 
     const p = DB.getSelfProfile() || {};
     let res = null;
-    try {
-      const resp = await fetch("/api/ask", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          question: cleanQ,
-          month: p.month || null,
-          lang: S.lang
-        })
-      });
-      if (resp.ok) {
-        const data = await resp.json();
-        res = {
-          red_flag_blocked: Boolean(data.red_flag_blocked),
-          red_flag_eval: data.red_flag_blocked ? evaluateRedFlags({ text: cleanQ }) : null,
-          out_of_corpus: Boolean(data.out_of_corpus),
-          direct_answer: data.answer || "",
-          records: Array.isArray(data.records) ? data.records : [],
-          filters: data.filters || {},
-          source: data.source || "fallback"
-        };
+    if (AI_ASK_ENDPOINT) {
+      try {
+        const resp = await fetch(AI_ASK_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question: cleanQ,
+            month: p.month || null,
+            lang: S.lang
+          })
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          res = {
+            red_flag_blocked: Boolean(data.red_flag_blocked),
+            red_flag_eval: data.red_flag_blocked ? evaluateRedFlags({ text: cleanQ }) : null,
+            out_of_corpus: Boolean(data.out_of_corpus),
+            direct_answer: data.answer || "",
+            records: Array.isArray(data.records) ? data.records : [],
+            filters: data.filters || {},
+            source: data.source || "fallback"
+          };
+        }
+      } catch (e) {
+        /* fallback to client-side BM25 if AI endpoint is unavailable */
       }
-    } catch (e) {
-      /* fallback to client-side BM25 if /api/ask is unavailable locally */
     }
 
     if (!res) {

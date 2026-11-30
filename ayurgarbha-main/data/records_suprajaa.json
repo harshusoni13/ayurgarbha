@@ -9,7 +9,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Boiled and cooled milk sipped slowly"
   },
   {
     "id": "SUP-M1-breakfast",
@@ -21,7 +22,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Rice or semolina kheer, or milk and thin upma"
   },
   {
     "id": "SUP-M1-lunch",
@@ -33,7 +35,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, dry *vegetable (sabzi), roti, salad, raita"
   },
   {
     "id": "SUP-M1-afternoon_snack",
@@ -45,7 +48,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Puffed-rice flakes (chivda), laddu, or puffed-rice sattu mixed in milk with raisins (munakka) and figs"
   },
   {
     "id": "SUP-M1-dinner",
@@ -57,7 +61,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Rice, soup or leafy greens (saag), roti, dry vegetable and gravy vegetable"
   },
   {
     "id": "SUP-M1-fruits",
@@ -69,7 +74,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Sapota (chikoo), apple, pomegranate, sweet grapes"
   },
   {
     "id": "SUP-M1-dairy",
@@ -81,7 +87,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Milk, ghee, butter"
   },
   {
     "id": "SUP-M2-morning_drink",
@@ -93,7 +100,8 @@
     "tier": "B",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Milk processed with Shatavari and Ashwagandha"
   },
   {
     "id": "SUP-M2-breakfast",
@@ -105,7 +113,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Vermicelli upma, vermicelli kheer, broken-wheat (daliya) kheer, broken-wheat upma"
   },
   {
     "id": "SUP-M2-lunch",
@@ -117,7 +126,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, *vegetable (sabzi), roti, raita, buttermilk, lemon pickle"
   },
   {
     "id": "SUP-M2-afternoon_snack",
@@ -129,7 +139,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dates, figs, raisins (munakka)"
   },
   {
     "id": "SUP-M2-dinner",
@@ -141,7 +152,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Rice, moong dal, roti, dry vegetable, gravy vegetable"
   },
   {
     "id": "SUP-M2-fruits",
@@ -153,7 +165,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Sapota (chikoo), apple, pomegranate, sweet grapes (seasonal)"
   },
   {
     "id": "SUP-M2-dairy",
@@ -165,7 +178,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Milk, ghee"
   },
   {
     "id": "SUP-M3-morning_drink",
@@ -177,7 +191,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Lukewarm milk with 1 spoon ghee and half a spoon honey"
   },
   {
     "id": "SUP-M3-breakfast",
@@ -189,7 +204,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Semolina kheer, bottle-gourd (lauki) kheer, upma"
   },
   {
     "id": "SUP-M3-lunch",
@@ -201,7 +217,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, *vegetable (sabzi), roti, raita, buttermilk"
   },
   {
     "id": "SUP-M3-afternoon_snack",
@@ -213,7 +230,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dates, raisins (munakka), figs"
   },
   {
     "id": "SUP-M3-dinner",
@@ -225,7 +243,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, vegetable, roti"
   },
   {
     "id": "SUP-M3-fruits",
@@ -237,7 +256,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Banana, sapota (chikoo), ripe mango"
   },
   {
     "id": "SUP-M3-dairy",
@@ -249,7 +269,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Milk, ghee, butter"
   },
   {
     "id": "SUP-M4-morning_drink",
@@ -261,7 +282,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Lukewarm milk mixed with two spoons butter and sugar"
   },
   {
     "id": "SUP-M4-breakfast",
@@ -273,7 +295,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Broken wheat (daliya) / upma, sweet sheera"
   },
   {
     "id": "SUP-M4-lunch",
@@ -285,7 +308,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, roti, *vegetable (sabzi), raita, buttermilk"
   },
   {
     "id": "SUP-M4-afternoon_snack",
@@ -297,7 +321,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dates, figs, raisins (munakka), cashews"
   },
   {
     "id": "SUP-M4-dinner",
@@ -309,7 +334,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, roti, vegetable, ghee, occasionally roasted papad"
   },
   {
     "id": "SUP-M4-fruits",
@@ -321,7 +347,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Sapota (chikoo), orange, apple, banana"
   },
   {
     "id": "SUP-M4-dairy",
@@ -333,7 +360,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Milk, ghee, butter"
   },
   {
     "id": "SUP-M5-morning_drink",
@@ -345,7 +373,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Lukewarm milk with one spoon ghee"
   },
   {
     "id": "SUP-M5-breakfast",
@@ -357,7 +386,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Moong sheera, upma, dosa"
   },
   {
     "id": "SUP-M5-lunch",
@@ -369,7 +399,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, roti, *vegetable (sabzi), raita, buttermilk"
   },
   {
     "id": "SUP-M5-afternoon_snack",
@@ -381,7 +412,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Figs, raisins (munakka), cashews, almonds"
   },
   {
     "id": "SUP-M5-dinner",
@@ -393,7 +425,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, roti, vegetable, chutney"
   },
   {
     "id": "SUP-M5-fruits",
@@ -405,7 +438,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Pomegranate, apple, sapota (chikoo)"
   },
   {
     "id": "SUP-M5-dairy",
@@ -417,7 +451,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Milk, ghee, butter, shrikhand (seasonal)"
   },
   {
     "id": "SUP-M6-morning_drink",
@@ -429,7 +464,8 @@
     "tier": "B",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Milk processed with Shatavari, ghee"
   },
   {
     "id": "SUP-M6-breakfast",
@@ -441,7 +477,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Upma, sheera, kheer, thalipeeth"
   },
   {
     "id": "SUP-M6-lunch",
@@ -453,7 +490,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, roti, *vegetable (sabzi), pickle, raita, buttermilk"
   },
   {
     "id": "SUP-M6-afternoon_snack",
@@ -465,7 +503,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Almonds, dry coconut (khopra), pistachios"
   },
   {
     "id": "SUP-M6-dinner",
@@ -477,7 +516,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, roti, vegetable, papad"
   },
   {
     "id": "SUP-M6-fruits",
@@ -489,7 +529,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Banana, apple, sapota (chikoo)"
   },
   {
     "id": "SUP-M6-dairy",
@@ -501,7 +542,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Milk, ghee, butter"
   },
   {
     "id": "SUP-M7-morning_drink",
@@ -513,7 +555,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Rice kheer with two spoons ghee"
   },
   {
     "id": "SUP-M7-breakfast",
@@ -525,7 +568,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Halwa, occasionally sandwich"
   },
   {
     "id": "SUP-M7-lunch",
@@ -537,7 +581,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, *vegetable (sabzi), roti, chutney"
   },
   {
     "id": "SUP-M7-afternoon_snack",
@@ -549,7 +594,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Walnuts, almonds, cashews"
   },
   {
     "id": "SUP-M7-dinner",
@@ -561,7 +607,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, vegetable, roti"
   },
   {
     "id": "SUP-M7-fruits",
@@ -573,7 +620,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Ripe mango, banana, pomegranate, sapota (chikoo)"
   },
   {
     "id": "SUP-M7-dairy",
@@ -585,7 +633,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Milk, ghee, butter, khoya"
   },
   {
     "id": "SUP-M8-morning_drink",
@@ -597,7 +646,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Rice kheer"
   },
   {
     "id": "SUP-M8-breakfast",
@@ -609,7 +659,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Upma, sheera"
   },
   {
     "id": "SUP-M8-lunch",
@@ -621,7 +672,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, *vegetable (sabzi), roti, salad"
   },
   {
     "id": "SUP-M8-afternoon_snack",
@@ -633,7 +685,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Walnuts, almonds, cashews"
   },
   {
     "id": "SUP-M8-dinner",
@@ -645,7 +698,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, vegetable, roti"
   },
   {
     "id": "SUP-M8-fruits",
@@ -657,7 +711,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Ripe mango, banana"
   },
   {
     "id": "SUP-M8-dairy",
@@ -669,7 +724,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Milk, ghee, peda"
   },
   {
     "id": "SUP-M9-morning_drink",
@@ -681,7 +737,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Milk, kheer"
   },
   {
     "id": "SUP-M9-breakfast",
@@ -693,7 +750,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Thalipeeth, appam, moong halwa"
   },
   {
     "id": "SUP-M9-lunch",
@@ -705,7 +763,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, *vegetable (sabzi), roti, pickle"
   },
   {
     "id": "SUP-M9-afternoon_snack",
@@ -717,7 +776,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Walnuts, almonds, cashews"
   },
   {
     "id": "SUP-M9-dinner",
@@ -729,7 +789,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Dal-rice, roti, papad"
   },
   {
     "id": "SUP-M9-fruits",
@@ -741,7 +802,8 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Ripe mango, banana"
   },
   {
     "id": "SUP-M9-dairy",
@@ -753,6 +815,7 @@
     "tier": "A",
     "text_verified": true,
     "permission_obtained": true,
-    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)"
+    "permission_note": "कॉलेज से ईमेल द्वारा अनुमति प्राप्त (तारीख़: ____)",
+    "items_en": "Milk, ghee, rabdi"
   }
 ]
