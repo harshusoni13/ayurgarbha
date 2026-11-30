@@ -223,7 +223,7 @@
         { id: "high_risk", num: "Section 5", ic: "🚨", title: "High-Risk Signs (Upadrava)", desc: "Urgent hospital / 108 emergency indicators" },
         { id: "fetus", num: "Section 6", ic: "👶", title: "Know Your Fetus", desc: "Month 1–9 sequential fetal development" }
       ],
-      placeholderMsg: "This section will be populated with verified Samhita verses and guidance in Phase 3."
+      placeholderMsg: "This section is populated with verified Samhita verses and content."
     }
   };
 
@@ -639,7 +639,7 @@
       recs = DB.getVerifiedRecords("dos_donts", null).filter((r) => r.month == null).slice(0, 2);
     }
     const summary = recs.length
-      ? recs.map((r) => `• ${isHi ? r.hindi_summary : (r.english_summary || r.hindi_summary)} (${r.id})`).join("\n")
+      ? recs.map((r) => `• ${isHi ? r.hindi_summary : (r.english_summary || r.hindi_summary)}`).join("\n")
       : (isHi ? "नियमित पौष्टिक, ताज़ा और सुपाच्य आहार लें तथा पर्याप्त विश्राम करें।" : "Follow regular wholesome, fresh diet and adequate rest.");
     const warn108 = Number(m) >= 4
       ? (isHi
@@ -828,12 +828,12 @@
     if (r && r.text_verified === true && r.ui_blocked !== true) {
       return {
         text: isHi ? "गर्भिणी को अधिक परिश्रम से बचना चाहिए।" : "A pregnant woman should avoid overexertion.",
-        ref: `${formatSamhita(r.samhita)} · ${formatSthana(r.sthana)} 10/3 (${r.id})`
+        ref: `${formatSamhita(r.samhita)} · ${formatSthana(r.sthana)} 10/3`
       };
     }
     return {
       text: isHi ? "गर्भिणी को अधिक परिश्रम से बचना चाहिए।" : "A pregnant woman should avoid overexertion.",
-      ref: isHi ? "सुश्रुत संहिता · शारीर 10/3 (SU-SHA-10-3-b)" : "Sushruta Samhita · Sharira 10/3 (SU-SHA-10-3-b)"
+      ref: isHi ? "सुश्रुत संहिता · शारीर 10/3" : "Sushruta Samhita · Sharira 10/3"
     };
   }
 
@@ -1056,7 +1056,7 @@
         ${canShowShloka ? `<div class="shloka-body mt" aria-hidden="true"><div class="sa">${E(r.sanskrit)}</div></div>` : ""}
         ${commText ? `<div class="commentary-body mt small muted" hidden style="padding:8px 10px;background:var(--glass);border-radius:8px;border:1px solid var(--line);">${E(commText)}</div>` : ""}
         ${cNote ? `<div class="warn-card mt mb0" style="padding:8px 12px;"><p class="small mb0">⚠️ ${E(cNote)} <b>${isHi ? "चिकित्सक से परामर्श लें।" : "Consult your physician."}</b></p></div>` : ""}
-        <div class="ref"><span class="ref-chip">📜 ${E(refLine)}</span> <code>${E(r.id)}</code></div>
+        <div class="ref"><span class="ref-chip">📜 ${E(refLine)}</span></div>
       </div>`;
     }).join("");
   }
@@ -1178,7 +1178,7 @@
           <span class="chip chip-ok">${isHi ? "संस्थागत आहार-तालिका" : "Institutional Diet Table"}</span>
           <h3 class="mt mb0" style="margin-top:8px;">🍲 ${isHi ? "सुप्रजा: मासानुमासिक आहार" : "Suprajaa: Month-wise Diet"}</h3>
           <p class="small muted mb0">${isHi ? "राष्ट्रीय आयुष मिशन जन स्वास्थ्य कार्यक्रम के अंतर्गत" : "Under the National AYUSH Mission Public Health Programme"}</p>
-          <p class="sup-source-prominent">${isHi ? "सुप्रजा पुस्तिका, प्रसूति तंत्र एवं स्त्री रोग विभाग, शासकीय स्वशासी अष्टांग आयुर्वेद महाविद्यालय, इंदौर।" : "Suprajaa Booklet, Dept. of Prasuti Tantra & Stri Roga, Govt. Autonomous Ashtanga Ayurveda College, Indore."}</p>
+          <p class="sup-source-prominent">${isHi ? "सुप्रजा मासानुमासिक तालिका, प्रसूति तंत्र एवं स्त्री रोग विभाग, शासकीय स्वशासी अष्टांग आयुर्वेद महाविद्यालय, इंदौर।" : "Suprajaa monthly diet table, Dept. of Prasuti Tantra & Stri Roga, Govt. Autonomous Ashtanga Ayurveda College, Indore."}</p>
         </div>
         <span class="chip">${isHi ? `माह ${selMonth}` : `Month ${selMonth}`}</span>
       </div>
@@ -1214,7 +1214,6 @@
       <div class="warn-card mt mb0" style="padding:10px 12px;">
         <p class="small mb0">⚕️ ${isHi ? "यह सुझाव है, चिकित्सा-योजना नहीं। मधुमेह, उच्च रक्तचाप या एलर्जी जैसी स्थिति में अपने चिकित्सक से पूछें।" : "This is a general suggestion, not a medical plan. Consult your physician if you have diabetes, high blood pressure, or food allergies."}</p>
       </div>
-      <p class="sup-source-prominent" style="margin-top:10px;">${isHi ? "स्रोत: सुप्रजा पुस्तिका, प्रसूति तंत्र एवं स्त्री रोग विभाग, शासकीय स्वशासी अष्टांग आयुर्वेद महाविद्यालय, इंदौर।" : "Source: Suprajaa Booklet, Dept. of Prasuti Tantra & Stri Roga, Govt. Autonomous Ashtanga Ayurveda College, Indore."}</p>
     </div>`;
   }
 
@@ -2066,7 +2065,10 @@
               ${commA ? `<div class="faq-comm-body mt small muted" hidden style="padding:8px 10px;background:var(--glass);border-radius:8px;border:1px solid var(--line);">${E(commA)}</div>` : ""}
               ${verifiedRecs.length ? `
                 <div class="faq-shloka-body shloka-body mt" aria-hidden="true">
-                  ${verifiedRecs.map((r) => `<div class="sa" style="margin-bottom:6px;">${E(r.sanskrit)}</div><div class="small muted">${E(r.id)}</div>`).join("")}
+                  ${verifiedRecs.map((r) => {
+                    const vRef = `${formatSamhita(r.samhita)} · ${formatSthana(r.sthana)} ${r.adhyaya || ""}/${r.shloka_no_niimh || r.verse || ""}`;
+                    return `<div class="sa" style="margin-bottom:6px;">${E(r.sanskrit)}</div><div class="small muted">${E(vRef)}</div>`;
+                  }).join("")}
                 </div>
               ` : ""}
               ${faqSummaryOnlyLabels.length ? `<p class="small muted mt mb0">📜 ${E(faqSummaryOnlyLabels.join("; "))}</p>` : ""}
