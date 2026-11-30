@@ -1,7 +1,9 @@
 # AyurGarbha — Credits & Licenses
 
-* **ॐ ऑडियो (`om-chant.mp3`):** kalsstockmedia (Pixabay, ID 229614), डाउनलोड तारीख़ `[28/11/2026]`
-* **लोटस श्वास एवं 3D भ्रूण/मातृ दर्शक:** `[उपयोगकर्ता भरे]`
-* **माँ-शिशु पृष्ठभूमि लोगो (`mother-baby-bg.webp`) व 2D चित्र (`mother-2d.webp`, `month-1..9.webp`):** `[उपयोगकर्ता भरे]`
+* **माँ-शिशु पृष्ठभूमि लोगो (`frontend/assets/img/mother-baby-bg.webp`):** AI-generated (Gemini) by the project team
+* **9 माह के भ्रूण-चित्र (`frontend/assets/fetus/month-1..9.webp`) एवं 2D माँ का चित्र (`frontend/assets/img/mother-2d.webp`):** AI-generated (Gemini) by the project team
+* **3D भ्रूण-दर्शक एवं 3D माँ-दर्शक (`frontend/js/fetus-3d-viewer.js`, `frontend/js/mother-3d-viewer.js`):** Custom Three.js components supplied by the project team
+* **Three.js (`frontend/vendor/three.module.js`):** MIT License, © three.js authors (see `frontend/vendor/LICENSE`)
+* **ॐ ऑडियो (`frontend/assets/audio/om-chant.mp3`):** kalsstockmedia (Pixabay, ID 229614), डाउनलोड तारीख़ 28/11/2026
 * **शास्त्रीय संहिता स्रोत:** चरक संहिता एवं सुश्रुत संहिता (NIIMH e-Samhita)
 * **आधुनिक प्रसूति एवं जन-स्वास्थ्य संदर्भ:** DC Dutta's Textbook of Obstetrics; WHO ANC Guidelines; MoHFW / NHM (PMSMA)

@@ -1028,8 +1028,8 @@
     "tier": "A",
     "tier_reason": "इसमें नैरृत भाग तथा बलि (मांसौदन) देने का अनुष्ठान वर्णित है।",
     "conflict_note": "शास्त्रीय मान्यता; आधुनिक मत भिन्न",
-    "text_verified": false,
-    "summary_reviewed": false,
+    "text_verified": true,
+    "summary_reviewed": true,
     "expert_approved": false,
     "section_tags": [
       "fetus"
@@ -1276,7 +1276,7 @@
     "month": 6,
     "tier": "A",
     "text_verified": true,
-    "summary_reviewed": false,
+    "summary_reviewed": true,
     "sanskrit": "व्यपगतपिपासाबुभुक्षस्तु खलु गर्भः परतन्त्रवृत्तिर्मातरमाश्रित्य वर्तयत्युपस्नेहोपस्वेदाभ्यां गर्भाशये सदसद्भूताङ्गावयवः, तदनन्तरं ह्यस्य कश्चिल्लोमकूपायनैरुपस्नेहः कश्चिन्नाभिनाड्ययनैः|\nनाभ्यां ह्यस्य नाडी प्रसक्ता, नाड्यां चापरा, अपरा चास्य मातुः प्रसक्ता हृदये, मातृहृदयं ह्यस्य तामपरामभिसम्प्लवते सिराभिः स्यन्दमानाभिः; स तस्य रसो बलवर्णकरः सम्पद्यते, स च सर्वरसवानाहारः|\nस्त्रिया ह्यापन्नगर्भायास्त्रिधा रसः प्रतिपद्यते- स्वशरीरपुष्टये, स्तन्याय, गर्भवृद्धये च|\nस तेनाहारेणोपष्टब्धः (परतन्त्रवृत्तिर्मातरमाश्रित्य) वर्तयत्यन्तर्गतः||२३||",
     "hindi_summary": "गर्भ भूख-प्यास से रहित होकर माता पर निर्भर रहता हुआ गर्भाशय में रहता है। उसकी नाभि में नाड़ी जुड़ी होती है, नाड़ी से अपरा, और अपरा माता के हृदय से जुड़ी होती है; माता के हृदय का रस सिराओं से बहकर अपरा में पहुँचता है और बल व वर्ण देने वाला आहार बनता है। गर्भवती स्त्री का आहार-रस तीन भागों में बँटता है: अपने शरीर के पोषण के लिए, स्तन्य (दूध) के लिए और गर्भ की वृद्धि के लिए।",
     "english_summary": "The fetus, free of hunger and thirst and dependent on the mother, stays in the womb. The umbilical cord is attached to its navel, the placenta to the cord, and the placenta to the mother's heart; the mother's essence flows through vessels to the placenta and becomes the nourishment that gives strength and complexion. In a pregnant woman the nutrient essence is divided in three: for her own body, for lactation, and for the growth of the fetus.",
@@ -1295,7 +1295,7 @@
     "month": null,
     "tier": "A",
     "text_verified": true,
-    "summary_reviewed": false,
+    "summary_reviewed": true,
     "sanskrit": "तस्यास्तु खल्विमानि लिङ्गानि प्रजननकालमभितो भवन्ति; तद्यथा- क्लमो गात्राणां, ग्लानिराननस्य, अक्ष्णोः शैथिल्यं, विमुक्तबन्धनत्वमिव वक्षसः, कुक्षेरवस्रंसनम्, अधोगुरुत्वं, वङ्क्षणबस्तिकटीकुक्षिपार्श्वपृष्ठनिस्तोदः, योनेः प्रस्रवणम्, अनन्नाभिलाषश्चेति; ततोऽनन्तरमावीनां प्रादुर्भावः, प्रसेकश्च गर्भोदकस्य||३६||",
     "hindi_summary": "प्रसव-काल के निकट ये लक्षण होते हैं: शरीर में थकान, मुख पर ग्लानि, आँखों में शिथिलता, छाती का बंधन-मुक्त जैसा (हल्का) लगना, पेट का नीचे की ओर सरकना, नीचे भारीपन, कमर, पेड़ू, पेट, पार्श्व और पीठ में चुभने जैसी पीड़ा, योनि से स्राव, भोजन की इच्छा न होना; इसके बाद प्रसव-वेदना (आवी) का आरंभ और गर्भोदक (पानी) का निकलना।",
     "english_summary": "Near the time of delivery these signs appear: fatigue of the limbs, languor of the face, laxity of the eyes, a feeling as if the chest is released from a bond, descent of the abdomen, heaviness below, pricking pain in the groin, pelvis, waist, abdomen, sides and back, vaginal discharge, loss of appetite; thereafter labour pains begin and the amniotic fluid is discharged.",

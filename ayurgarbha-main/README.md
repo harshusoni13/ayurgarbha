@@ -49,3 +49,11 @@ Run the data-visibility and safety-gate test suite:
 ```bash
 node tests/test_ui_visibility.js
 ```
+
+## Credits
+- **Mother-Baby Background Logo & 2D Illustrations** (`assets/img/mother-baby-bg.webp`, `assets/img/mother-2d.webp`, `assets/fetus/month-1..9.webp`): AI-generated (Gemini) by the project team.
+- **3D Fetus & Mother Viewers** (`js/fetus-3d-viewer.js`, `js/mother-3d-viewer.js`): Custom Three.js components supplied by the project team.
+- **Three.js** (`vendor/three.module.js`): MIT License, © three.js authors (see `frontend/vendor/LICENSE`).
+- **Om Audio** (`assets/audio/om-chant.mp3`): kalsstockmedia (Pixabay, ID 229614), downloaded 28/11/2026.
+- **Full Attributions**: See `docs/CREDITS.md`.
+

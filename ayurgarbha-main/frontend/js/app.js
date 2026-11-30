@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const DB = window.DB;
-  const ASSET_VER = "20261130pm";
+  const ASSET_VER = "20261130pn";
   const AI_ASK_ENDPOINT = ""; // Set to "/api/ask" or AyurParam endpoint when connected; empty = local Samhita search only
   const assetUrl = (p) => `${p}${p.includes("?") ? "&" : "?"}v=${ASSET_VER}`;
   function formatAyurRefEn(raw) {
