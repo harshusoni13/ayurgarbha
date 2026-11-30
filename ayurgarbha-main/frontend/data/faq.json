@@ -422,10 +422,10 @@
     "ref": "Q-27",
     "stage": "pregnancy",
     "month": 3,
-    "q_hi": "क्या बच्चा इस समय माँ के पेट में Kick मारता है?",
-    "q_en": "Does the baby kick the mother's womb in the third month?",
+    "q_hi": "क्या इस माह में बच्चा हलचल करता है?",
+    "q_en": "Does the baby move this month?",
     "a_hi": "शिशु अंदर पैर चलाता तो है, लेकिन वह अभी इतना छोटा (लगभग 6–7 सेमी) और हल्का (14–20 ग्राम) होता है कि उसके पैर गर्भाशय की दीवार पर जोर से नहीं लग पाते।",
-    "a_en": "The fetus does flex and extend its legs, but it is still too small (6–7 cm) and light (14–20 g) to produce a strong kick against the uterine wall.",
+    "a_en": "The fetus does flex and extend its legs, but it is still too small (6–7 cm) and light (14–20 g) to produce a strong movement against the uterine wall.",
     "ayur_ref": "चरक संहिता शारीरस्थान ४/११ (अवयवों की सूक्ष्म उत्पत्ति पूर्ण होती है, स्पंदन चतुर्थ मास से स्पष्ट होता है)।",
     "modern_ref": "DC Dutta’s Textbook of Obstetrics, Ch. 7 (Quickening, p. 78).",
     "record_ids": [

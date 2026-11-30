@@ -320,14 +320,53 @@
     }
   ];
 
+  function getProfileMonthOrNull() {
+    const p = DB.getSelfProfile ? DB.getSelfProfile() : null;
+    if (!p) return null;
+    if (p.month != null && !isNaN(Number(p.month)) && Number(p.month) >= 1) {
+      return Math.max(1, Math.min(9, Number(p.month)));
+    }
+    if (p.lmp) {
+      const g = gestationalWeeks(p.lmp);
+      if (g && g.weeks >= 0) return monthFromWeeks(g.weeks);
+    }
+    return null;
+  }
+
+  function getEmergencyStripText(m) {
+    const isHi = S.lang === "hi";
+    if (m != null && Number(m) >= 4) {
+      return isHi
+        ? "रक्तस्राव, पानी छूटना, तेज़ सिरदर्द, दौरे या शिशु की हलचल कम होने पर तुरंत अस्पताल जाएँ।"
+        : "Seek urgent hospital care for bleeding, fluid leak, severe headache, seizures, or reduced fetal movement.";
+    }
+    return isHi
+      ? "रक्तस्राव, पानी छूटना, तेज़ सिरदर्द, दौरे या तेज़ पेट दर्द होने पर तुरंत अस्पताल जाएँ।"
+      : "Seek urgent hospital care for bleeding, fluid leak, severe headache, seizures, or severe abdominal pain.";
+  }
+
+  function getEmergencyActText(m) {
+    const isHi = S.lang === "hi";
+    if (m != null && Number(m) >= 4) {
+      return isHi
+        ? "योनि से रक्तस्राव, पानी छूटना, तेज़ सिरदर्द, धुँधला दिखना, दौरे या शिशु की हलचल कम होने पर बिना देरी किए 108 पर कॉल करें या तुरंत अस्पताल जाएँ।"
+        : "In case of vaginal bleeding, fluid leak, severe headache, blurred vision, seizures, or reduced fetal movement, call 108 or go to the nearest hospital immediately.";
+    }
+    return isHi
+      ? "योनि से रक्तस्राव, पानी छूटना, तेज़ सिरदर्द, धुँधला दिखना, दौरे या तेज़ बुखार/पेट दर्द होने पर बिना देरी किए 108 पर कॉल करें या तुरंत अस्पताल जाएँ।"
+      : "In case of vaginal bleeding, fluid leak, severe headache, blurred vision, seizures, high fever, or severe abdominal pain, call 108 or go to the nearest hospital immediately.";
+  }
+
   function evaluateRedFlags({ text = "", selectedIds = [] } = {}) {
     const alerts = [];
     const seen = new Set();
     const sel = Array.isArray(selectedIds) ? selectedIds : [];
     const txt = String(text || "");
+    const m = getProfileMonthOrNull();
+    const allowFetalMovementChecklist = m != null && m >= 4;
 
     HIGH_RISK_LIST.forEach((rf) => {
-      const matchedId = sel.includes(rf.id);
+      const matchedId = sel.includes(rf.id) && (rf.id !== "fetal_movement" || allowFetalMovementChecklist);
       const matchedTxt = txt ? rf.pattern.test(txt) : false;
       if ((matchedId || matchedTxt) && !seen.has(rf.id)) {
         seen.add(rf.id);
@@ -477,7 +516,7 @@
       </div>
       <div class="warn-card mt">
         <h3 class="mb0">${E(t("emgTitle"))}</h3>
-        <p class="small mb0 mt">${E(t("emgText"))}</p>
+        <p class="small mb0 mt">${E(getEmergencyActText(getProfileMonthOrNull()))}</p>
       </div>
       <div class="row between mt">
         <button class="btn btn-ghost btn-sm" data-action="go-consent">← ${S.lang === "hi" ? "पीछे" : "Back"}</button>
@@ -602,9 +641,13 @@
     const summary = recs.length
       ? recs.map((r) => `• ${isHi ? r.hindi_summary : (r.english_summary || r.hindi_summary)} (${r.id})`).join("\n")
       : (isHi ? "नियमित पौष्टिक, ताज़ा और सुपाच्य आहार लें तथा पर्याप्त विश्राम करें।" : "Follow regular wholesome, fresh diet and adequate rest.");
-    const warn108 = isHi
-      ? "🚨 आपातकालीन चेतावनी: रक्तस्राव, पानी छूटना, तेज़ सिरदर्द, दौरे या शिशु की हलचल कम होने पर तुरंत 108 पर कॉल करें।"
-      : "🚨 Emergency Warning: Call 108 immediately for bleeding, fluid leak, severe headache, seizures, or reduced fetal movement.";
+    const warn108 = Number(m) >= 4
+      ? (isHi
+        ? "🚨 आपातकालीन चेतावनी: रक्तस्राव, पानी छूटना, तेज़ सिरदर्द, दौरे या शिशु की हलचल कम होने पर तुरंत 108 पर कॉल करें।"
+        : "🚨 Emergency Warning: Call 108 immediately for bleeding, fluid leak, severe headache, seizures, or reduced fetal movement.")
+      : (isHi
+        ? "🚨 आपातकालीन चेतावनी: रक्तस्राव, पानी छूटना, तेज़ सिरदर्द, दौरे या तेज़ पेट दर्द होने पर तुरंत 108 पर कॉल करें।"
+        : "🚨 Emergency Warning: Call 108 immediately for bleeding, fluid leak, severe headache, seizures, or severe abdominal pain.");
 
     return isHi
       ? `🪷 आयुर्गर्भ साप्ताहिक मार्गदर्शन (माह ${m}${p.weeks != null ? `, ${p.weeks} सप्ताह` : ""})\n\n${summary}\n\n${warn108}`
@@ -926,7 +969,7 @@
     <div class="emergency-108-strip" role="alert">
       <div>
         <b style="color:var(--crimson-d);">🚨 ${E(t("emgStripTitle"))}</b>
-        <p class="small mb0" style="color:var(--crimson);">${E(t("emgStripDesc"))}</p>
+        <p class="small mb0" style="color:var(--crimson);">${E(getEmergencyStripText(getProfileMonthOrNull()))}</p>
       </div>
       <a href="tel:108" class="btn btn-primary btn-sm">${E(t("call108"))}</a>
     </div>`;
@@ -1734,6 +1777,9 @@
 
   function secHighRisk() {
     const isHi = S.lang === "hi";
+    const profM = getProfileMonthOrNull();
+    const allowFetalMovement = profM != null && profM >= 4;
+    const visibleHighRisk = HIGH_RISK_LIST.filter((item) => item.id !== "fetal_movement" || allowFetalMovement);
     const rf = evaluateRedFlags({ selectedIds: S.highRiskSelected });
     const hrModern = DB.getHighriskModern ? DB.getHighriskModern() : null;
     const dangerSigns = (hrModern && hrModern.danger_signs) || [];
@@ -1756,7 +1802,7 @@
         <h3>⚠️ ${isHi ? "नियम-आधारित आपातकालीन लक्षण जाँच" : "Rule-Based Emergency Symptom Check"}</h3>
         <p class="small muted">${isHi ? "यदि इनमें से कोई भी लक्षण दिखाई दे, तो उस पर टिक करें — AI उत्तर रोक दिया जाएगा और तुरंत अस्पताल/108 सलाह दिखेगी:" : "Tick any symptom if present — AI guidance will be blocked and immediate 108 referral will appear:"}</p>
         <div class="rf-grid">
-          ${HIGH_RISK_LIST.map((item) => {
+          ${visibleHighRisk.map((item) => {
             const active = S.highRiskSelected.includes(item.id);
             return `
             <label class="rf-item ${active ? "active" : ""}">
