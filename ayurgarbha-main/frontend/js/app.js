@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const DB = window.DB;
-  const ASSET_VER = "20261130po";
+  const ASSET_VER = "20261130pp";
   const AI_ASK_ENDPOINT = ""; // Set to "/api/ask" or AyurParam endpoint when connected; empty = local Samhita search only
   const assetUrl = (p) => `${p}${p.includes("?") ? "&" : "?"}v=${ASSET_VER}`;
   function formatAyurRefEn(raw) {
@@ -1546,6 +1546,11 @@
         const cDo = isHi ? sel.what_to_do : (sel.what_to_do_en || sel.what_to_do);
         const cWhenLbl = isHi ? (sel.when_to_see_label || "चिकित्सक से कब मिलें") : "When to consult a physician";
         const cWhen = isHi ? sel.when_to_see : (sel.when_to_see_en || sel.when_to_see);
+        const profM = getProfileMonthOrNull();
+        const allowWhen = Boolean(cWhen) && (!sel.when_to_see_min_month || (profM != null && profM >= Number(sel.when_to_see_min_month)));
+        const cEnLine = (sel.when_to_see_min_month && (profM == null || profM < Number(sel.when_to_see_min_month)))
+          ? String(sel.en || "").replace(/\s*Reduced or stopped baby movements need same-day medical advice\./i, "").trim()
+          : (sel.en || "");
         const cExtra = isHi ? sel.extra_helpline : (sel.extra_helpline_en || sel.extra_helpline);
         return `
         <div class="glass card mt" id="concernDetailCard" style="background:var(--glass2);">
@@ -1563,9 +1568,9 @@
           <div class="mt">
             <p class="mb0"><b>${isHi ? "क्या हो रहा है:" : "What is happening:"}</b> ${linkifyHelplines(cWhat)}</p>
             <p class="mt mb0"><b>${isHi ? "घर पर क्या करें:" : "What to do at home:"}</b> ${linkifyHelplines(cDo)}</p>
-            ${cWhen ? `<p class="mt mb0"><b>${E(cWhenLbl)}:</b> ${linkifyHelplines(cWhen)}</p>` : ""}
+            ${allowWhen ? `<p class="mt mb0"><b>${E(cWhenLbl)}:</b> ${linkifyHelplines(cWhen)}</p>` : ""}
             ${cExtra ? `<p class="mt mb0"><b>${isHi ? "बात करने के लिए:" : "To talk:"}</b> ${linkifyHelplines(cExtra)}</p>` : ""}
-            ${isHi && sel.en ? `<p class="small muted mt mb0"><i>EN:</i> ${linkifyHelplines(sel.en)}</p>` : ""}
+            ${isHi && cEnLine ? `<p class="small muted mt mb0"><i>EN:</i> ${linkifyHelplines(cEnLine)}</p>` : ""}
           </div>
 
           ${sel.show_telemanas ? `
