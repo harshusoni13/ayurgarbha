@@ -69,6 +69,14 @@
       name_en: "FAQ",
       tags: ["faq"],
       icon: "❓"
+    },
+    {
+      num: 9,
+      id: "mother_weight",
+      name_hi: "माँ का वज़न",
+      name_en: "Mother's Weight",
+      tags: ["mother_weight"],
+      icon: "⚖️"
     }
   ];
 

@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const DB = window.DB;
-  const ASSET_VER = "20261130pq";
+  const ASSET_VER = "20261130pr";
   const AI_ASK_ENDPOINT = ""; // Set to "/api/ask" or AyurParam endpoint when connected; empty = local Samhita search only
   const assetUrl = (p) => `${p}${p.includes("?") ? "&" : "?"}v=${ASSET_VER}`;
   function formatAyurRefEn(raw) {
@@ -257,6 +257,12 @@
     dosMonth: null,
     minorSym: "chhardi",
     fetusMonth: null,
+    fetusTab: "monthly", // monthly | growth
+    fetusGrowthKey: null, // "1".."9" | "term"
+    growthDistOpen: false,
+    weightInfoExpanded: false,
+    weightError: "",
+    weightConfirmDeleteId: null,
     faqMonth: "all",
     faqQuery: "",
     highRiskSelected: [],
@@ -890,7 +896,8 @@
     (t("sections") || []).forEach((s) => { descById[s.id] = s.desc; });
     const extraDesc = {
       invest_immun: isHi ? "प्रसवपूर्व जाँचें, सोनोग्राफी व टीकाकरण सारणी" : "Antenatal tests, ultrasound & immunisation schedule",
-      faq: isHi ? "गर्भावस्था के 140 सत्यापित प्रश्नोत्तर व संदर्भ" : "140 bilingual pregnancy FAQs & Samhita references"
+      faq: isHi ? "गर्भावस्था के 140 सत्यापित प्रश्नोत्तर व संदर्भ" : "140 bilingual pregnancy FAQs & Samhita references",
+      mother_weight: isHi ? "वज़न दर्ज करें, ग्राफ़ और तिमाही बढ़त की जानकारी" : "Log weight, view chart & trimester guidance"
     };
     const sections = secCfg
       .filter((sc) => sc.id !== "lakshana")
@@ -973,7 +980,7 @@
     const parts = String(raw)
       .split(/[;]/)
       .map((s) => s.trim())
-      .filter((s) => s && !/(?:DC\s*Dutta|डीसी\s*दत्ता|\bDutta\b)/i.test(s));
+      .filter((s) => s && !/(?:DC\s*Dutta|डीसी\s*दत्ता|\bDutta\b|\bHadlock\b|\bIOM\b|\bJohnson\b)/i.test(s));
     return parts.join("; ").replace(/^[&,\s]+|[&,\s]+$/g, "").trim();
   }
 
@@ -1852,6 +1859,116 @@
     `;
   }
 
+  function formatWeightRange(wr, isHi) {
+    if (!wr || wr.min == null || wr.max == null) return "";
+    if (wr.min >= 1000) {
+      const fmtKg = (g) => {
+        const v = g / 1000;
+        return Number.isInteger(v) ? v.toFixed(1) : (Math.round(v * 100) % 10 === 0 ? v.toFixed(1) : v.toFixed(2));
+      };
+      return `${fmtKg(wr.min)}–${fmtKg(wr.max)} kg`;
+    }
+    return `${wr.min}–${wr.max} ${isHi ? "ग्राम" : "g"}`;
+  }
+
+  function renderFetusGrowthTab(g, p) {
+    const isHi = S.lang === "hi";
+    if (!g) {
+      return `<div class="glass card"><p class="muted mb0">${isHi ? "वृद्धि डेटा लोड हो रहा है…" : "Loading growth data…"}</p></div>`;
+    }
+    const defKey = String(Math.max(1, Math.min(9, Number(p.month) || 1)));
+    const key = S.fetusGrowthKey || defKey;
+    const isTerm = key === "term";
+    const imgM = isTerm ? 9 : Math.max(1, Math.min(9, Number(key) || 1));
+    const cm = g.fetal_length_cm && g.fetal_length_cm.by_month ? g.fetal_length_cm.by_month[key] : null;
+    const pct = cm ? Math.min(100, Math.round((cm / 50) * 100)) : 0;
+    const wr = g.fetal_weight_range_g ? g.fetal_weight_range_g[key] : null;
+    const wrStr = formatWeightRange(wr, isHi);
+    const ms = !isTerm && g.milestones ? g.milestones[key] : null;
+    const notes = g.growth_notes || {};
+    const dist = g.weight_distribution || {};
+    const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "term"];
+    return `
+      <div class="glass card">
+        <div class="pillbar" role="group" aria-label="${isHi ? "माह या पूर्ण-अवधि चुनें" : "Select month or full term"}">
+          ${keys.map((k) => {
+            const lbl = k === "term" ? (isHi ? "पूर्ण-अवधि" : "Full Term") : (isHi ? `माह ${k}` : `M${k}`);
+            return `<button type="button" class="pill ${key === k ? "active" : ""}" data-action="fetus-growth-key" data-v="${k}">${lbl}</button>`;
+          }).join("")}
+        </div>
+
+        <div class="row mt" style="align-items:center;gap:16px;">
+          <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;">
+            <img class="month-fetus-img" src="${assetUrl(`assets/fetus/month-${imgM}.webp`)}" width="120" height="120" loading="eager" decoding="async" alt="${isHi ? (isTerm ? "पूर्ण-अवधि भ्रूण चित्र" : `माह ${imgM} भ्रूण चित्र`) : (isTerm ? "Full term fetal illustration" : `Month ${imgM} fetal illustration`)}" onerror="this.hidden=true;" />
+          </div>
+          <div style="flex:1;min-width:200px;">
+            <div class="row between">
+              <b>📏 ${isHi ? "अनुमानित लंबाई" : "Estimated Length"}</b>
+              <span class="chip chip-ok" id="growthLenVal">${isHi ? `लगभग ${cm} cm` : `Approx. ${cm} cm`}</span>
+            </div>
+            <div class="growth-len-track mt" role="progressbar" aria-valuenow="${cm || 0}" aria-valuemin="0" aria-valuemax="50">
+              <div class="growth-len-fill" style="width:${pct}%"></div>
+            </div>
+            <p class="small muted mt mb0">${E(isHi ? g.fetal_length_cm.rule_hi : g.fetal_length_cm.rule_en)}</p>
+          </div>
+        </div>
+
+        <div class="ok-card mt" id="growthWeightCard">
+          ${wr && wrStr ? `
+            <p class="mb0" id="growthWeightLine"><b>⚖️ ${isHi ? "अनुमानित वज़न सीमा:" : "Estimated Weight Range:"}</b> ${isTerm
+              ? (isHi ? `पूर्ण-अवधि पर आम तौर पर लगभग ${wrStr}` : `At full term, usually approx. ${wrStr}`)
+              : (isHi ? `इस माह के अंत तक (लगभग ${4 * Number(key)} सप्ताह) आम तौर पर लगभग ${wrStr}` : `By the end of this month (approx. ${4 * Number(key)} weeks), usually approx. ${wrStr}`)}</p>
+            <p class="small muted mt mb0">${E(isHi ? notes.e_hi : notes.e_en)}</p>
+          ` : `
+            <p class="mb0" id="growthWeightNullNote">${E(isHi ? notes.a_hi : notes.a_en)}</p>
+          `}
+        </div>
+
+        ${ms ? `
+          <div class="glass card mt mb0" id="growthMilestoneCard" style="background:var(--glass2);">
+            <h4 class="mb0">✨ ${isHi ? `इस माह की ख़ास बात (माह ${key})` : `This Month's Highlight (Month ${key})`}</h4>
+            <p class="mt mb0">${E(isHi ? ms.hi : ms.en)}</p>
+          </div>
+        ` : ""}
+      </div>
+
+      <div class="glass card mt">
+        <h3 class="mb0">📝 ${isHi ? "वृद्धि से जुड़ी ज़रूरी बातें" : "Key Growth Notes"}</h3>
+        <ul class="clean mt mb0" style="padding-left:18px;line-height:1.55;">
+          ${["a", "b", "c", "d"].map((k) => `<li style="margin:4px 0;">${E(isHi ? notes[`${k}_hi`] : notes[`${k}_en`])}</li>`).join("")}
+        </ul>
+      </div>
+
+      <div class="glass card mt">
+        <h3 class="mb0">🩺 ${isHi ? "कैसे पता चलता है" : "How Growth Is Estimated"}</h3>
+        <p class="mt mb0">${E(isHi ? g.how_known.hi : g.how_known.en)}</p>
+      </div>
+
+      <div class="glass card mt">
+        <div class="row between">
+          <h3 class="mb0">📊 ${E(isHi ? dist.title_hi : dist.title_en)}</h3>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-growth-dist">
+            ${S.growthDistOpen ? (isHi ? "बंद करें" : "Hide") : (isHi ? "खोलें →" : "Show →")}
+          </button>
+        </div>
+        ${S.growthDistOpen ? `
+          <div class="mt">
+            ${(dist.items || []).map((it) => {
+              const barPct = Math.min(100, Math.round((Number(it.kg) / 3.5) * 100));
+              return `
+              <div class="growth-dist-row">
+                <span>${E(isHi ? it.hi : it.en)}</span>
+                <div class="growth-dist-track"><div class="growth-dist-bar" style="width:${barPct}%"></div></div>
+                <span class="small muted" style="text-align:right;">${isHi ? `लगभग ${it.kg} kg` : `~${it.kg} kg`}</span>
+              </div>`;
+            }).join("")}
+            <p class="small muted mt mb0">${E(isHi ? dist.note_hi : dist.note_en)}</p>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
   function secFetus() {
     const isHi = S.lang === "hi";
     const p = DB.getSelfProfile() || {};
@@ -1859,9 +1976,15 @@
     const fm = DB.getFetalModern ? DB.getFetalModern(m) : null;
     const fmText = fm ? (isHi ? fm.text_hi : (fm.text_en || fm.text_hi)) : "";
     const fmSrc = sanitizeSourceText(fm && fm.source);
+    const activeTab = S.fetusTab === "growth" ? "growth" : "monthly";
     return `
     <div class="section-page">
       ${sectionHeader("fetus")}
+      <div class="tabs glass">
+        <button type="button" class="tab ${activeTab === "monthly" ? "active" : ""}" data-action="fetus-tab" data-v="monthly">📅 ${isHi ? "माह-दर-माह विकास" : "Month-by-Month"}</button>
+        <button type="button" class="tab ${activeTab === "growth" ? "active" : ""}" data-action="fetus-tab" data-v="growth">📏 ${isHi ? "शिशु की वृद्धि" : "Baby's Growth"}</button>
+      </div>
+      ${activeTab === "growth" ? renderFetusGrowthTab(DB.getGrowth ? DB.getGrowth() : null, p) : `
       <div class="glass card">
         ${S.fetus3dOpen ? `
           <div id="fetus3dContainer" class="fetus-3d-wrap">
@@ -1919,7 +2042,16 @@
           </div>
         ` : ""}
       </div>
+      `}
     </div>`;
+  }
+
+  function highlightUsgHtml(raw) {
+    const safe = E(raw || "");
+    return safe.replace(
+      /(\d+[–-]\d+\s*(?:सप्ताह|weeks)|NT-NB|TIFFA|Level-2 Anomaly Scan|Growth Scan|Dating\/Viability|Doppler)/gi,
+      '<span class="usg-week-chip">$1</span>'
+    );
   }
 
   function secInvestImmun() {
@@ -1953,19 +2085,21 @@
             <b>⚕️ ${E(isHi ? data.general_note_hi : data.general_note_en)}</b>
           </div>
         ` : ""}
-        ${(data.investigations || []).map((inv) => {
+        ${(data.investigations || []).map((inv, idx) => {
           const invSrc = sanitizeSourceText(inv.source);
           const extraLine = isHi ? inv.extra_hi : inv.extra_en;
           const noteLine = isHi ? inv.note_hi : inv.note_en;
+          const tri = idx <= 1 ? 1 : (idx <= 3 ? 2 : 3);
+          const triIcon = tri === 1 ? "🌱" : (tri === 2 ? "🌻" : "🪷");
           return `
-          <div class="glass card mt" style="background:var(--glass2);">
+          <div class="glass card mt inv-card-tri-${tri}" style="background:var(--glass2);">
             <div class="row between">
-              <h4 class="mb0">${E(isHi ? inv.period_hi : inv.period_en)}</h4>
+              <span class="inv-period-pill inv-period-pill-${tri}">${triIcon} ${E(isHi ? inv.period_hi : inv.period_en)}</span>
               ${invSrc ? `<span class="chip small">${E(invSrc)}</span>` : ""}
             </div>
             <p class="small mt mb0"><b>${isHi ? "नियमित जाँचें:" : "Routine Tests:"}</b> ${E(isHi ? inv.routine_hi : inv.routine_en)}</p>
-            <p class="small mt mb0"><b>${isHi ? "सोनोग्राफी (USG):" : "Ultrasound (USG):"}</b> ${E(isHi ? inv.usg_hi : inv.usg_en)}</p>
-            ${extraLine ? `<p class="small mt mb0">${E(extraLine)}</p>` : ""}
+            <p class="small mt mb0"><span class="usg-badge">🖥️ ${isHi ? "सोनोग्राफी (USG)" : "Ultrasound (USG)"}</span> ${highlightUsgHtml(isHi ? inv.usg_hi : inv.usg_en)}</p>
+            ${extraLine ? `<p class="small mt mb0">${highlightUsgHtml(extraLine)}</p>` : ""}
             ${noteLine ? `<p class="small muted mt mb0">⚕️ ${E(noteLine)}</p>` : ""}
           </div>`;
         }).join("")}
@@ -2094,6 +2228,218 @@
     </div>`;
   }
 
+  function evaluateWeightNotices(entries, ctx = {}) {
+    const m = ctx.month != null && !isNaN(Number(ctx.month)) ? Number(ctx.month) : null;
+    const weeks = ctx.weeks != null && !isNaN(Number(ctx.weeks)) ? Number(ctx.weeks) : null;
+    if (m == null || m < 4 || !Array.isArray(entries) || entries.length < 2) return [];
+    const sorted = entries.slice().sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+    const latest = sorted[sorted.length - 1];
+    const latestDate = parseDate(latest.date);
+    if (!latestDate) return [];
+
+    let prev = null;
+    for (let i = sorted.length - 2; i >= 0; i--) {
+      const d = parseDate(sorted[i].date);
+      if (!d) continue;
+      const days = Math.round((latestDate - d) / 86400000);
+      if (days >= 7) {
+        prev = { entry: sorted[i], days };
+        break;
+      }
+    }
+    if (!prev) return [];
+
+    const diff = Number(latest.kg) - Number(prev.entry.kg);
+    const ratePerWeek = diff / (prev.days / 7);
+    const notices = [];
+
+    if (m >= 7 && ratePerWeek > 0.5) {
+      notices.push({
+        type: "rapid_gain",
+        tone: "amber",
+        hi: "इस बार वज़न तेज़ी से बढ़ा दिखता है। अगली विज़िट पर यह तालिका डॉक्टर को दिखाइए। साथ में पैरों या चेहरे में सूजन, तेज़ सिरदर्द या धुँधला दिखे तो उसी दिन चिकित्सक से संपर्क करें।",
+        en: "Your weight appears to have risen quickly this time. Please show this table to your doctor at the next visit. If you also have swelling of the feet or face, a severe headache or blurred vision, contact your physician the same day."
+      });
+    }
+
+    const allowDropCheck = weeks != null ? weeks < 38 : m < 9;
+    if (m >= 4 && allowDropCheck && diff < 0) {
+      notices.push({
+        type: "weight_drop",
+        tone: "blue",
+        hi: "इस बार वज़न पिछली बार से कम दिखता है। अगली विज़िट पर यह तालिका डॉक्टर को बताइए।",
+        en: "Your weight appears lower than last time. Please tell your doctor about this table at the next visit."
+      });
+    }
+
+    return notices;
+  }
+
+  function renderWeightChartSVG(entries, isHi) {
+    if (!entries || entries.length < 2) {
+      return `<p class="small muted mt mb0">${isHi ? "रेखा-ग्राफ़ देखने के लिए कम से कम 2 प्रविष्टियाँ दर्ज करें।" : "Add at least 2 entries to view the line chart."}</p>`;
+    }
+    const W = 320, Hh = 150, padL = 36, padR = 14, padT = 16, padB = 26;
+    const plotW = W - padL - padR;
+    const plotH = Hh - padT - padB;
+    const weights = entries.map((e) => Number(e.kg));
+    const minW = Math.floor(Math.min(...weights) - 1);
+    const maxW = Math.ceil(Math.max(...weights) + 1);
+    const spanW = Math.max(1, maxW - minW);
+    const pts = entries.map((e, i) => {
+      const x = padL + (entries.length === 1 ? plotW / 2 : (i / (entries.length - 1)) * plotW);
+      const y = padT + ((maxW - Number(e.kg)) / spanW) * plotH;
+      return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), kg: Number(e.kg).toFixed(1), date: e.date };
+    });
+    const pathD = pts.map((pt, i) => `${i === 0 ? "M" : "L"}${pt.x},${pt.y}`).join(" ");
+    return `
+    <svg class="weight-svg-chart mt" viewBox="0 0 ${W} ${Hh}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${isHi ? "माँ के वज़न का रेखा-ग्राफ़" : "Mother's weight line chart"}">
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      <text x="4" y="${padT + 8}" font-size="10" fill="#64748b">${maxW}</text>
+      <text x="4" y="${padT + plotH}" font-size="10" fill="#64748b">${minW}</text>
+      <path d="${pathD}" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      ${pts.map((pt) => `<circle cx="${pt.x}" cy="${pt.y}" r="4" fill="#059669" stroke="#fff" stroke-width="1.5"/>`).join("")}
+      <text x="${pts[0].x}" y="${Hh - 6}" font-size="9.5" fill="#64748b">${E(String(pts[0].date).slice(5))}</text>
+      <text x="${pts[pts.length - 1].x - 24}" y="${Hh - 6}" font-size="9.5" fill="#64748b">${E(String(pts[pts.length - 1].date).slice(5))}</text>
+    </svg>`;
+  }
+
+  function secMotherWeight() {
+    const isHi = S.lang === "hi";
+    const g = DB.getGrowth ? DB.getGrowth() : null;
+    const mwText = g && g.maternal_weight ? (isHi ? g.maternal_weight.hi : g.maternal_weight.en) : "";
+    const mwShort = mwText ? mwText.split(/[।.]/).slice(0, 2).join(isHi ? "।" : ".") + (isHi ? "।" : ".") : "";
+    const log = DB.getWeightLog ? DB.getWeightLog() : { preWeight: null, entries: [] };
+    const entries = log.entries || [];
+    const latest = entries.length ? entries[entries.length - 1] : null;
+    const baseWeight = log.preWeight != null ? log.preWeight : (entries.length ? entries[0].kg : null);
+    const totalGain = latest && baseWeight != null ? (Number(latest.kg) - Number(baseWeight)) : null;
+    const totalLabel = log.preWeight != null
+      ? (isHi ? "गर्भ से पहले के वज़न से" : "from pre-pregnancy weight")
+      : (isHi ? "पहली प्रविष्टि से" : "from first entry");
+    const profM = getProfileMonthOrNull();
+    const p = DB.getSelfProfile() || {};
+    const profWeeks = p.weeks != null ? Number(p.weeks) : null;
+    const notices = evaluateWeightNotices(entries, { month: profM, weeks: profWeeks });
+    const scaleNote = isHi
+      ? "अलग तराज़ू या कपड़ों से 1 kg तक का फ़र्क़ आ सकता है; एक ही तराज़ू पर, उसी समय, उतने ही कपड़ों में तौलना बेहतर है।"
+      : "Different scales or clothing can vary by up to 1 kg; weighing on the same scale, at the same time of day, in similar clothing is best.";
+
+    let nextMonthHTML = "";
+    if (profM != null) {
+      if (profM >= 4 && latest) {
+        const a = (Number(latest.kg) + 1.5).toFixed(1);
+        const b = (Number(latest.kg) + 2.0).toFixed(1);
+        nextMonthHTML = `
+          <div class="ok-card mt" id="weightNextMonthCard">
+            <h4 class="mb0">📅 ${isHi ? "अगले माह तक आम तौर पर" : "Typically by Next Month"}</h4>
+            <p class="mt mb0">${isHi
+              ? `लगभग ${a} से ${b} kg के बीच (दूसरी-तीसरी तिमाही में लगभग 1.5–2 kg प्रति माह की बढ़त बताई जाती है)।`
+              : `Typically around ${a} to ${b} kg (about 1.5–2 kg per month gain is commonly described in the 2nd–3rd trimester).`}</p>
+          </div>`;
+      } else if (profM >= 1 && profM <= 3) {
+        nextMonthHTML = `
+          <div class="ok-card mt" id="weightNextMonthCard">
+            <h4 class="mb0">📅 ${isHi ? "पहली तिमाही की जानकारी" : "First Trimester Note"}</h4>
+            <p class="mt mb0">${isHi
+              ? "पहली तिमाही में आम तौर पर कुल लगभग 1 kg की बढ़त; मितली से वज़न घट भी सकता है।"
+              : "In the first trimester, total gain is typically around 1 kg; weight may also decrease due to nausea."}</p>
+          </div>`;
+      }
+    }
+
+    return `
+    <div class="section-page">
+      ${sectionHeader("mother_weight")}
+
+      ${mwText ? `
+        <div class="glass card">
+          <h3 class="mb0">📘 ${isHi ? "गर्भावस्था में वज़न बढ़ना" : "Weight Gain During Pregnancy"}</h3>
+          <p class="mt mb0">${E(S.weightInfoExpanded ? mwText : mwShort)}</p>
+          <button type="button" class="btn btn-ghost btn-sm mt" data-action="toggle-weight-info">
+            ${S.weightInfoExpanded ? (isHi ? "कम दिखाएँ" : "Show less") : (isHi ? "और पढ़ें →" : "Read more →")}
+          </button>
+        </div>
+      ` : ""}
+
+      <div class="glass card mt">
+        <h3 class="mb0">⚖️ ${isHi ? "वज़न दर्ज करें" : "Log Weight"}</h3>
+        <div class="grid g2 mt">
+          <div class="field">
+            <label for="w_kg">${isHi ? "वज़न (kg, 30–150) *" : "Weight (kg, 30–150) *"}</label>
+            <input type="number" id="w_kg" step="0.1" min="30" max="150" placeholder="${isHi ? "जैसे: 56.4" : "e.g. 56.4"}" />
+          </div>
+          <div class="field">
+            <label for="w_date">${isHi ? "तारीख़ *" : "Date *"}</label>
+            <input type="date" id="w_date" max="${todayStr()}" value="${todayStr()}" />
+          </div>
+        </div>
+        ${S.weightError ? `<p class="small mt mb0" id="weightErrorMsg" style="color:var(--crimson);">${E(S.weightError)}</p>` : ""}
+        <button type="button" class="btn btn-ok mt" id="weightSaveBtn" data-action="weight-save">${isHi ? "वज़न सहेजें" : "Save Weight"}</button>
+
+        <div class="field mt" style="border-top:1px dashed var(--line);padding-top:10px;">
+          <label for="w_pre">${isHi ? "गर्भ से पहले का वज़न (याद हो तो, वैकल्पिक)" : "Pre-pregnancy weight (if known, optional)"}</label>
+          <div class="row">
+            <input type="number" id="w_pre" step="0.1" min="30" max="150" style="max-width:160px;" value="${log.preWeight != null ? E(log.preWeight) : ""}" placeholder="${isHi ? "जैसे: 52.0" : "e.g. 52.0"}" />
+            <button type="button" class="btn btn-ghost btn-sm" data-action="weight-save-pre">${isHi ? "सहेजें" : "Save"}</button>
+          </div>
+        </div>
+      </div>
+
+      ${latest ? `
+        <div class="glass card mt" id="weightSummaryCard">
+          <div class="row between">
+            <h3 class="mb0">📈 ${isHi ? "वज़न का विवरण व ग्राफ़" : "Weight Trend & Table"}</h3>
+            ${totalGain != null ? `<span class="chip chip-ok" id="weightTotalGain">${isHi ? "कुल बदलाव:" : "Total change:"} ${totalGain >= 0 ? "+" : ""}${totalGain.toFixed(1)} kg (${E(totalLabel)})</span>` : ""}
+          </div>
+          ${renderWeightChartSVG(entries, isHi)}
+          ${nextMonthHTML}
+          ${notices.map((n) => `
+            <div class="weight-notice-box ${n.tone === "amber" ? "amber" : ""}" role="note">
+              <p class="mb0">${E(isHi ? n.hi : n.en)}</p>
+              <p class="small muted mt mb0">${E(scaleNote)}</p>
+            </div>
+          `).join("")}
+          <div class="mt" style="overflow-x:auto;">
+            <table class="t">
+              <thead>
+                <tr>
+                  <th>${isHi ? "तारीख़" : "Date"}</th>
+                  <th>${isHi ? "वज़न (kg)" : "Weight (kg)"}</th>
+                  <th>${isHi ? "पिछली बार से" : "Since Last"}</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${entries.map((en, idx) => {
+                  const prevKg = idx > 0 ? Number(entries[idx - 1].kg) : null;
+                  const chg = prevKg != null ? (Number(en.kg) - prevKg) : null;
+                  const chgTxt = chg != null ? `${chg >= 0 ? "+" : ""}${chg.toFixed(1)} kg` : "—";
+                  const confirming = S.weightConfirmDeleteId === en.id;
+                  return `
+                  <tr>
+                    <td>${E(fmtDate(en.date))}</td>
+                    <td><b>${Number(en.kg).toFixed(1)}</b></td>
+                    <td>${E(chgTxt)}</td>
+                    <td style="text-align:right;white-space:nowrap;">
+                      ${confirming ? `
+                        <button type="button" class="btn btn-danger btn-xs" data-action="weight-confirm-del" data-v="${E(en.id)}">${isHi ? "पक्का हटाएँ" : "Confirm"}</button>
+                        <button type="button" class="btn btn-ghost btn-xs" data-action="weight-cancel-del">${isHi ? "रद्द करें" : "Cancel"}</button>
+                      ` : `
+                        <button type="button" class="btn btn-ghost btn-xs" data-action="weight-ask-del" data-v="${E(en.id)}">${isHi ? "हटाएँ" : "Delete"}</button>
+                      `}
+                    </td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ` : `<div class="glass card mt"><p class="muted mb0">${isHi ? "अभी कोई वज़न प्रविष्टि नहीं है।" : "No weight entries recorded yet."}</p>${nextMonthHTML}</div>`}
+    </div>`;
+  }
+
   function viewSection(secId) {
     switch (secId) {
       case "lakshana": return secLakshana();
@@ -2104,6 +2450,7 @@
       case "fetus": return secFetus();
       case "invest_immun": return secInvestImmun();
       case "faq": return secFaq();
+      case "mother_weight": return secMotherWeight();
       default: return viewHome();
     }
   }
@@ -2245,7 +2592,7 @@
       disposeLotusBreathing();
     }
 
-    if (S.screen === "section" && S.activeSection === "fetus" && S.fetus3dOpen) {
+    if (S.screen === "section" && S.activeSection === "fetus" && S.fetusTab !== "growth" && S.fetus3dOpen) {
       mountFetus3D();
     } else {
       disposeFetus3D();
@@ -2721,6 +3068,79 @@
       S.fetus3dError = false;
       S.fetus3dOpen = !S.fetus3dOpen;
       if (!S.fetus3dOpen) disposeFetus3D();
+      render();
+    },
+    "fetus-tab"(el) {
+      S.fetusTab = el.dataset.v === "growth" ? "growth" : "monthly";
+      if (S.fetusTab === "growth") disposeFetus3D();
+      render();
+    },
+    "fetus-growth-key"(el) {
+      S.fetusGrowthKey = el.dataset.v || "1";
+      render();
+    },
+    "toggle-growth-dist"() {
+      S.growthDistOpen = !S.growthDistOpen;
+      render();
+    },
+    "toggle-weight-info"() {
+      S.weightInfoExpanded = !S.weightInfoExpanded;
+      render();
+    },
+    "weight-save"() {
+      const isHi = S.lang === "hi";
+      const rawKg = val("w_kg");
+      const dateStr = val("w_date") || todayStr();
+      const kgNum = Number(rawKg);
+      if (!rawKg || isNaN(kgNum) || kgNum < 30 || kgNum > 150) {
+        S.weightError = isHi ? "कृपया 30 से 150 kg के बीच मान्य वज़न लिखें।" : "Please enter a valid weight between 30 and 150 kg.";
+        render();
+        return;
+      }
+      S.weightError = "";
+      const rounded = Math.round(kgNum * 10) / 10;
+      const log = DB.getWeightLog();
+      const entries = (log.entries || []).slice();
+      entries.push({ id: "w_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date: dateStr, kg: rounded });
+      DB.saveWeightLog({ preWeight: log.preWeight, entries });
+      render();
+      toast(isHi ? "वज़न सहेजा गया।" : "Weight saved.");
+    },
+    "weight-save-pre"() {
+      const isHi = S.lang === "hi";
+      const rawPre = val("w_pre");
+      const log = DB.getWeightLog();
+      if (!rawPre) {
+        DB.saveWeightLog({ preWeight: null, entries: log.entries });
+        S.weightError = "";
+        render();
+        return;
+      }
+      const preNum = Number(rawPre);
+      if (isNaN(preNum) || preNum < 30 || preNum > 150) {
+        S.weightError = isHi ? "कृपया गर्भ से पहले का मान्य वज़न (30–150 kg) लिखें।" : "Please enter a valid pre-pregnancy weight (30–150 kg).";
+        render();
+        return;
+      }
+      S.weightError = "";
+      DB.saveWeightLog({ preWeight: Math.round(preNum * 10) / 10, entries: log.entries });
+      render();
+      toast(isHi ? "गर्भ से पहले का वज़न सहेजा गया।" : "Pre-pregnancy weight saved.");
+    },
+    "weight-ask-del"(el) {
+      S.weightConfirmDeleteId = el.dataset.v || null;
+      render();
+    },
+    "weight-confirm-del"(el) {
+      const id = el.dataset.v;
+      const log = DB.getWeightLog();
+      const entries = (log.entries || []).filter((e) => e.id !== id);
+      DB.saveWeightLog({ preWeight: log.preWeight, entries });
+      S.weightConfirmDeleteId = null;
+      render();
+    },
+    "weight-cancel-del"() {
+      S.weightConfirmDeleteId = null;
       render();
     },
     "set-mother-mode"(el) {
@@ -3203,6 +3623,10 @@
       if (!confirm(isHi ? "क्या आप वाकई अपना समस्त डेटा मिटाना चाहते हैं?" : "Delete all stored data from this device?")) return;
       DB.deleteMyData();
       S.consentChecked = false;
+      S.weightError = "";
+      S.weightConfirmDeleteId = null;
+      S.fetusTab = "monthly";
+      S.fetusGrowthKey = null;
       S.screen = "consent";
       render();
       toast(isHi ? "समस्त डेटा मिटा दिया गया।" : "All local data deleted.");
@@ -3335,13 +3759,14 @@
       DB.loadFaq ? DB.loadFaq() : Promise.resolve(),
       DB.loadInvestImmun ? DB.loadInvestImmun() : Promise.resolve(),
       DB.loadHighriskModern ? DB.loadHighriskModern() : Promise.resolve(),
-      DB.loadFetalModern ? DB.loadFetalModern() : Promise.resolve()
+      DB.loadFetalModern ? DB.loadFetalModern() : Promise.resolve(),
+      DB.loadGrowth ? DB.loadGrowth() : Promise.resolve()
     ]).then(() => {
       if (window.RAG && window.RAG.setRecords) {
         window.RAG.setRecords(DB.getVerifiedRecords());
       }
       if (S.screen === "section" || S.screen === "ask" || S.screen === "home") render();
     });
-    window.AyurGarbha = { S, render, evaluateRedFlags };
+    window.AyurGarbha = { S, render, evaluateRedFlags, evaluateWeightNotices };
   })();
 })();

@@ -6,4 +6,4 @@
 * **Three.js (`frontend/vendor/three.module.js`):** MIT License, © three.js authors (see `frontend/vendor/LICENSE`)
 * **ॐ ऑडियो (`frontend/assets/audio/om-chant.mp3`):** kalsstockmedia (Pixabay, ID 229614), डाउनलोड तारीख़ 28/11/2026
 * **शास्त्रीय संहिता स्रोत:** चरक संहिता एवं सुश्रुत संहिता (NIIMH e-Samhita)
-* **आधुनिक प्रसूति एवं जन-स्वास्थ्य संदर्भ:** DC Dutta's Textbook of Obstetrics; WHO ANC Guidelines; MoHFW / NHM (PMSMA)
+* **आधुनिक प्रसूति एवं जन-स्वास्थ्य संदर्भ:** DC Dutta's Textbook of Obstetrics (fetal growth; estimation of fetal weight; weight gain; fetal physiology); Hadlock et al. 1991 (Radiology, ultrasound fetal weight tables cited in DC Dutta); WHO ANC Guidelines; MoHFW / NHM (PMSMA)

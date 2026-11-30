@@ -1649,3 +1649,103 @@ input, select, textarea {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* =====================================================================
+ * P-R — Fetal Growth, Section 7 Trimester Highlights, Mother's Weight
+ * ===================================================================== */
+.growth-len-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 99px;
+  background: rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.growth-len-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #10b981, #f59e0b);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.growth-dist-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 56px;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.82rem;
+  margin-top: 6px;
+}
+.growth-dist-track {
+  height: 10px;
+  border-radius: 99px;
+  background: rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+.growth-dist-bar {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #0ea5e9, #10b981);
+}
+@media (prefers-reduced-motion: reduce) {
+  .growth-len-fill {
+    transition: none !important;
+  }
+}
+
+.inv-card-tri-1 { border-left: 4px solid #059669; }
+.inv-card-tri-2 { border-left: 4px solid #d97706; }
+.inv-card-tri-3 { border-left: 4px solid #6366f1; }
+.inv-period-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.inv-period-pill-1 { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.inv-period-pill-2 { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.inv-period-pill-3 { background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; }
+.usg-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #e0f2fe;
+  color: #075985;
+  border: 1px solid #7dd3fc;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.usg-week-chip {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #fde047;
+  font-weight: 700;
+}
+
+.sec-hdr-9 { background: linear-gradient(135deg, rgba(236, 253, 245, 0.92), rgba(255, 255, 255, 0.88)); }
+.weight-notice-box {
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+  border-left: 4px solid #2563eb;
+  color: #1e3a8a;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-top: 10px;
+}
+.weight-notice-box.amber {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  border-left-color: #d97706;
+  color: #78350f;
+}
+.weight-svg-chart {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}

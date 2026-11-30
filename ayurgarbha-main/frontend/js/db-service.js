@@ -6,6 +6,7 @@
   "use strict";
 
   const NS = "ayurgarbha:v1:";
+  const WEIGHT_LOG_KEY = "ayur_weight_log";
   const K = {
     selfProfile: NS + "selfProfile",
     consent: NS + "consent",
@@ -95,6 +96,7 @@
             if (k && k.indexOf(NS) === 0) keys.push(k);
           }
           keys.forEach((k) => s.removeItem(k));
+          s.removeItem(WEIGHT_LOG_KEY);
         }
       } catch (e) {
         console.warn("Delete data notice:", e);
@@ -266,6 +268,53 @@
         return this._concerns.sources_en;
       }
       return this._concerns.sources || [];
+    },
+
+    /* ---------- Growth & Maternal Weight Data ---------- */
+    _growth: null,
+    _growthLoaded: false,
+    setGrowth(data) {
+      this._growth = data && typeof data === "object" ? data : null;
+      this._growthLoaded = true;
+    },
+    async loadGrowth() {
+      if (this._growthLoaded && this._growth) return this._growth;
+      const urls = ["data/growth.json", "../data/growth.json"];
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            const data = await res.json();
+            this.setGrowth(data);
+            emit();
+            return this._growth;
+          }
+        } catch (e) { /* try next */ }
+      }
+      return this._growth;
+    },
+    getGrowth() {
+      return this._growth;
+    },
+    getWeightLog() {
+      const def = { preWeight: null, entries: [] };
+      const raw = read(WEIGHT_LOG_KEY, def);
+      if (!raw || typeof raw !== "object") return def;
+      const entries = Array.isArray(raw.entries) ? raw.entries.slice() : [];
+      entries.sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+      return {
+        preWeight: raw.preWeight != null && !isNaN(Number(raw.preWeight)) ? Number(raw.preWeight) : null,
+        entries
+      };
+    },
+    saveWeightLog(logObj) {
+      const safe = {
+        preWeight: logObj && logObj.preWeight != null && !isNaN(Number(logObj.preWeight)) ? Number(logObj.preWeight) : null,
+        entries: Array.isArray(logObj && logObj.entries) ? logObj.entries.slice().sort((a, b) => String(a.date || "").localeCompare(String(b.date || ""))) : []
+      };
+      write(WEIGHT_LOG_KEY, safe);
+      emit();
+      return safe;
     },
 
     /* ---------- FAQ Loader (only show_in_app !== false) ---------- */
