@@ -6,8 +6,7 @@
 (function () {
   "use strict";
   const DB = window.DB;
-  const ASSET_VER = "20261130pr";
-  const AI_ASK_ENDPOINT = ""; // Set to "/api/ask" or AyurParam endpoint when connected; empty = local Samhita search only
+  const ASSET_VER = "20261203pt";
   const assetUrl = (p) => `${p}${p.includes("?") ? "&" : "?"}v=${ASSET_VER}`;
   function formatAyurRefEn(raw) {
     if (!raw) return "";
@@ -130,7 +129,7 @@
       consentTitle: "सहमति एवं गोपनीयता सूचना (Consent)",
       consentPoints: [
         "आपका सारा व्यक्तिगत डेटा (नाम, आयु, LMP, माह) केवल इसी फ़ोन के ब्राउज़र (localStorage) में सुरक्षित रहेगा।",
-        "जब आप कोई प्रश्न पूछेंगी, तो केवल पूछे गए सवाल का पाठ सर्वर पर जाएगा (नाम, आयु या LMP कभी नहीं जाएँगे)।",
+        "यदि AI उत्तर चालू है, तो सिर्फ़ आपका प्रश्न-पाठ उस सर्वर को जाता है; नाम, उम्र, LMP कभी नहीं।",
         "यह ऐप केवल जानकारी, शैक्षिक एवं स्वास्थ्य संवर्धन हेतु मार्गदर्शन है — यह चिकित्सा सलाह या निदान नहीं है।"
       ],
       consentAgree: "सहमत हूँ — मैंने उपरोक्त सभी बिंदु पढ़ और समझ लिए हैं।",
@@ -174,6 +173,7 @@
       emgStripTitle: "आपातकाल में तुरंत 108 पर कॉल करें",
       emgStripDesc: "रक्तस्राव, पानी छूटना, तेज़ सिरदर्द, दौरे या शिशु की हलचल कम होने पर तुरंत अस्पताल जाएँ।",
       call108: "📞 108 कॉल करें",
+      weightSameScaleNote: "हमेशा एक ही तराजू/मशीन पर वजन नापें, तभी तुलना सही रहेगी।",
       sections: [
         { id: "lakshana", num: "सेक्शन 1", ic: "🌸", title: "सद्योगृहीत गर्भ के लक्षण", desc: "गर्भधारण के प्रारंभिक लक्षण एवं विपरीत लक्षण चेतावनी" },
         { id: "dos_donts", num: "सेक्शन 2", ic: "🥗", title: "Do's & Don'ts", desc: "आहार, विहार और मासानुमासिक परिचर्या" },
@@ -192,7 +192,7 @@
       consentTitle: "Consent & Privacy Notice",
       consentPoints: [
         "All your personal data (name, age, LMP, month) stays strictly on this phone in localStorage.",
-        "When you ask a question, only the question text goes to the server (never your name, age, or LMP).",
+        "If AI answers are on, only your question text is sent to that server; never name, age or LMP.",
         "This app provides guidance for information, educational and health-promotion purposes only — it is not medical advice or diagnosis."
       ],
       consentAgree: "I Agree — I have read and understood the above points.",
@@ -236,6 +236,7 @@
       emgStripTitle: "Call 108 Immediately in Emergency",
       emgStripDesc: "Seek urgent hospital care for bleeding, fluid leak, severe headache, seizures, or reduced fetal movement.",
       call108: "📞 Call 108",
+      weightSameScaleNote: "Always weigh yourself on the same scale, so changes can be compared.",
       sections: [
         { id: "lakshana", num: "Section 1", ic: "🌸", title: "Early Signs of Conception", desc: "Sadyogrihita Garbha Lakshana & warning signs" },
         { id: "dos_donts", num: "Section 2", ic: "🥗", title: "Do's & Don'ts", desc: "Ahara, Vihara & Month-wise Masanumasika regimen" },
@@ -1886,7 +1887,6 @@
     const wrStr = formatWeightRange(wr, isHi);
     const ms = !isTerm && g.milestones ? g.milestones[key] : null;
     const notes = g.growth_notes || {};
-    const dist = g.weight_distribution || {};
     const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "term"];
     return `
       <div class="glass card">
@@ -1942,29 +1942,6 @@
       <div class="glass card mt">
         <h3 class="mb0">🩺 ${isHi ? "कैसे पता चलता है" : "How Growth Is Estimated"}</h3>
         <p class="mt mb0">${E(isHi ? g.how_known.hi : g.how_known.en)}</p>
-      </div>
-
-      <div class="glass card mt">
-        <div class="row between">
-          <h3 class="mb0">📊 ${E(isHi ? dist.title_hi : dist.title_en)}</h3>
-          <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-growth-dist">
-            ${S.growthDistOpen ? (isHi ? "बंद करें" : "Hide") : (isHi ? "खोलें →" : "Show →")}
-          </button>
-        </div>
-        ${S.growthDistOpen ? `
-          <div class="mt">
-            ${(dist.items || []).map((it) => {
-              const barPct = Math.min(100, Math.round((Number(it.kg) / 3.5) * 100));
-              return `
-              <div class="growth-dist-row">
-                <span>${E(isHi ? it.hi : it.en)}</span>
-                <div class="growth-dist-track"><div class="growth-dist-bar" style="width:${barPct}%"></div></div>
-                <span class="small muted" style="text-align:right;">${isHi ? `लगभग ${it.kg} kg` : `~${it.kg} kg`}</span>
-              </div>`;
-            }).join("")}
-            <p class="small muted mt mb0">${E(isHi ? dist.note_hi : dist.note_en)}</p>
-          </div>
-        ` : ""}
       </div>
     `;
   }
@@ -2365,6 +2342,7 @@
 
       <div class="glass card mt">
         <h3 class="mb0">⚖️ ${isHi ? "वज़न दर्ज करें" : "Log Weight"}</h3>
+        <p class="small muted mt mb0" id="weightSameScaleNote">${E(t("weightSameScaleNote"))}</p>
         <div class="grid g2 mt">
           <div class="field">
             <label for="w_kg">${isHi ? "वज़न (kg, 30–150) *" : "Weight (kg, 30–150) *"}</label>
@@ -2437,6 +2415,33 @@
           </div>
         </div>
       ` : `<div class="glass card mt"><p class="muted mb0">${isHi ? "अभी कोई वज़न प्रविष्टि नहीं है।" : "No weight entries recorded yet."}</p>${nextMonthHTML}</div>`}
+
+      ${g && g.weight_distribution ? (() => {
+        const dist = g.weight_distribution;
+        return `
+        <div class="glass card mt" id="weightDistCard">
+          <div class="row between">
+            <h3 class="mb0">📊 ${E(isHi ? dist.title_hi : dist.title_en)}</h3>
+            <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-growth-dist">
+              ${S.growthDistOpen ? (isHi ? "बंद करें" : "Hide") : (isHi ? "खोलें →" : "Show →")}
+            </button>
+          </div>
+          ${S.growthDistOpen ? `
+            <div class="mt">
+              ${(dist.items || []).map((it) => {
+                const barPct = Math.min(100, Math.round((Number(it.kg) / 3.5) * 100));
+                return `
+                <div class="growth-dist-row">
+                  <span>${E(isHi ? it.hi : it.en)}</span>
+                  <div class="growth-dist-track"><div class="growth-dist-bar" style="width:${barPct}%"></div></div>
+                  <span class="small muted" style="text-align:right;">${isHi ? `लगभग ${it.kg} kg` : `~${it.kg} kg`}</span>
+                </div>`;
+              }).join("")}
+              <p class="small muted mt mb0">${E(isHi ? dist.note_hi : dist.note_en)}</p>
+            </div>
+          ` : ""}
+        </div>`;
+      })() : ""}
     </div>`;
   }
 
@@ -2485,7 +2490,7 @@
             <path d="M30,46 C22,34 24,18 30,10 C36,18 38,34 30,46 Z" fill="#e11d48"/>
             <circle cx="30" cy="34" r="4" fill="#fbbf24"/>
           </svg>
-          <b>${isHi ? "सोच रहा है…" : "Thinking…"}</b>
+          <b>${isHi ? "उत्तर बन रहा है…" : "Preparing answer…"}</b>
         </div>
       </div>`;
     } else if (res) {
@@ -2498,10 +2503,13 @@
           <p class="small muted mt mb0">${isHi ? "केवल सत्यापित आयुर्वेद (चरक व सुश्रुत संहिता, Tier A) पाठ से उत्तर दिया जाता है।" : "Answers are grounded strictly in verified Ayurveda (Charaka & Sushruta, Tier A) texts."}</p>
         </div>`;
       } else {
+        const isAi = res.source === "ai";
         const srcLabel =
-          res.source === "ayurparam"
-            ? (isHi ? "AyurParam द्वारा सरलीकृत" : "Simplified by AyurParam")
-            : (isHi ? "सीधे संहिता-अंश से" : "Directly from Samhita excerpt");
+          isAi
+            ? (isHi ? "AI द्वारा बना" : "AI-generated")
+            : res.source === "ayurparam"
+              ? (isHi ? "AyurParam द्वारा सरलीकृत" : "Simplified by AyurParam")
+              : (isHi ? "सीधे संहिता-अंश से" : "Directly from Samhita excerpt");
         outHTML = `
         <div class="glass answer mt">
           <div class="row between">
@@ -2509,6 +2517,7 @@
             ${res.filters && res.filters.month ? `<span class="chip small">${isHi ? `माह ${res.filters.month}` : `Month ${res.filters.month}`}</span>` : ""}
           </div>
           <p class="mt" style="font-size:1rem;line-height:1.6;">${E(res.direct_answer)}</p>
+          ${isAi ? `<p class="small muted mb0" id="aiGeneratedLabel">${isHi ? "AI द्वारा बना" : "AI-generated"}</p>` : ""}
           <p class="small muted mb0">${E(srcLabel)} · ⚕️ ${isHi ? "किसी भी औषधि या आहार परिवर्तन से पहले चिकित्सक से पूछें।" : "Consult a qualified physician before starting any remedy or dietary change."}</p>
           <h4 class="mt">${isHi ? "सत्यापित संहिता संदर्भ (DB से ID द्वारा)" : "Verified Samhita Citations (from DB by ID)"}</h4>
           ${renderRecordList(res.records || [])}
@@ -3697,35 +3706,15 @@
 
     const p = DB.getSelfProfile() || {};
     let res = null;
-    if (AI_ASK_ENDPOINT) {
-      try {
-        const resp = await fetch(AI_ASK_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            question: cleanQ,
-            month: p.month || null,
-            lang: S.lang
-          })
-        });
-        if (resp.ok) {
-          const data = await resp.json();
-          res = {
-            red_flag_blocked: Boolean(data.red_flag_blocked),
-            red_flag_eval: data.red_flag_blocked ? evaluateRedFlags({ text: cleanQ }) : null,
-            out_of_corpus: Boolean(data.out_of_corpus),
-            direct_answer: data.answer || "",
-            records: Array.isArray(data.records) ? data.records : [],
-            filters: data.filters || {},
-            source: data.source || "fallback"
-          };
-        }
-      } catch (e) {
-        /* fallback to client-side BM25 if AI endpoint is unavailable */
-      }
-    }
-
-    if (!res) {
+    if (window.AyurGarbhaAI && window.AyurGarbhaAI.askWithAiFallback) {
+      res = await window.AyurGarbhaAI.askWithAiFallback(cleanQ, {
+        month: p.month || null,
+        lang: S.lang,
+        evaluateRedFlags,
+        rag: window.RAG,
+        db: DB
+      });
+    } else {
       if (window.RAG && window.RAG.setRecords) {
         window.RAG.setRecords(DB.getVerifiedRecords());
       }
@@ -3760,7 +3749,8 @@
       DB.loadInvestImmun ? DB.loadInvestImmun() : Promise.resolve(),
       DB.loadHighriskModern ? DB.loadHighriskModern() : Promise.resolve(),
       DB.loadFetalModern ? DB.loadFetalModern() : Promise.resolve(),
-      DB.loadGrowth ? DB.loadGrowth() : Promise.resolve()
+      DB.loadGrowth ? DB.loadGrowth() : Promise.resolve(),
+      window.AyurGarbhaAI && window.AyurGarbhaAI.resolveAiBase ? window.AyurGarbhaAI.resolveAiBase() : Promise.resolve()
     ]).then(() => {
       if (window.RAG && window.RAG.setRecords) {
         window.RAG.setRecords(DB.getVerifiedRecords());

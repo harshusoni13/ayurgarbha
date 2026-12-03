@@ -1,0 +1,173 @@
+/* =====================================================================
+ * AyurGarbha — ai-link.js
+ * Resolves ai-config.json once at startup, validates allowed AI base URLs,
+ * and sends { question, context } with silent fallback to local RAG.
+ * ===================================================================== */
+(function () {
+  "use strict";
+
+  const AI_ALLOWED_SUFFIXES = [".ngrok-free.dev", ".ngrok-free.app"];
+  const AI_TIMEOUT_MS = 25000;
+  const AI_MAX_CONTEXT_CHARS = 6000;
+  const AI_MIN_ANSWER_CHARS = 20;
+
+  let resolvedBase = null;
+  let resolvePromise = null;
+
+  function validateAiBase(raw) {
+    if (typeof raw !== "string") return "";
+    const trimmed = raw.trim().replace(/\/+$/, "");
+    if (!trimmed) return "";
+    let u;
+    try {
+      u = new URL(trimmed);
+    } catch (e) {
+      return "";
+    }
+    const host = (u.hostname || "").toLowerCase();
+    const isLocal = host === "localhost" || host === "127.0.0.1";
+    if (isLocal) {
+      if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+    } else {
+      if (u.protocol !== "https:") return "";
+      const allowed = AI_ALLOWED_SUFFIXES.some(
+        (sfx) => host.endsWith(sfx) && host.length > sfx.length
+      );
+      if (!allowed) return "";
+    }
+    const path = u.pathname === "/" ? "" : u.pathname.replace(/\/+$/, "");
+    return `${u.origin}${path}`;
+  }
+
+  async function resolveAiBase(fetchFn) {
+    if (resolvedBase !== null) return resolvedBase;
+    if (resolvePromise) return resolvePromise;
+    const doFetch = fetchFn || (typeof fetch === "function" ? fetch : null);
+    if (!doFetch) {
+      resolvedBase = "";
+      return resolvedBase;
+    }
+    resolvePromise = (async () => {
+      try {
+        const resp = await doFetch("ai-config.json", { cache: "no-store" });
+        if (!resp || !resp.ok) {
+          resolvedBase = "";
+          return resolvedBase;
+        }
+        const cfg = await resp.json();
+        resolvedBase = validateAiBase(cfg && cfg.base);
+      } catch (e) {
+        resolvedBase = "";
+      }
+      return resolvedBase;
+    })();
+    return resolvePromise;
+  }
+
+  function resetAiBaseCache() {
+    resolvedBase = null;
+    resolvePromise = null;
+  }
+
+  function buildAiContext(records) {
+    const list = Array.isArray(records) ? records.slice(0, 3) : [];
+    const parts = list.map((r) => {
+      const lines = [];
+      if (r.id) lines.push(`[${r.id}]`);
+      if (r.ref_hi || r.ref_en) lines.push([r.ref_hi, r.ref_en].filter(Boolean).join(" / "));
+      if (r.sanskrit && r.display_mode !== "summary_only") lines.push(r.sanskrit);
+      if (r.hindi_summary) lines.push(r.hindi_summary);
+      if (r.english_summary) lines.push(r.english_summary);
+      return lines.join("\n");
+    }).filter(Boolean);
+    return parts.join("\n\n---\n\n").slice(0, AI_MAX_CONTEXT_CHARS);
+  }
+
+  async function askWithAiFallback(question, opts) {
+    const o = opts || {};
+    const rag = o.rag || (typeof window !== "undefined" ? window.RAG : null);
+    const db = o.db || (typeof window !== "undefined" ? window.DB : null);
+    const fetchFn = o.fetchFn || (typeof fetch === "function" ? fetch : null);
+
+    if (rag && rag.setRecords && db && db.getVerifiedRecords) {
+      rag.setRecords(db.getVerifiedRecords());
+    }
+    const localRes = rag && rag.ask
+      ? await rag.ask(question, {
+          month: o.month || null,
+          lang: o.lang || "hi",
+          evaluateRedFlags: o.evaluateRedFlags
+        })
+      : { red_flag_blocked: false, out_of_corpus: true, direct_answer: "", records: [], source: "fallback" };
+
+    if (localRes && localRes.source !== "ayurparam") {
+      localRes.source = "fallback";
+    }
+    if (!localRes || localRes.red_flag_blocked) {
+      return localRes;
+    }
+
+    const base = await resolveAiBase(fetchFn);
+    if (!base || !fetchFn) {
+      return localRes;
+    }
+
+    const verifiedFromDb = db && db.getRecords
+      ? db.getRecords().filter((r) => r && r.tier === "A" && r.text_verified === true)
+      : [];
+    const localIds = new Set((localRes.records || []).map((r) => r && r.id).filter(Boolean));
+    const topRecords = localIds.size && verifiedFromDb.length
+      ? (localRes.records || []).map((r) => verifiedFromDb.find((v) => v.id === r.id) || r).slice(0, 3)
+      : (localRes.records && localRes.records.length ? localRes.records.slice(0, 3) : verifiedFromDb.slice(0, 3));
+
+    const context = buildAiContext(topRecords);
+    const payload = { question: String(question || ""), context };
+
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), o.timeoutMs || AI_TIMEOUT_MS) : null;
+    try {
+      const resp = await fetchFn(`${base}/ask`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "1"
+        },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (!resp || !resp.ok) return localRes;
+      const data = await resp.json();
+      if (
+        data &&
+        data.ok === true &&
+        data.flagged === false &&
+        typeof data.answer === "string" &&
+        data.answer.trim().length >= AI_MIN_ANSWER_CHARS
+      ) {
+        return {
+          red_flag_blocked: false,
+          red_flag_eval: null,
+          out_of_corpus: false,
+          direct_answer: data.answer.trim(),
+          records: localRes.records || [],
+          filters: localRes.filters || {},
+          source: "ai"
+        };
+      }
+      return localRes;
+    } catch (e) {
+      return localRes;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  window.AyurGarbhaAI = {
+    AI_ALLOWED_SUFFIXES,
+    validateAiBase,
+    resolveAiBase,
+    resetAiBaseCache,
+    buildAiContext,
+    askWithAiFallback
+  };
+})();

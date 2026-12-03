@@ -24,7 +24,7 @@
 ---
 
 ## Privacy & Architecture
-- **No Accounts / No Tracking**: Zero user registration, zero analytics, and zero external network requests.
+- **No Accounts / No Tracking**: Zero user registration, zero analytics, and 0 external requests by default; only the question text is sent when the AI server is on.
 - **Local-Only Storage**: Profile details (name, age, LMP/month), water intake, EPDS answers, and language preference are stored exclusively in browser `localStorage` and can be erased anytime via **"मेरा डेटा मिटाएँ / Delete My Data"**.
 
 ## Safety Rules
