@@ -91,9 +91,7 @@
     const list = Array.isArray(records) ? records.slice(0, 2) : [];
     const parts = list.map((r) => {
       if (!r) return "";
-      const body = isEn
-        ? (r.english_summary || r.hindi_summary || "")
-        : (r.hindi_summary || r.english_summary || "");
+      const body = isEn ? (r.english_summary || "") : (r.hindi_summary || "");
       return String(body).replace(/\s+/g, " ").trim();
     }).filter(Boolean);
     return trimToSentence(parts.join(" "), AI_MAX_CONTEXT_CHARS);
@@ -134,8 +132,13 @@
       return localRes;
     }
 
-    // Only call AI when there is at least one relevant record (not out_of_corpus / low_relevance_fallback)
+    // Only call AI when there is at least one strict-gated relevant record
     if (localRes.out_of_corpus || localRes.low_relevance_fallback || !localRes.records || !localRes.records.length) {
+      return localRes;
+    }
+
+    const strictPool = Array.isArray(localRes.strictRecords) ? localRes.strictRecords : localRes.records;
+    if (!strictPool.length) {
       return localRes;
     }
 
@@ -155,12 +158,16 @@
     const verifiedFromDb = db && db.getRecords
       ? db.getRecords().filter((r) => r && r.tier === "A" && r.text_verified === true)
       : [];
-    const localIds = new Set((localRes.records || []).map((r) => r && r.id).filter(Boolean));
-    const topRecords = localIds.size && verifiedFromDb.length
-      ? (localRes.records || []).map((r) => verifiedFromDb.find((v) => v.id === r.id) || r).slice(0, 2)
-      : (localRes.records && localRes.records.length ? localRes.records.slice(0, 2) : verifiedFromDb.slice(0, 2));
+    const topRecords = strictPool
+      .map((r) => verifiedFromDb.find((v) => v.id === r.id) || r)
+      .slice(0, 2);
 
-    const context = buildAiContext(topRecords, o.lang || "hi");
+    // Context language follows QUESTION language, not UI language
+    const ctxLang = scriptKind === "english" ? "en" : "hi";
+    const context = buildAiContext(topRecords, ctxLang);
+    if (!context) {
+      return localRes;
+    }
     const payload = { question: questionToSend, context };
 
     const ctrl = typeof AbortController === "function" ? new AbortController() : null;

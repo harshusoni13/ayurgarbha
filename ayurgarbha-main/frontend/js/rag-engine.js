@@ -191,6 +191,63 @@
     }
   }
 
+  const CONCEPT_TAGS = {
+    diet: ["dos_donts"],
+    milk_water: ["dos_donts"],
+    vomiting: ["minor", "dos_donts"],
+    fatigue: ["minor", "dos_donts"],
+    constipation: ["minor", "dos_donts"],
+    acidity: ["minor", "dos_donts"],
+    swelling: ["minor", "dos_donts"],
+    backache: ["minor", "dos_donts"],
+    pain: ["minor", "highrisk"],
+    headache: ["minor", "highrisk"],
+    sleep: ["minor", "psychology"],
+    exercise: ["dos_donts", "psychology"],
+    movement: ["fetus", "highrisk"],
+    bleeding: ["highrisk", "opening_abnormal"],
+    fever: ["highrisk", "minor"],
+    weight: ["mother_weight", "fetus"],
+    skin: ["minor"],
+    urine: ["minor", "highrisk"],
+    mood: ["psychology"],
+    travel: ["dos_donts"],
+    bath_care: ["dos_donts"],
+    tests: ["invest_immun"],
+    baby_growth: ["fetus"],
+    danger: ["highrisk", "opening_abnormal"],
+    early_signs: ["opening_normal", "lakshana"],
+    breast: ["fetus", "opening_normal"],
+    pregnancy_general: ["dos_donts", "fetus", "opening_normal"]
+  };
+
+  function isPrimaryTopicMatch(record, qNorm) {
+    if (!qNorm || !Array.isArray(qNorm.concepts) || !qNorm.concepts.length) return true;
+    const recTags = (record.section_tags || record.section_tag || []).map((t) => String(t).toLowerCase());
+    const metaHay = [
+      record.category || "",
+      record.title || "",
+      record.title_hi || "",
+      record.title_en || "",
+      Array.isArray(record.keywords) ? record.keywords.join(" ") : (record.keywords || ""),
+      recTags.join(" ")
+    ].join(" ").toLowerCase();
+    const hiTermsLower = (qNorm.hiTerms || []).map((t) => String(t).toLowerCase());
+    const isRiskRecord = recTags.includes("highrisk") || recTags.includes("opening_abnormal");
+    const riskConcepts = new Set(["bleeding", "danger", "fever", "pain", "headache", "movement"]);
+
+    for (const cid of qNorm.concepts) {
+      const mapped = CONCEPT_TAGS[cid] || [];
+      if (mapped.some((tg) => recTags.includes(tg))) return true;
+      if (metaHay.includes(String(cid).toLowerCase())) return true;
+      if (!isRiskRecord || riskConcepts.has(cid)) {
+        const lead = `${String(record.hindi_summary || "").slice(0, 85)} ${String(record.english_summary || "").slice(0, 85)}`.toLowerCase();
+        if (hiTermsLower.some((ht) => metaHay.includes(ht) || lead.includes(ht))) return true;
+      }
+    }
+    return false;
+  }
+
   function search(question, options = {}) {
     ensureIndex();
     const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
@@ -217,6 +274,8 @@
     const b = 0.75;
     const scored = [];
     const explicitMonths = qNorm.months && qNorm.months.length ? qNorm.months : [];
+    const hasExplicitMonth = explicitMonths.length > 0;
+    const hasConceptFilter = Array.isArray(qNorm.concepts) && qNorm.concepts.length > 0;
     const hiTermsLower = (qNorm.hiTerms || []).map((t) => String(t).toLowerCase());
 
     for (let i = 0; i < indexedDocs.length; i++) {
@@ -237,22 +296,20 @@
 
       // Calibrate BM25 into a [0, 1+] relevance score
       let score = bm / (bm + 2.5);
+      const monthMatch = hasExplicitMonth
+        ? (d.record.month != null && explicitMonths.includes(Number(d.record.month)))
+        : true;
+      const primaryMatch = hasConceptFilter
+        ? isPrimaryTopicMatch(d.record, qNorm)
+        : true;
 
-      if (explicitMonths.length && d.record.month != null) {
-        if (explicitMonths.includes(Number(d.record.month))) {
-          score *= 1.6;
-        } else {
-          score *= 0.35;
-        }
-      } else if (info.month && d.record.month != null) {
-        if (Number(d.record.month) === Number(info.month)) {
-          score *= 1.5;
-        } else {
-          score *= 0.45;
-        }
+      if (hasExplicitMonth && d.record.month != null) {
+        score *= monthMatch ? 1.6 : 0.35;
+      } else if (!hasExplicitMonth && info.month && d.record.month != null) {
+        score *= Number(d.record.month) === Number(info.month) ? 1.5 : 0.45;
       }
 
-      if (hiTermsLower.length) {
+      if (primaryMatch && hiTermsLower.length) {
         const hay = [
           d.record.hindi_summary || "",
           d.record.english_summary || "",
@@ -264,10 +321,14 @@
         }
       }
 
-      scored.push({ record: d.record, score: Math.min(1.0, score), bm });
+      scored.push({ record: d.record, score: Math.min(1.0, score), bm, monthMatch, primaryMatch });
     }
 
-    scored.sort((a, b2) => b2.score - a.score);
+    scored.sort((a, b2) => {
+      if (hasExplicitMonth && a.monthMatch !== b2.monthMatch) return a.monthMatch ? -1 : 1;
+      if (hasConceptFilter && a.primaryMatch !== b2.primaryMatch) return a.primaryMatch ? -1 : 1;
+      return b2.score - a.score;
+    });
     const hits = scored.slice(0, top_k);
     const t1 = typeof performance !== "undefined" ? performance.now() : Date.now();
 
@@ -455,6 +516,9 @@
     }
 
     const top3Records = hits.map((h) => h.record);
+    const strictRecords = hits
+      .filter((h) => h.monthMatch !== false && h.primaryMatch !== false)
+      .map((h) => h.record);
     const retrievedIds = top3Records.map((r) => r.id);
     let directAnswer = "";
     let source = "extractive_fallback";
@@ -496,6 +560,7 @@
       out_of_corpus: false,
       direct_answer: directAnswer,
       records: top3Records,
+      strictRecords,
       retrievedIds,
       validation,
       scores: hits.map((h) => ({ id: h.record.id, score: Math.round(h.score * 1000) / 1000 })),

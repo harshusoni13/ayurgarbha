@@ -2539,8 +2539,11 @@
         <h2 class="mt mb0">🔎 ${E(t("askTitle"))}</h2>
         <p class="small muted">${E(t("askDesc"))}${p.month ? ` (${isHi ? `आपका माह: ${p.month}` : `Your Month: ${p.month}`})` : ""}</p>
 
-        <div class="row mt">
-          <input id="askQ" maxlength="500" value="${E(S.askQuery)}" placeholder="${isHi ? "अपना प्रश्न यहाँ लिखें…" : "Type your question here…"}" style="flex:1;" />
+        <div class="row mt ask-input-row">
+          <div class="ask-input-wrap">
+            <input id="askQ" maxlength="500" value="${E(S.askQuery)}" placeholder="${isHi ? "अपना प्रश्न यहाँ लिखें…" : "Type your question here…"}" />
+            <button type="button" id="askClearBtn" class="ask-clear-btn" data-action="ask-clear" aria-label="${isHi ? "प्रश्न हटाएँ" : "Clear question"}" ${S.askQuery ? "" : "hidden"}>×</button>
+          </div>
           <button type="button" class="btn btn-ok" data-action="ask-submit">${isHi ? "पूछें →" : "Ask →"}</button>
         </div>
         ${res && res.language_hint ? `<p class="small muted mt mb0" id="askLangHint">${isHi ? "कृपया हिंदी (देवनागरी) या English में पूछें।" : "Please ask in Hindi (Devanagari) or English."}</p>` : ""}
@@ -3736,6 +3739,28 @@
     S.askResult = res;
     render();
   }
+
+  document.addEventListener("input", (e) => {
+    if (e.target && e.target.id === "askQ") {
+      S.askQuery = e.target.value;
+      const clr = $("#askClearBtn");
+      if (clr) clr.hidden = !e.target.value;
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    const act = e.target && e.target.closest ? e.target.closest("[data-action]") : null;
+    if (act && act.dataset.action === "ask-clear") {
+      S.askQuery = "";
+      const inp = $("#askQ");
+      if (inp) {
+        inp.value = "";
+        inp.focus();
+      }
+      const clr = $("#askClearBtn");
+      if (clr) clr.hidden = true;
+    }
+  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") H["close-modal"]();

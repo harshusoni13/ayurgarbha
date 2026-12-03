@@ -103,7 +103,86 @@ async function run() {
   assert.strictEqual(resHinglish.source, "fallback", "unsupported_language must silently fall back to local RAG");
   assert(resHinglish.records.length > 0, "Fallback must return relevant records");
 
-  console.log("PASS: test_query_normalize (trimester/month/concepts, hinglish->hiQuery, gibberish hint, unsupported_language fallback)");
+  // 6. P-W (i): "पहली तिमाही में खान पान कैसा हो" -> top record is NOT bleeding (CH-SHA-8-24-a), AI context has no bleeding text
+  let ctxTriHi = "";
+  AyurGarbhaAI.resetAiBaseCache();
+  const resTriHi = await AyurGarbhaAI.askWithAiFallback("पहली तिमाही में खान पान कैसा हो", {
+    lang: "hi",
+    rag: RAG,
+    db: DB,
+    queryNormalize: AyurQueryNormalize,
+    fetchFn: async (url, init) => {
+      if (url === "ai-config.json") {
+        return { ok: true, json: async () => ({ base: "https://x.ngrok-free.dev" }) };
+      }
+      ctxTriHi = JSON.parse(init.body).context;
+      return {
+        ok: true,
+        json: async () => ({ ok: true, flagged: false, answer: "पहली तिमाही में मधुर, शीतल और तरल आहार लेना चाहिए।" }),
+      };
+    },
+  });
+  assert(resTriHi.records.length > 0, "Expected records for first trimester diet");
+  assert.notStrictEqual(resTriHi.records[0].id, "CH-SHA-8-24-a", "Top record must NOT be bleeding record CH-SHA-8-24-a");
+  assert(!ctxTriHi.includes("रक्तस्राव"), "AI context must contain no bleeding text");
+
+  // 7. P-W (ii): English diet question -> context is English-only (no Devanagari), even if UI lang is hi
+  let ctxTriEn = "";
+  AyurGarbhaAI.resetAiBaseCache();
+  const resTriEn = await AyurGarbhaAI.askWithAiFallback("What should I eat in first trimester?", {
+    lang: "hi",
+    rag: RAG,
+    db: DB,
+    queryNormalize: AyurQueryNormalize,
+    fetchFn: async (url, init) => {
+      if (url === "ai-config.json") {
+        return { ok: true, json: async () => ({ base: "https://x.ngrok-free.dev" }) };
+      }
+      ctxTriEn = JSON.parse(init.body).context;
+      return {
+        ok: true,
+        json: async () => ({ ok: true, flagged: false, answer: "In the first trimester, sweet, cooling, and liquid foods are advised." }),
+      };
+    },
+  });
+  assert(resTriEn.records.length > 0, "Expected records for English first trimester diet");
+  assert.notStrictEqual(resTriEn.records[0].id, "CH-SHA-8-24-a", "Top record must NOT be bleeding record");
+  assert(ctxTriEn.length > 0 && !/[\u0900-\u097f]/.test(ctxTriEn), "English question context must be English-only (no Devanagari)");
+
+  // 8. P-W (iii): Incidental-only record never reaches AI context
+  const incOnlyDb = {
+    getVerifiedRecords: () => [
+      {
+        id: "INC-1",
+        tier: "A",
+        text_verified: true,
+        month: null,
+        section_tags: ["opening_abnormal", "highrisk"],
+        hindi_summary: "गर्भावस्था में चौथे माह के बाद यदि रक्तस्राव हो और साथ में असमान खान-पान या अधिक श्रम हो तो आराम करें।",
+        english_summary: "If bleeding occurs after the fourth month with irregular diet or exertion, rest immediately.",
+      },
+    ],
+    getRecords: () => incOnlyDb.getVerifiedRecords(),
+  };
+  let aiCalledIncidental = false;
+  RAG.setRecords(incOnlyDb.getVerifiedRecords());
+  AyurGarbhaAI.resetAiBaseCache();
+  await AyurGarbhaAI.askWithAiFallback("पहली तिमाही में खान पान कैसा हो", {
+    lang: "hi",
+    rag: RAG,
+    db: incOnlyDb,
+    queryNormalize: AyurQueryNormalize,
+    fetchFn: async (url) => {
+      if (url === "ai-config.json") {
+        return { ok: true, json: async () => ({ base: "https://x.ngrok-free.dev" }) };
+      }
+      aiCalledIncidental = true;
+      return { ok: false };
+    },
+  });
+  assert.strictEqual(aiCalledIncidental, false, "Incidental-only record must never trigger AI call");
+
+  console.log("PASS: test_query_normalize (trimester/month/concepts, P-W ranking, English-only ctx, incidental gate, hinglish->hiQuery, gibberish hint)");
 }
 
 run().catch((err) => {

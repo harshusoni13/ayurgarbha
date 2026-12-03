@@ -61,13 +61,13 @@
   }
 
   function tokenizeWords(q) {
-    const clean = String(q || "").toLowerCase().replace(/\s+/g, " ").trim();
+    const clean = String(q || "").toLowerCase().replace(/-/g, " ").replace(/\s+/g, " ").trim();
     const tokens = clean.match(/[a-z0-9]+|[\u0900-\u097f]+/g) || [];
     return { clean, tokens, tokenSet: new Set(tokens) };
   }
 
   function matchesAlias(clean, tokenSet, alias) {
-    const a = String(alias || "").toLowerCase().replace(/\s+/g, " ").trim();
+    const a = String(alias || "").toLowerCase().replace(/-/g, " ").replace(/\s+/g, " ").trim();
     if (!a) return false;
     if (a.includes(" ")) {
       return ` ${clean} `.includes(` ${a} `);
@@ -129,8 +129,8 @@
       return { month: null, months: [], concepts: [], hiTerms: [], hiQuery: "" };
     }
 
-    const month = detectMonth(clean, tokenSet);
-    const triMonths = month ? [] : detectTrimesterMonths(clean, tokenSet);
+    const triMonths = detectTrimesterMonths(clean, tokenSet);
+    const month = triMonths.length ? null : detectMonth(clean, tokenSet);
     const months = month ? [month] : triMonths;
 
     const concepts = [];
