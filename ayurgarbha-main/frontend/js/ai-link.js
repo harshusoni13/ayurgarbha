@@ -8,8 +8,9 @@
 
   const AI_ALLOWED_SUFFIXES = [".ngrok-free.dev", ".ngrok-free.app"];
   const AI_TIMEOUT_MS = 25000;
-  const AI_MAX_CONTEXT_CHARS = 6000;
+  const AI_MAX_CONTEXT_CHARS = 800;
   const AI_MIN_ANSWER_CHARS = 20;
+  const AI_RAW_ID_RE = /\[[A-Z]{2,}(?:-[A-Za-z0-9]+){2,}\]/;
 
   let resolvedBase = null;
   let resolvePromise = null;
@@ -69,18 +70,33 @@
     resolvePromise = null;
   }
 
-  function buildAiContext(records) {
-    const list = Array.isArray(records) ? records.slice(0, 3) : [];
+  function trimToSentence(str, maxLen) {
+    const s = String(str || "").replace(/\s+/g, " ").trim();
+    if (s.length <= maxLen) return s;
+    const sub = s.slice(0, maxLen);
+    const lastEnd = Math.max(
+      sub.lastIndexOf("।"),
+      sub.lastIndexOf("."),
+      sub.lastIndexOf("?"),
+      sub.lastIndexOf("!")
+    );
+    if (lastEnd >= Math.floor(maxLen * 0.4)) {
+      return sub.slice(0, lastEnd + 1).trim();
+    }
+    return sub.trim();
+  }
+
+  function buildAiContext(records, lang) {
+    const isEn = lang === "en";
+    const list = Array.isArray(records) ? records.slice(0, 2) : [];
     const parts = list.map((r) => {
-      const lines = [];
-      if (r.id) lines.push(`[${r.id}]`);
-      if (r.ref_hi || r.ref_en) lines.push([r.ref_hi, r.ref_en].filter(Boolean).join(" / "));
-      if (r.sanskrit && r.display_mode !== "summary_only") lines.push(r.sanskrit);
-      if (r.hindi_summary) lines.push(r.hindi_summary);
-      if (r.english_summary) lines.push(r.english_summary);
-      return lines.join("\n");
+      if (!r) return "";
+      const body = isEn
+        ? (r.english_summary || r.hindi_summary || "")
+        : (r.hindi_summary || r.english_summary || "");
+      return String(body).replace(/\s+/g, " ").trim();
     }).filter(Boolean);
-    return parts.join("\n\n---\n\n").slice(0, AI_MAX_CONTEXT_CHARS);
+    return trimToSentence(parts.join(" "), AI_MAX_CONTEXT_CHARS);
   }
 
   async function askWithAiFallback(question, opts) {
@@ -117,10 +133,10 @@
       : [];
     const localIds = new Set((localRes.records || []).map((r) => r && r.id).filter(Boolean));
     const topRecords = localIds.size && verifiedFromDb.length
-      ? (localRes.records || []).map((r) => verifiedFromDb.find((v) => v.id === r.id) || r).slice(0, 3)
-      : (localRes.records && localRes.records.length ? localRes.records.slice(0, 3) : verifiedFromDb.slice(0, 3));
+      ? (localRes.records || []).map((r) => verifiedFromDb.find((v) => v.id === r.id) || r).slice(0, 2)
+      : (localRes.records && localRes.records.length ? localRes.records.slice(0, 2) : verifiedFromDb.slice(0, 2));
 
-    const context = buildAiContext(topRecords);
+    const context = buildAiContext(topRecords, o.lang || "hi");
     const payload = { question: String(question || ""), context };
 
     const ctrl = typeof AbortController === "function" ? new AbortController() : null;
@@ -137,18 +153,20 @@
       });
       if (!resp || !resp.ok) return localRes;
       const data = await resp.json();
+      const ans = data && typeof data.answer === "string" ? data.answer.trim() : "";
       if (
         data &&
         data.ok === true &&
         data.flagged === false &&
-        typeof data.answer === "string" &&
-        data.answer.trim().length >= AI_MIN_ANSWER_CHARS
+        ans.length >= AI_MIN_ANSWER_CHARS &&
+        !AI_RAW_ID_RE.test(ans) &&
+        !ans.includes("---")
       ) {
         return {
           red_flag_blocked: false,
           red_flag_eval: null,
           out_of_corpus: false,
-          direct_answer: data.answer.trim(),
+          direct_answer: ans,
           records: localRes.records || [],
           filters: localRes.filters || {},
           source: "ai"

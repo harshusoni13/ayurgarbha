@@ -2517,8 +2517,7 @@
             ${res.filters && res.filters.month ? `<span class="chip small">${isHi ? `माह ${res.filters.month}` : `Month ${res.filters.month}`}</span>` : ""}
           </div>
           <p class="mt" style="font-size:1rem;line-height:1.6;">${E(res.direct_answer)}</p>
-          ${isAi ? `<p class="small muted mb0" id="aiGeneratedLabel">${isHi ? "AI द्वारा बना" : "AI-generated"}</p>` : ""}
-          <p class="small muted mb0">${E(srcLabel)} · ⚕️ ${isHi ? "किसी भी औषधि या आहार परिवर्तन से पहले चिकित्सक से पूछें।" : "Consult a qualified physician before starting any remedy or dietary change."}</p>
+          <p class="small muted mb0">${isAi ? "" : `${E(srcLabel)} · `}⚕️ ${isHi ? "किसी भी औषधि या आहार परिवर्तन से पहले चिकित्सक से पूछें।" : "Consult a qualified physician before starting any remedy or dietary change."}</p>
           <h4 class="mt">${isHi ? "सत्यापित संहिता संदर्भ (DB से ID द्वारा)" : "Verified Samhita Citations (from DB by ID)"}</h4>
           ${renderRecordList(res.records || [])}
         </div>`;

@@ -123,7 +123,69 @@ async function run() {
   }));
   assert.strictEqual(resOkFalse.source, "fallback");
 
-  // 7. Valid AI response + strict payload keys [question, context]
+  // 7. buildAiContext(): <=2 records, <=800 chars, current language only, no Sanskrit/IDs/---
+  const sampleRecs = [
+    {
+      id: "CH-SHA-4-11",
+      ref_hi: "चरक संहिता शारीरस्थान 4/11",
+      ref_en: "Charaka Samhita Sharirasthana 4/11",
+      sanskrit: "तत्र प्रथममासे...",
+      hindi_summary: "प्रथम वाक्य हिन्दी में।",
+      english_summary: "First sentence in English.",
+    },
+    {
+      id: "SU-SHA-3-30",
+      ref_hi: "सुश्रुत संहिता शारीरस्थान 3/30",
+      ref_en: "Sushruta Samhita Sharirasthana 3/30",
+      sanskrit: "द्वितीय श्लोक संस्कृतम्...",
+      hindi_summary: "दूसरा वाक्य हिन्दी में।",
+      english_summary: "Second sentence in English.",
+    },
+    {
+      id: "CH-SHA-8-10",
+      hindi_summary: "तीसरा वाक्य नहीं आना चाहिए।",
+      english_summary: "Third sentence must not appear.",
+    },
+  ];
+  const ctxHi = AyurGarbhaAI.buildAiContext(sampleRecs, "hi");
+  assert.strictEqual(ctxHi, "प्रथम वाक्य हिन्दी में। दूसरा वाक्य हिन्दी में।");
+  assert(!ctxHi.includes("तत्र प्रथममासे"), "No Sanskrit in context");
+  assert(!ctxHi.includes("English"), "No other language in HI context");
+  assert(!ctxHi.includes("[CH-SHA-4-11]"), "No record IDs in context");
+  assert(!ctxHi.includes("---"), "No --- separator in context");
+  assert(!ctxHi.includes("तीसरा"), "At most 2 records in context");
+
+  const ctxEn = AyurGarbhaAI.buildAiContext(sampleRecs, "en");
+  assert.strictEqual(ctxEn, "First sentence in English. Second sentence in English.");
+  assert(!ctxEn.includes("हिन्दी"), "No Hindi in EN context");
+
+  const longCtx = AyurGarbhaAI.buildAiContext([
+    { hindi_summary: "अ".repeat(500) + "। " + "ब".repeat(500) + "।" },
+  ], "hi");
+  assert(longCtx.length <= 800, "Context must be capped at 800 chars");
+
+  // 8. Reject answers containing [XX-YY-ZZ] ID pattern or "---"
+  const resWithId = await askWithMock(async () => ({
+    ok: true,
+    json: async () => ({
+      ok: true,
+      flagged: false,
+      answer: "यह उत्तर [CH-SHA-4-11] के अनुसार दूध और घी की सलाह देता है।",
+    }),
+  }));
+  assert.strictEqual(resWithId.source, "fallback");
+
+  const resWithSep = await askWithMock(async () => ({
+    ok: true,
+    json: async () => ({
+      ok: true,
+      flagged: false,
+      answer: "यह उत्तर --- विभाजक के साथ लंबा पाठ दिखाता है।",
+    }),
+  }));
+  assert.strictEqual(resWithSep.source, "fallback");
+
+  // 9. Valid AI response + strict payload keys [question, context]
   let capturedUrl = null;
   let capturedHeaders = null;
   let capturedBody = null;
@@ -144,13 +206,15 @@ async function run() {
   assert.strictEqual(capturedHeaders["Content-Type"], "application/json");
   assert.strictEqual(capturedHeaders["ngrok-skip-browser-warning"], "1");
   assert.deepStrictEqual(Object.keys(capturedBody).sort(), ["context", "question"]);
-  assert(capturedBody.context.length <= 6000, "context must be <= 6000 chars");
-  assert(capturedBody.context.length > 0, "context must include top-3 verified records");
+  assert(capturedBody.context.length <= 800, "context must be <= 800 chars");
+  assert(capturedBody.context.length > 0, "context must include top-2 verified records");
+  assert(!/\[[A-Z]{2,}(?:-[A-Za-z0-9]+){2,}\]/.test(capturedBody.context), "context must not contain record IDs");
+  assert(!capturedBody.context.includes("---"), "context must not contain ---");
   assert.strictEqual(resOk.source, "ai");
   assert(resOk.direct_answer.includes("पाँचवें महीने"));
   assert(resOk.records.length > 0, "Verified source records must stay visible");
 
-  console.log("PASS: test_ai_link (allowlist, fallback on reject/timeout/flagged/ok=false, payload keys=[question,context])");
+  console.log("PASS: test_ai_link (allowlist, clean <=800 context, ID/--- guard, fallback on reject/timeout/flagged/ok=false, payload keys=[question,context])");
 }
 
 run().catch((err) => {
