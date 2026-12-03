@@ -116,11 +116,35 @@
         })
       : { red_flag_blocked: false, out_of_corpus: true, direct_answer: "", records: [], source: "fallback" };
 
-    if (localRes && localRes.source !== "ayurparam") {
+    if (localRes && localRes.source !== "ayurparam" && localRes.source !== "related_fallback") {
       localRes.source = "fallback";
     }
     if (!localRes || localRes.red_flag_blocked) {
       return localRes;
+    }
+
+    const qNormLib = o.queryNormalize || (typeof window !== "undefined" ? window.AyurQueryNormalize : null);
+    const norm = localRes.norm || (qNormLib && qNormLib.normalizeQuery ? qNormLib.normalizeQuery(question) : { month: null, months: [], concepts: [], hiTerms: [], hiQuery: "" });
+    const scriptKind = qNormLib && qNormLib.classifyQueryScript
+      ? qNormLib.classifyQueryScript(question, norm)
+      : (/[\u0900-\u097f]/.test(String(question || "")) ? "devanagari" : "english");
+
+    if (scriptKind === "gibberish") {
+      localRes.language_hint = true;
+      return localRes;
+    }
+
+    // Only call AI when there is at least one relevant record (not out_of_corpus / low_relevance_fallback)
+    if (localRes.out_of_corpus || localRes.low_relevance_fallback || !localRes.records || !localRes.records.length) {
+      return localRes;
+    }
+
+    let questionToSend = String(question || "").trim();
+    if (scriptKind === "hinglish") {
+      if (!norm.hiQuery) {
+        return localRes;
+      }
+      questionToSend = norm.hiQuery;
     }
 
     const base = await resolveAiBase(fetchFn);
@@ -137,7 +161,7 @@
       : (localRes.records && localRes.records.length ? localRes.records.slice(0, 2) : verifiedFromDb.slice(0, 2));
 
     const context = buildAiContext(topRecords, o.lang || "hi");
-    const payload = { question: String(question || ""), context };
+    const payload = { question: questionToSend, context };
 
     const ctrl = typeof AbortController === "function" ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), o.timeoutMs || AI_TIMEOUT_MS) : null;

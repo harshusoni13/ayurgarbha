@@ -2502,6 +2502,12 @@
           <h3 class="mb0">📜 ${E(res.direct_answer)}</h3>
           <p class="small muted mt mb0">${isHi ? "केवल सत्यापित आयुर्वेद (चरक व सुश्रुत संहिता, Tier A) पाठ से उत्तर दिया जाता है।" : "Answers are grounded strictly in verified Ayurveda (Charaka & Sushruta, Tier A) texts."}</p>
         </div>`;
+      } else if (res.low_relevance_fallback) {
+        outHTML = `
+        <div class="glass answer mt">
+          <h3 class="mb0">📜 ${E(res.direct_answer)}</h3>
+          ${renderRecordList(res.records || [])}
+        </div>`;
       } else {
         const isAi = res.source === "ai";
         const srcLabel =
@@ -2537,6 +2543,7 @@
           <input id="askQ" maxlength="500" value="${E(S.askQuery)}" placeholder="${isHi ? "अपना प्रश्न यहाँ लिखें…" : "Type your question here…"}" style="flex:1;" />
           <button type="button" class="btn btn-ok" data-action="ask-submit">${isHi ? "पूछें →" : "Ask →"}</button>
         </div>
+        ${res && res.language_hint ? `<p class="small muted mt mb0" id="askLangHint">${isHi ? "कृपया हिंदी (देवनागरी) या English में पूछें।" : "Please ask in Hindi (Devanagari) or English."}</p>` : ""}
 
         <div class="ayurparam-curated mt">
           ${samples.map((s) => `<button type="button" class="curated-chip" data-action="ask-chip" data-q="${E(s)}">${E(s)}</button>`).join("")}
@@ -3749,6 +3756,7 @@
       DB.loadHighriskModern ? DB.loadHighriskModern() : Promise.resolve(),
       DB.loadFetalModern ? DB.loadFetalModern() : Promise.resolve(),
       DB.loadGrowth ? DB.loadGrowth() : Promise.resolve(),
+      window.AyurQueryNormalize && window.AyurQueryNormalize.loadAliases ? window.AyurQueryNormalize.loadAliases() : Promise.resolve(),
       window.AyurGarbhaAI && window.AyurGarbhaAI.resolveAiBase ? window.AyurGarbhaAI.resolveAiBase() : Promise.resolve()
     ]).then(() => {
       if (window.RAG && window.RAG.setRecords) {

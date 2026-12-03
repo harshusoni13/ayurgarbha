@@ -196,17 +196,28 @@
     const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
     const { top_k = 3, month = null, lang = "hi" } = options;
 
-    const info = detectQueryInfo(question, month, lang);
-    const rawTokens = tokenize(question);
+    const qNorm = global.AyurQueryNormalize && global.AyurQueryNormalize.normalizeQuery
+      ? global.AyurQueryNormalize.normalizeQuery(question)
+      : { month: null, months: [], concepts: [], hiTerms: [], hiQuery: "" };
+
+    const info = detectQueryInfo(question, qNorm.month || month, lang);
+    const expandedQuery = [
+      question,
+      (qNorm.hiTerms || []).join(" "),
+      qNorm.month ? `माह ${qNorm.month}` : ""
+    ].filter(Boolean).join(" ");
+    const rawTokens = tokenize(expandedQuery);
     const qt = expandQueryTokens(rawTokens);
 
     if (!qt.length || !indexedDocs.length) {
-      return { hits: [], info, benchmark_ms: 0 };
+      return { hits: [], info, norm: qNorm, benchmark_ms: 0 };
     }
 
     const k1 = 1.5;
     const b = 0.75;
     const scored = [];
+    const explicitMonths = qNorm.months && qNorm.months.length ? qNorm.months : [];
+    const hiTermsLower = (qNorm.hiTerms || []).map((t) => String(t).toLowerCase());
 
     for (let i = 0; i < indexedDocs.length; i++) {
       const d = indexedDocs[i];
@@ -227,11 +238,29 @@
       // Calibrate BM25 into a [0, 1+] relevance score
       let score = bm / (bm + 2.5);
 
-      if (info.month && d.record.month != null) {
+      if (explicitMonths.length && d.record.month != null) {
+        if (explicitMonths.includes(Number(d.record.month))) {
+          score *= 1.6;
+        } else {
+          score *= 0.35;
+        }
+      } else if (info.month && d.record.month != null) {
         if (Number(d.record.month) === Number(info.month)) {
           score *= 1.5;
         } else {
           score *= 0.45;
+        }
+      }
+
+      if (hiTermsLower.length) {
+        const hay = [
+          d.record.hindi_summary || "",
+          d.record.english_summary || "",
+          d.record.category || "",
+          (d.record.section_tags || d.record.section_tag || []).join(" ")
+        ].join(" ").toLowerCase();
+        if (hiTermsLower.some((ht) => hay.includes(ht))) {
+          score *= 1.25;
         }
       }
 
@@ -245,6 +274,7 @@
     return {
       hits,
       info,
+      norm: qNorm,
       benchmark_ms: Math.round((t1 - t0) * 100) / 100
     };
   }
@@ -368,19 +398,57 @@
     // Step 3: BM25 Top-3 on verified Tier A records
     const res = search(q, { top_k: 3, month: info.month, lang: info.lang });
     const hits = res.hits;
-    const MIN_SCORE = 0.22;
+    const norm = res.norm || { month: null, months: [], concepts: [], hiTerms: [], hiQuery: "" };
+    const MIN_RELEVANCE_SCORE = 0.22;
     const topScore = hits[0] ? hits[0].score : 0;
 
-    if (!hits.length || topScore < MIN_SCORE) {
+    if (!hits.length || topScore < MIN_RELEVANCE_SCORE) {
+      const targetMonths = norm.months && norm.months.length ? norm.months : [];
+      const hiTermsLower = (norm.hiTerms || []).map((t) => String(t).toLowerCase());
+      let relatedRecords = [];
+      if (targetMonths.length || hiTermsLower.length) {
+        const candidates = verifiedRecords.filter((r) => {
+          if (targetMonths.length && (r.month == null || !targetMonths.includes(Number(r.month)))) return false;
+          return true;
+        });
+        if (hiTermsLower.length) {
+          relatedRecords = candidates.filter((r) => {
+            const hay = `${r.hindi_summary || ""} ${r.english_summary || ""} ${(r.section_tags || []).join(" ")}`.toLowerCase();
+            return hiTermsLower.some((ht) => hay.includes(ht));
+          });
+        }
+        if (!relatedRecords.length && targetMonths.length) {
+          relatedRecords = candidates;
+        }
+      }
+
+      const outLang = ctx.lang || info.lang;
+      const relatedMsg = outLang === "en"
+        ? "No exact answer found — related information:"
+        : "सटीक उत्तर नहीं मिला — यह संबंधित जानकारी देखें:";
+
+      if (relatedRecords.length > 0) {
+        return {
+          red_flag_blocked: false,
+          out_of_corpus: false,
+          low_relevance_fallback: true,
+          direct_answer: relatedMsg,
+          records: relatedRecords.slice(0, 3),
+          filters: res.info,
+          norm,
+          benchmark_ms: res.benchmark_ms,
+          source: "related_fallback"
+        };
+      }
+
       return {
         red_flag_blocked: false,
         out_of_corpus: true,
-        direct_answer:
-          info.lang === "en"
-            ? "This is not in my available Samhita texts."
-            : "यह मेरे उपलब्ध संहिता-पाठ में नहीं है।",
+        low_relevance_fallback: false,
+        direct_answer: relatedMsg,
         records: [],
         filters: res.info,
+        norm,
         benchmark_ms: res.benchmark_ms,
         source: "out_of_corpus"
       };
@@ -432,6 +500,7 @@
       validation,
       scores: hits.map((h) => ({ id: h.record.id, score: Math.round(h.score * 1000) / 1000 })),
       filters: res.info,
+      norm,
       benchmark_ms: res.benchmark_ms,
       source
     };

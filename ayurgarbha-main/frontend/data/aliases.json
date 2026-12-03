@@ -1,0 +1,635 @@
+{
+ "version": 1,
+ "note": "Search vocabulary only (no medical claims). Used to match Hinglish/English/Hindi questions to verified records.",
+ "months": {
+  "1": [
+   "1",
+   "1st",
+   "one",
+   "first",
+   "pehla",
+   "pehle",
+   "pahla",
+   "pahle",
+   "pehli",
+   "pahli",
+   "पहला",
+   "पहले",
+   "पहली",
+   "१"
+  ],
+  "2": [
+   "2",
+   "2nd",
+   "two",
+   "second",
+   "doosra",
+   "dusra",
+   "doosre",
+   "dusre",
+   "दूसरा",
+   "दूसरे",
+   "दूसरी",
+   "२"
+  ],
+  "3": [
+   "3",
+   "3rd",
+   "three",
+   "third",
+   "teesra",
+   "tisra",
+   "teesre",
+   "tisre",
+   "तीसरा",
+   "तीसरे",
+   "तीसरी",
+   "३"
+  ],
+  "4": [
+   "4",
+   "4th",
+   "four",
+   "fourth",
+   "chautha",
+   "chauthe",
+   "chothe",
+   "चौथा",
+   "चौथे",
+   "चौथी",
+   "४"
+  ],
+  "5": [
+   "5",
+   "5th",
+   "five",
+   "fifth",
+   "panchva",
+   "panchve",
+   "paanchva",
+   "paanchve",
+   "पाँचवाँ",
+   "पाँचवें",
+   "पांचवां",
+   "पांचवें",
+   "पाँचवां",
+   "५",
+   "5वें",
+   "5वाँ"
+  ],
+  "6": [
+   "6",
+   "6th",
+   "six",
+   "sixth",
+   "chhatha",
+   "chhathe",
+   "chatha",
+   "chhatwa",
+   "छठा",
+   "छठे",
+   "छठवां",
+   "छठवें",
+   "६"
+  ],
+  "7": [
+   "7",
+   "7th",
+   "seven",
+   "seventh",
+   "saatva",
+   "saatve",
+   "satva",
+   "satve",
+   "सातवाँ",
+   "सातवें",
+   "सातवां",
+   "७",
+   "7वें"
+  ],
+  "8": [
+   "8",
+   "8th",
+   "eight",
+   "eighth",
+   "aathva",
+   "aathve",
+   "athva",
+   "athve",
+   "आठवाँ",
+   "आठवें",
+   "आठवां",
+   "८",
+   "8वें"
+  ],
+  "9": [
+   "9",
+   "9th",
+   "nine",
+   "ninth",
+   "nauva",
+   "nauve",
+   "nova",
+   "नौवाँ",
+   "नौवें",
+   "नौवां",
+   "९",
+   "9वें"
+  ]
+ },
+ "trimesters": {
+  "1": {
+   "months": [
+    1,
+    2,
+    3
+   ],
+   "alias": [
+    "pehli timahi",
+    "pahli timahi",
+    "first trimester",
+    "1st trimester",
+    "पहली तिमाही",
+    "पहली तिमाही में"
+   ]
+  },
+  "2": {
+   "months": [
+    4,
+    5,
+    6
+   ],
+   "alias": [
+    "doosri timahi",
+    "dusri timahi",
+    "second trimester",
+    "2nd trimester",
+    "दूसरी तिमाही"
+   ]
+  },
+  "3": {
+   "months": [
+    7,
+    8,
+    9
+   ],
+   "alias": [
+    "teesri timahi",
+    "tisri timahi",
+    "third trimester",
+    "3rd trimester",
+    "तीसरी तिमाही"
+   ]
+  }
+ },
+ "concepts": [
+  {
+   "id": "diet",
+   "hi": [
+    "आहार",
+    "भोजन",
+    "खान-पान"
+   ],
+   "alias": [
+    "khana",
+    "khaana",
+    "khane",
+    "khaan paan",
+    "khanpan",
+    "khaanpaan",
+    "aahar",
+    "ahar",
+    "bhojan",
+    "diet",
+    "food",
+    "eat",
+    "eating",
+    "nutrition",
+    "kya khaye",
+    "kya khana",
+    "खाना",
+    "खाने",
+    "खान-पान",
+    "भोजन",
+    "आहार"
+   ]
+  },
+  {
+   "id": "milk_water",
+   "hi": [
+    "दूध",
+    "पानी",
+    "तरल"
+   ],
+   "alias": [
+    "doodh",
+    "dudh",
+    "milk",
+    "paani",
+    "pani",
+    "water",
+    "juice",
+    "drink",
+    "pina",
+    "peena",
+    "पीना",
+    "दूध",
+    "पानी"
+   ]
+  },
+  {
+   "id": "vomiting",
+   "hi": [
+    "उल्टी",
+    "मतली",
+    "जी मिचलाना"
+   ],
+   "alias": [
+    "ulti",
+    "ultee",
+    "vomit",
+    "vomiting",
+    "nausea",
+    "morning sickness",
+    "matli",
+    "ji michlana",
+    "जी मिचलाना",
+    "उल्टी",
+    "मतली"
+   ]
+  },
+  {
+   "id": "fatigue",
+   "hi": [
+    "थकान",
+    "कमजोरी"
+   ],
+   "alias": [
+    "thakan",
+    "thakaan",
+    "kamzori",
+    "kamjori",
+    "fatigue",
+    "tired",
+    "weakness",
+    "थकान",
+    "कमजोरी"
+   ]
+  },
+  {
+   "id": "constipation",
+   "hi": [
+    "कब्ज"
+   ],
+   "alias": [
+    "kabj",
+    "kabz",
+    "constipation",
+    "कब्ज"
+   ]
+  },
+  {
+   "id": "acidity",
+   "hi": [
+    "अम्लपित्त",
+    "जलन",
+    "अपच"
+   ],
+   "alias": [
+    "acidity",
+    "heartburn",
+    "jalan",
+    "seene me jalan",
+    "apach",
+    "indigestion",
+    "gas",
+    "गैस",
+    "एसिडिटी",
+    "जलन"
+   ]
+  },
+  {
+   "id": "swelling",
+   "hi": [
+    "सूजन"
+   ],
+   "alias": [
+    "sujan",
+    "soojan",
+    "swelling",
+    "pair sujan",
+    "pairon me sujan",
+    "edema",
+    "सूजन"
+   ]
+  },
+  {
+   "id": "backache",
+   "hi": [
+    "पीठ दर्द",
+    "कमर दर्द"
+   ],
+   "alias": [
+    "kamar dard",
+    "peeth dard",
+    "back pain",
+    "backache",
+    "कमर दर्द",
+    "पीठ दर्द"
+   ]
+  },
+  {
+   "id": "pain",
+   "hi": [
+    "दर्द",
+    "पेट दर्द"
+   ],
+   "alias": [
+    "dard",
+    "pain",
+    "pet dard",
+    "pet me dard",
+    "stomach pain",
+    "cramp",
+    "cramps",
+    "दर्द"
+   ]
+  },
+  {
+   "id": "headache",
+   "hi": [
+    "सिर दर्द"
+   ],
+   "alias": [
+    "sir dard",
+    "sar dard",
+    "headache",
+    "सिर दर्द",
+    "सरदर्द"
+   ]
+  },
+  {
+   "id": "sleep",
+   "hi": [
+    "नींद",
+    "आराम"
+   ],
+   "alias": [
+    "neend",
+    "nind",
+    "sleep",
+    "sona",
+    "rest",
+    "aaram",
+    "आराम",
+    "नींद"
+   ]
+  },
+  {
+   "id": "exercise",
+   "hi": [
+    "व्यायाम",
+    "योग"
+   ],
+   "alias": [
+    "vyayam",
+    "exercise",
+    "yoga",
+    "walk",
+    "walking",
+    "tahalna",
+    "chalna",
+    "योग",
+    "व्यायाम"
+   ]
+  },
+  {
+   "id": "movement",
+   "hi": [
+    "हलचल"
+   ],
+   "alias": [
+    "halchal",
+    "hilna",
+    "movement",
+    "baby movement",
+    "fetal movement",
+    "kick",
+    "lat marna",
+    "हलचल"
+   ]
+  },
+  {
+   "id": "bleeding",
+   "hi": [
+    "रक्तस्राव",
+    "खून"
+   ],
+   "alias": [
+    "bleeding",
+    "khoon",
+    "blood",
+    "spotting",
+    "raktasrav",
+    "रक्तस्राव",
+    "खून"
+   ]
+  },
+  {
+   "id": "fever",
+   "hi": [
+    "बुखार"
+   ],
+   "alias": [
+    "bukhar",
+    "bukhaar",
+    "fever",
+    "बुखार"
+   ]
+  },
+  {
+   "id": "weight",
+   "hi": [
+    "वजन"
+   ],
+   "alias": [
+    "vajan",
+    "wajan",
+    "weight",
+    "weight gain",
+    "वजन"
+   ]
+  },
+  {
+   "id": "skin",
+   "hi": [
+    "त्वचा",
+    "खिंचाव के निशान"
+   ],
+   "alias": [
+    "twacha",
+    "skin",
+    "stretch marks",
+    "khinchav",
+    "nishan",
+    "त्वचा"
+   ]
+  },
+  {
+   "id": "urine",
+   "hi": [
+    "पेशाब"
+   ],
+   "alias": [
+    "peshab",
+    "pesab",
+    "urine",
+    "urination",
+    "पेशाब"
+   ]
+  },
+  {
+   "id": "mood",
+   "hi": [
+    "चिंता",
+    "तनाव",
+    "मन"
+   ],
+   "alias": [
+    "chinta",
+    "tension",
+    "stress",
+    "anxiety",
+    "mood",
+    "mann",
+    "तनाव",
+    "चिंता"
+   ]
+  },
+  {
+   "id": "travel",
+   "hi": [
+    "यात्रा"
+   ],
+   "alias": [
+    "yatra",
+    "safar",
+    "travel",
+    "journey",
+    "यात्रा"
+   ]
+  },
+  {
+   "id": "bath_care",
+   "hi": [
+    "दिनचर्या",
+    "स्नान"
+   ],
+   "alias": [
+    "dincharya",
+    "routine",
+    "nahana",
+    "bath",
+    "kapde",
+    "clothes",
+    "दिनचर्या"
+   ]
+  },
+  {
+   "id": "tests",
+   "hi": [
+    "जाँच",
+    "सोनोग्राफी",
+    "अल्ट्रासाउंड"
+   ],
+   "alias": [
+    "jaanch",
+    "janch",
+    "test",
+    "tests",
+    "sonography",
+    "ultrasound",
+    "scan",
+    "जाँच",
+    "सोनोग्राफी",
+    "अल्ट्रासाउंड"
+   ]
+  },
+  {
+   "id": "baby_growth",
+   "hi": [
+    "शिशु का विकास",
+    "गर्भ का विकास"
+   ],
+   "alias": [
+    "vikas",
+    "baby growth",
+    "fetal development",
+    "development",
+    "bachche ka vikas",
+    "shishu vikas",
+    "विकास"
+   ]
+  },
+  {
+   "id": "danger",
+   "hi": [
+    "खतरे के लक्षण",
+    "चिकित्सक"
+   ],
+   "alias": [
+    "danger",
+    "emergency",
+    "khatra",
+    "khatre",
+    "warning",
+    "doctor",
+    "dr",
+    "चेतावनी",
+    "खतरा"
+   ]
+  },
+  {
+   "id": "early_signs",
+   "hi": [
+    "गर्भधारण के लक्षण",
+    "लक्षण"
+   ],
+   "alias": [
+    "pregnancy signs",
+    "early signs",
+    "symptoms",
+    "lakshan",
+    "garbh lakshan",
+    "लक्षण"
+   ]
+  },
+  {
+   "id": "breast",
+   "hi": [
+    "स्तन"
+   ],
+   "alias": [
+    "stan",
+    "breast",
+    "स्तन"
+   ]
+  },
+  {
+   "id": "pregnancy_general",
+   "hi": [
+    "गर्भावस्था",
+    "गर्भिणी"
+   ],
+   "alias": [
+    "garbhavastha",
+    "garbh",
+    "pregnancy",
+    "pregnant",
+    "garbhini",
+    "गर्भावस्था",
+    "गर्भिणी"
+   ]
+  }
+ ]
+}
