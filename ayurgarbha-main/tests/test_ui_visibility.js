@@ -88,6 +88,16 @@ m8Hits.forEach((h) => {
   }
 });
 
+const textVerifiedCount = records.filter((r) => r.text_verified === true).length;
+const uiBlockedCount = records.filter((r) => r.ui_blocked === true).length;
+const unverifiedCount = records.filter((r) => !r.text_verified).length;
+assert.strictEqual(records.length, 77, "Expected 77 total records");
+assert.strictEqual(textVerifiedCount, 77, "Expected 77 text_verified=true records");
+assert.strictEqual(dbVerified.length, 49, "Expected 49 public DB.getVerifiedRecords()");
+assert.strictEqual(publicRecs.length, 49, "Expected 49 public DB.getRecords()");
+assert.strictEqual(uiBlockedCount, 28, "Expected 28 ui_blocked=true records");
+assert.strictEqual(unverifiedCount, 0, "Expected 0 unverified records");
+
 console.log(
-  `PASS: test_ui_visibility (total=${records.length}, dbVerified=${dbVerified.length}, publicGetRecords=${publicRecs.length}, uiBlocked=${records.filter((r) => r.ui_blocked).length}, unverified=${records.filter((r) => !r.text_verified).length})`
+  `PASS: test_ui_visibility (total=${records.length}, textVerified=${textVerifiedCount}, dbVerified=${dbVerified.length}, publicGetRecords=${publicRecs.length}, uiBlocked=${uiBlockedCount}, unverified=${unverifiedCount})`
 );

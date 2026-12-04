@@ -36,7 +36,7 @@ When the presenter's own computer is running the AI server, the Ask page can add
 ## Privacy & safety
 - No accounts, no analytics, no cookies for tracking. Name, age, LMP/month, weight log, water intake and EPDS answers stay in the browser's `localStorage`; **"मेरा डेटा मिटाएँ / Delete My Data"** erases them.
 - A consent screen explains the data practices, including the DPDP Act 2023.
-- **Verified Sanskrit only:** Sanskrit is displayed only for records with `text_verified === true`, tier A and not UI-blocked. Records about medicines, procedures, rituals or sex-determination (tier B/C) are suppressed.
+- **Verified Sanskrit only:** Sanskrit is displayed only for records with `text_verified === true`, tier A and not UI-blocked. Records about medicines, procedures, rituals or sex-determination (tier B/C) are suppressed. 49 records are shown in the app; 28 more are text-verified but hidden by design (medicinal/procedural/gender topics); none pending.
 - No drug doses, no diagnosis. Users are consistently asked to consult a qualified physician.
 
 ## Data sources

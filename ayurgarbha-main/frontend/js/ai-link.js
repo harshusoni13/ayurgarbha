@@ -156,7 +156,7 @@
     }
 
     const verifiedFromDb = db && db.getRecords
-      ? db.getRecords().filter((r) => r && r.tier === "A" && r.text_verified === true)
+      ? db.getRecords().filter((r) => r && r.tier === "A" && r.text_verified === true && r.ui_blocked !== true)
       : [];
     const topRecords = strictPool
       .map((r) => verifiedFromDb.find((v) => v.id === r.id) || r)
