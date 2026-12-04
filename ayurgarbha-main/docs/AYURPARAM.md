@@ -1,40 +1,16 @@
-# AyurParam Integration & Deployment Guide (`docs/AYURPARAM.md`)
+# AyurParam integration (`docs/AYURPARAM.md`)
 
-## 1. Model & Citation
-* **Model:** `bharatgenai/AyurParam` (~2.9B parameters, Apache-2.0 License)
-* **Paper / Model Card Reference:** [arXiv:2511.02374](https://arxiv.org/abs/2511.02374)
-* **BharatGen Naming Rules:** [bharatgen.com/licence/#names](https://bharatgen.com/licence/#names)
-* **Context Window:** 2048 tokens (`<context> {context} <user> {question} <assistant>`, `trust_remote_code=True`).
+## Model
+`bharatgenai/AyurParam` — ~2.9B-parameter bilingual (Hindi/English) Ayurveda language model by BharatGen, Apache-2.0, gated on Hugging Face. Context window 2048 tokens; prompt format `<context> … <user> … <assistant>`. Paper: arXiv:2511.02374. Naming: https://bharatgen.com/licence/#names
 
----
+## How the app uses it
+1. The app answers from **verified records** (client-side BM25) by default — zero third-party requests.
+2. If `frontend/ai-config.json` points to a reachable AI server, the app sends `{question, context}` (context = ≤2 relevant verified records, ≤800 chars, in the question's language). Nothing else leaves the device.
+3. The server (`ai-server/`) generates ≤160 tokens, then applies filters; a flagged answer is dropped and the app shows the verified answer instead.
+4. 25-second timeout; any failure → silent fallback.
 
-## 2. Modal GPU Server Setup (`modal_app/ayurparam_server.py`)
-1. Install and authenticate Modal CLI:
-   ```bash
-   pip install modal
-   modal setup
-   ```
-2. Create required Modal secrets (**never hardcode keys in code**):
-   ```bash
-   modal secret create huggingface HF_TOKEN=<your_hf_token>
-   modal secret create ayurgarbha-shared SHARED_SECRET=<your_random_shared_secret>
-   ```
-3. Deploy the Modal app (GPU `L4` with `bf16`, `container_idle_timeout=300` scale-to-zero):
-   ```bash
-   modal deploy modal_app/ayurparam_server.py
-   ```
-4. Copy the generated Modal endpoint URL (e.g., `https://<workspace>--ayurgarbha-ayurparam-ayurparammodel-generate.modal.run`).
+## Hosting used for demonstrations
+The model runs on the presenter's laptop GPU (8 GB VRAM, fp16 ≈ 5.8 GB) and is exposed through an ngrok tunnel with a fixed domain. Earlier hosting attempts (Modal, Hugging Face Spaces, Kaggle) were dropped because they need a payment card or are not permitted for serving; their files were removed.
 
----
-
-## 3. Vercel Proxy Setup (`api/ask.js`)
-In Vercel Project Settings → **Environment Variables**, add:
-* `AYURPARAM_URL`: The deployed Modal endpoint URL from step 2.
-* `AYURPARAM_SECRET`: The exact same value as `SHARED_SECRET` in `ayurgarbha-shared`.
-
-### Safety & Privacy Pipeline in `/api/ask`
-1. **Input & Rate Limit:** Accepts only `{ question, month, lang }` (max 500 chars; no name, age, or LMP). Rate-limited to **10 requests/minute/IP**.
-2. **Deterministic Red-Flag Check:** Emergency signs immediately return `108` referral without calling AyurParam.
-3. **BM25 Retrieval:** Selects top 3 `text_verified === true` Tier A records from `data/records.json`.
-4. **25s Timeout + Citation Validator:** Rejects any response containing unretrieved/hallucinated record IDs or raw shloka delimiters.
-5. **Extractive Fallback:** Any timeout, 401, empty output, or validation failure returns the verified DB excerpt with `source: "fallback"`.
+## Files
+`ai-server/server.py`, `ai-server/helpers.py`, `ai-server/test_helpers.py`, `frontend/ai-config.json`, `frontend/js/ai-link.js`, `frontend/js/query-normalize.js`, `frontend/data/aliases.json`.

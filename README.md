@@ -1,158 +1,57 @@
-# 🪷 AyurGarbha — AI Care Companion for Garbhini, Sutika & Navajata Paricharya
+# 🪷 AyurGarbha (आयुर्गर्भ) — Ayurveda Pregnancy Care Companion
 
-> **Integrative Maternal & Child Health System** bridging Classical Ayurvedic Antenatal & Postnatal Care (*Charaka Samhita & Sushruta Samhita*) with Modern Evidence-Based Obstetrics (*DC Dutta's Textbook of Obstetrics*).
+> **संक्षिप्त सार:** आयुर्गर्भ गर्भवती माताओं के लिए चरक व सुश्रुत संहिता (NIIMH e-Samhita) तथा WHO / MoHFW दिशानिर्देशों पर आधारित द्विभाषी (हिन्दी/अंग्रेज़ी) शैक्षिक मार्गदर्शन ऐप है। इसमें कोई खाता नहीं है, आपका व्यक्तिगत विवरण केवल आपके फ़ोन/ब्राउज़र में रहता है, और यह औषधि-मात्रा या चिकित्सीय निदान नहीं देता। किसी भी लक्षण या उपचार से पहले योग्य चिकित्सक से परामर्श करें।
 
-[![Live Web Application](https://img.shields.io/badge/Live%20App-Vercel-emerald?style=for-the-badge&logo=vercel)](https://ayurgarbha-frontend.vercel.app)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
-[![Samhitas Indexed](https://img.shields.io/badge/Corpus-Charaka%20%26%20Sushruta-amber?style=for-the-badge)](#-knowledge-grounding--clinical-scope)
-[![Privacy: DPDP Act 2023](https://img.shields.io/badge/Privacy-DPDP%20Act%202023%20Aligned-teal?style=for-the-badge)](#-dpdp-act-2023-alignment--data-privacy)
+**Live app:** https://ayurgarbha-frontend.vercel.app · **License:** MIT
 
-**Live Demo URL**: [https://ayurgarbha-frontend.vercel.app](https://ayurgarbha-frontend.vercel.app)
+AyurGarbha is a bilingual (Hindi default, English toggle) web app that gives **educational** pregnancy guidance grounded in the **Charaka Samhita** and **Sushruta Samhita**, alongside modern public-health guidance (WHO, MoHFW/NHM). It is account-less, privacy-first and works from the phone browser. It is **not** a medical device and gives no diagnosis or drug doses.
 
----
+## What the app contains (9 sections)
+1. **Garbhini Lakshana** — early, manifest and abnormal symptoms.
+2. **Do's & Don'ts** — general Ahara-Vihara rules and month-wise (Masanumasika) diet.
+3. **Psychology Boost** — Dauhrida guidance, Lotus-Om breathing practice, EPDS self-check with Tele-MANAS link.
+4. **Minor Discomforts** — gentle lifestyle guidance for common complaints.
+5. **High-Risk Signs** — rule-based red-flag checker with immediate hospital / 108 referral message.
+6. **Know Your Fetus (months 1–9)** — Samhita descriptions, modern developmental notes, Baby's Growth tab (size and weight *ranges*), 2D illustrations and an interactive 3D viewer.
+7. **Investigations & Immunization** — ANC visit schedule and trimester-wise tests, with sonography months highlighted.
+8. **FAQs** — 140 searchable bilingual FAQs.
+9. **Mother's Weight** — private weight log with gentle notices (stored only on the device) and a "where the weight goes" chart.
 
-## 🏛️ Clinical Scope & Grounding
+Home screen: animated mother illustration with a 3D mother-and-womb viewer, month-wise "this month" card (baby / mother).
 
-Maternal and neonatal healthcare in Ayurveda is structured as an unbroken physiological continuum:
-1. **Masanumasika Paricharya**: Month-by-month dietary, herbal, and lifestyle regimens from **Charaka Samhita (Sharira Sthana Ch. 4 & 8)** and **Sushruta Samhita (Sharira Sthana Ch. 2, 3 & 10)**.
-2. **Garbhopaghatakara Bhava Nivaran**: Rigorous avoidance of teratogenic, physical, and psychological stressors.
-3. **Sutika Paricharya**: 45-day postpartum recovery, uterine involution, and lactation promotion.
-4. **Navajata Shishu Paricharya**: Immediate neonatal care, resuscitation, and feeding protocols.
+## Ask AyurGarbha
+Type a question in Hindi, English or Hinglish. The app
+1. runs a **red-flag check first** (bleeding, reduced movements, etc. → "see a doctor now"),
+2. understands months / trimesters and topics through a search vocabulary (`aliases.json`),
+3. searches **49 verified Samhita records** with a client-side BM25 engine, ranking the record whose *main topic* matches above incidental mentions,
+4. shows the matching verified source(s); if nothing relevant is found it says so and shows related information instead of guessing.
 
-AyurGarbha indexes **88 verified knowledge chunks** directly from **Charaka Samhita** and **Sushruta Samhita**, correlated paragraph-by-paragraph with modern obstetric science from **DC Dutta's Textbook of Obstetrics** (8th/9th editions).
+### Optional AI answers (AyurParam) — off unless a presenter server is running
+When the presenter's own computer is running the AI server, the Ask page can add a short **AI-generated** answer (labelled "AI द्वारा बना / AI-generated") written by **AyurParam** (BharatGen, 2.9B bilingual Ayurveda language model, Apache-2.0), always shown **above the verified sources**, never instead of them.
+- **Where it runs:** on a laptop GPU using Hugging Face Transformers + PyTorch (`ayurgarbha-main/ai-server/`). The model weights are **not** in this repository. The laptop is reached through an ngrok tunnel; if the laptop is off or slow (25 s timeout) the app silently falls back to the verified-record answer.
+- **What is sent:** only the question text and at most ~800 characters of *verified record text*. **Never** name, age, LMP, weight log or anything from local storage. (Traffic passes through the tunnel provider in transit.) With no AI server there are **no third-party network requests**.
+- **Safety filters (a flagged AI answer is never shown):** dose / frequency patterns, Romanised-Hindi questions (the model cannot read them), risky terms (e.g. abortion-related), echoed prompt text or record IDs, mixed languages, answers with no overlap with the verified context, and any specific food / herb / medicine name that is not present in the verified context.
+- **Limits:** AyurParam is a small model; AI text is informational, may be incomplete, and is not medical advice.
 
----
+## Privacy & safety
+- No accounts, no analytics, no cookies for tracking. Name, age, LMP/month, weight log, water intake and EPDS answers stay in the browser's `localStorage`; **"मेरा डेटा मिटाएँ / Delete My Data"** erases them.
+- A consent screen explains the data practices, including the DPDP Act 2023.
+- **Verified Sanskrit only:** Sanskrit is displayed only for records with `text_verified === true`, tier A and not UI-blocked. Records about medicines, procedures, rituals or sex-determination (tier B/C) are suppressed.
+- No drug doses, no diagnosis. Users are consistently asked to consult a qualified physician.
 
-## 🌟 Key Architecture & Capabilities
+## Data sources
+Charaka Samhita and Sushruta Samhita (NIIMH e-Samhita); WHO Antenatal Care guidelines; MoHFW / NHM programmes (PMSMA, Anaemia Mukt Bharat, UIP); standard modern obstetric references. Full attributions: [`ayurgarbha-main/docs/CREDITS.md`](ayurgarbha-main/docs/CREDITS.md).
 
-### 1. Tri-Role Gateway Architecture
-- **🤰 Mother / Patient Self-Care Portal**:
-  - Enter **LMP (Last Menstrual Period)**, **Location**, **Current Ritu (Season)**, and multi-select **Presenting Complaints** to generate personalized monthly guidance (*Ksheera-Sarpi*, *Ahara-Vihara*), daily Dinacharya, and red-flag alerts.
-  - Sync with clinician or ASHA records in real-time using an **8-Character Share Code (`AG-XXXXXX`)**.
-- **👩‍⚕️ ASHA / ANM Field Worker Portal**:
-  - Dedicated community antenatal field workstation.
-  - **Risk Prioritization Directory**: Triages village mothers into **🚨 Red (Urgent Referral)**, **⚠️ Yellow (Close Monitor)**, and **✅ Green (Routine Care)** based on live vitals.
-  - **5-Field Mobile Quick Home Visit Tool**: Rapid entry for **Blood Pressure**, **Weight (kg)**, **Hemoglobin (Hb g/dl)**, **Fetal Movements**, and **Complaints/Observations** with deterministic red-flag detection.
-- **🩺 Doctor Clinical Workstation**:
-  - Comprehensive **Antenatal Care (ANC) Case Sheet** with 1-tap `+/-` steppers for **G-P-L-A** score, vitals, and Ayurvedic assessment (*Agni, Koshtha, Upadrava*).
-  - Generates secure **8-Character Share Codes (`AG-XXXXXX`)** with patient-safe data sharing (excluding private doctor notes).
-  - Sequential **Monthly Follow-Up Recorder (Visits 1 to 9)** with dedicated 8th-month *Ojas* care and 9th-month *Anuvasana Basti* & *Yoni Pichu* protocols.
-  - **Hospital-Grade A4 Printable Care Card**: Structured, print-ready ANC follow-up card with clinician signature lines.
+## Tech
+Vanilla JavaScript, HTML/CSS (no framework, no build step), `localStorage`, Three.js (3D viewers), client-side BM25 retrieval, static hosting on Vercel (root `ayurgarbha-main`, output `frontend`). AI server (optional): Python, Transformers, PyTorch, FastAPI.
 
----
-
-### 2. Clinical Safety Guardrails & Deterministic Red-Flag Engine
-
-Clinical safety is paramount in maternal healthcare. AyurGarbha operates a multi-layered guardrail pipeline:
-
-```
-[ User Query / Vitals Input ]
-            │
-            ▼
-┌─────────────────────────────────────────────────────────────┐
-│ 1. Deterministic Rule-Based Red-Flag Engine (Pre-AI)        │
-│    - Regex & Vitals Evaluator                               │
-│    - Triggers: Bleeding PV, Fluid Leak (PPROM), BP ≥ 140/90,│
-│      Hb < 9.0 g/dl, FHR < 110 or > 160, Reduced Movements   │
-└───────────────────────────┬─────────────────────────────────┘
-                            │
-              ┌─────────────┴─────────────┐
-              ▼                           ▼
-      [ Red Flags Found ]          [ Clean Query ]
-              │                           │
-              ▼                           ▼
-┌───────────────────────────┐ ┌───────────────────────────────┐
-│ 🚨 Critical Alert Banner  │ │ 2. Hybrid BM25 Retrieval      │
-│    - Hospital referral    │ │    - Scored against 88 chunks │
-│    - 108 Ambulance call   │ │    - Charaka & Sushruta only  │
-└───────────────────────────┘ └───────────────┬───────────────┘
-                                              │
-                              ┌───────────────┴───────────────┐
-                              ▼                               ▼
-                      [ Score ≥ 0.22 ]                [ Score < 0.22 ]
-                              │                               │
-                              ▼                               ▼
-               ┌───────────────────────────────┐ ┌──────────────────────────────┐
-               │ 3. AyurParam Synthesis Format │ │ 4. Honest Retrieval Fallback │
-               │    - Direct Answer            │ │    "इसका उत्तर उपलब्ध        │
-               │    - Sanskrit Shloka + IAST   │ │     संहिता-पाठ में नहीं है,   │
-               │    - DC Dutta Correlation     │ │     योग्य चिकित्सक से        │
-               │    - Dosage Guardrails        │ │     परामर्श लें।"           │
-               └───────────────────────────────┘ └──────────────────────────────┘
-```
-
-- **Strict Dosage Guardrail**: Every formulation is accompanied by *"मात्रा लेने से पहले योग्य आयुर्वेदिक चिकित्सक से परामर्श लें (Consult a qualified Ayurvedic physician before taking any dosage)"*, and allopathic drug dosages are suppressed from patient self-care views.
-- **Honest Retrieval Fallback**: Unrelated or out-of-corpus queries (e.g. quantum physics, unrelated medications) do not hallucinate; they cleanly return the authentic Samhita non-indexed notice.
-
----
-
-### 3. One-Click Judge Demo Mode (Zero Login Required)
-
-Designed for evaluators, hackathon judges, and rapid video walkthroughs:
-- Click **"🎬 Demo देखें (Judge Demo)"** on the gateway.
-- Instantly switch between **5 Local Presets** running 100% in-browser with zero authentication and zero Firestore writes:
-  1. **🤰 Month 5 · Charaka Samhita (Panchama Masa)**: 20 Weeks gestation, Grishma Ritu, Ksheera-Sarpi regimen, fetal mind awakening, and TIFFA scan correlation.
-  2. **🤰 Month 8 · Sushruta Samhita (Ashtama Masa)**: 34 Weeks gestation, Sharad Ritu, Asthapana & Anuvasana Basti protocol, labile Ojas dynamics.
-  3. **🤱 Sutika Paricharya (Postnatal 45-Day Care)**: Day 12 Postpartum, Bala Taila Abhyanga, Dashamoola Kwatha, Udaraveshtana, and galactagogues.
-  4. **🩺 Doctor Clinical Workstation**: ANC Case Sheet, G-P-L-A vitals, Agni/Koshtha, 8-character Share Code, and A4 printable care card.
-  5. **👩‍⚕️ ASHA Field Worker Triage**: Village mother directory with Red (Urgent Referral), Yellow (Close Monitor), and Green (Routine Care) risk categorization, plus 5-field home visit entry.
-
----
-
-### 4. Bilingual Interface (English | हिन्दी)
-
-- Instant **EN | हिं** language toggle in the header.
-- Translates hero text, role selection, navigation tabs, clinical cards, disclaimer banners, triage checkers, and interactive Q&A.
-
----
-
-### 5. 🔒 DPDP Act 2023 Alignment & Data Privacy
-
-AyurGarbha adheres to India's **Digital Personal Data Protection Act (DPDP Act 2023)**:
-- **Local-First Storage**: All maternal self-care records, LMP, and Dinacharya checklists reside in the user's browser (IndexedDB / LocalStorage).
-- **Patient-Safe Cloud Sharing**: Cloud sync occurs only when explicitly authenticated or shared via an 8-character Share Code (`AG-XXXXXX`). Private clinician consultation notes are stored in doctor-only collections and never exposed to the public share code.
-- **Right to Erasure ("मेरा डेटा मिटाएँ")**: Accessible from the entry gateway and privacy modal, allowing users to permanently purge all cached personal data and credentials in one click.
-
----
-
-### 6. Phase 2 Roadmap: AyurParam 2.9B LLM Integration
-
-The current Phase 1 implementation uses a lightweight, client-side BM25 hybrid retrieval engine (<10ms latency). 
-
-Phase 2 will introduce an optional backend connection to **AyurParam 2.9B**, a specialized Ayurvedic SLM (Small Language Model) fine-tuned on classical Sanskrit treatises and clinical Charaka-Sushruta commentaries, while maintaining the deterministic pre-RAG safety guardrails.
-
----
-
-## 🛠️ Technology Stack
-
-| Layer | Technologies |
-|---|---|
-| **Frontend UI** | HTML5, Modern CSS3 (Glassmorphism, Dark/Light theme, Print Stylesheet), Vanilla JavaScript (ES2022) |
-| **Hosting & CDN** | Vercel Serverless Edge (`https://ayurgarbha-frontend.vercel.app`) |
-| **Database & Sync** | Firebase Firestore (Offline-first IndexedDB persistence, scoped role queries) |
-| **Authentication** | Firebase Auth (Google Sign-In + Anonymous Fallback) |
-| **Knowledge Retrieval** | Client-Side In-Memory BM25 Hybrid Engine (Charaka & Sushruta Samhitas, DC Dutta) |
-| **Safety Pipeline** | Deterministic Regex & Vitals Pre-RAG Red-Flag Engine |
-
----
-
-## 🚀 Local Development Setup
-
-To run AyurGarbha locally:
-
+## Run & test
 ```bash
-# Clone the repository
-git clone https://github.com/harshusoni13/ayurgarbha.git
-cd ayurgarbha/ayurgarbha-app
-
-# Serve frontend using any static web server
-python -m http.server 5500 --directory frontend
+python -m http.server 8080 --directory ayurgarbha-main/frontend      # open http://localhost:8080
+cd ayurgarbha-main
+node tests/test_ui_visibility.js && node tests/test_growth_data.js && node tests/test_ai_link.js && node tests/test_query_normalize.js
 ```
+AI server: see [`ayurgarbha-main/ai-server/README.md`](ayurgarbha-main/ai-server/README.md).
 
-Open `http://localhost:5500` in your browser.
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+## License
+MIT — see [LICENSE](LICENSE).
