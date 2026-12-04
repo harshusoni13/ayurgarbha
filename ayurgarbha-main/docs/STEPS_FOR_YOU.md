@@ -1,3 +1,5 @@
+NOTE: historical planning notes; the current app is account-less (no Firebase/roles).
+
 # आपके लिए स्टेप-बाय-स्टेप (नए लोगों के लिए)
 
 ## भाग A: आपको क्या करना है (क्रम से)

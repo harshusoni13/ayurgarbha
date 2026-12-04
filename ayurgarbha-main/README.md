@@ -1,59 +1,56 @@
-# 🪷 AyurGarbha — Ayurveda Pregnancy Care Companion (Charaka & Sushruta)
+# 🪷 AyurGarbha (आयुर्गर्भ) — Ayurveda Pregnancy Care Companion
 
-> **संक्षिप्त सार (हिन्दी):** आयुर्गर्भ गर्भवती माताओं के लिए चरक संहिता एवं सुश्रुत संहिता (NIIMH e-Samhita) तथा आधुनिक जन-स्वास्थ्य दिशानिर्देशों (WHO / MoHFW) पर आधारित एक द्विभाषी (हिन्दी/अंग्रेज़ी) शैक्षिक मार्गदर्शन ऐप है। यह पूर्णतः स्थानीय (`localStorage`) रूप से चलता है, इसमें कोई खाता या बाहरी नेटवर्क अनुरोध नहीं है, और यह किसी भी प्रकार की चिकित्सीय सलाह या औषधि-मात्रा नहीं देता। किसी भी आपातकालीन लक्षण या उपचार से पूर्व योग्य चिकित्सक से परामर्श अवश्य लें।
+> **संक्षिप्त सार:** आयुर्गर्भ गर्भवती माताओं के लिए चरक व सुश्रुत संहिता (NIIMH e-Samhita) तथा WHO / MoHFW दिशानिर्देशों पर आधारित द्विभाषी (हिन्दी/अंग्रेज़ी) शैक्षिक मार्गदर्शन ऐप है। इसमें कोई खाता नहीं है, आपका व्यक्तिगत विवरण केवल आपके फ़ोन/ब्राउज़र में रहता है, और यह औषधि-मात्रा या चिकित्सीय निदान नहीं देता। किसी भी लक्षण या उपचार से पहले योग्य चिकित्सक से परामर्श करें।
 
----
+**Live app:** https://ayurgarbha-frontend.vercel.app · **License:** MIT
 
-## Overview
+AyurGarbha is a bilingual (Hindi default, English toggle) web app that gives **educational** pregnancy guidance grounded in the **Charaka Samhita** and **Sushruta Samhita**, alongside modern public-health guidance (WHO, MoHFW/NHM). It is account-less, privacy-first and works from the phone browser. It is **not** a medical device and gives no diagnosis or drug doses.
 
-**AyurGarbha** is a bilingual (Hindi default + English toggle), static web application providing educational maternal care guidance grounded in **Charaka Samhita** and **Sushruta Samhita** alongside **WHO** and **MoHFW / NHM** antenatal guidance.
+## What the app contains (9 sections)
+1. **Garbhini Lakshana** — early, manifest and abnormal symptoms.
+2. **Do's & Don'ts** — general Ahara-Vihara rules and month-wise (Masanumasika) diet.
+3. **Psychology Boost** — Dauhrida guidance, Lotus-Om breathing practice, EPDS self-check with Tele-MANAS link.
+4. **Minor Discomforts** — gentle lifestyle guidance for common complaints.
+5. **High-Risk Signs** — rule-based red-flag checker with immediate hospital / 108 referral message.
+6. **Know Your Fetus (months 1–9)** — Samhita descriptions, modern developmental notes, Baby's Growth tab (size and weight *ranges*), 2D illustrations and an interactive 3D viewer.
+7. **Investigations & Immunization** — ANC visit schedule and trimester-wise tests, with sonography months highlighted.
+8. **FAQs** — 140 searchable bilingual FAQs.
+9. **Mother's Weight** — private weight log with gentle notices (stored only on the device) and a "where the weight goes" chart.
 
-### Key Features
-- **8 Guided Sections**:
-  1. **Garbhini Lakshana**: Early (`Sadyogrihita`), manifest (`Vyakta`), and abnormal symptoms.
-  2. **Do's & Don'ts**: General `Ahara-Vihara` rules, month-wise *Masanumasika Paricharya*, and the institutional **Suprajaa** month-wise diet table (Months 1–9).
-  3. **Psychology Boost**: *Dauhrida* guidance, **Lotus-Om Breathing Practice** (configurable pace + optional local Om chant audio), and **EPDS** self-check with Tele-MANAS helpline link.
-  4. **Minor Discomforts**: Gentle lifestyle guidance for common discomforts (`Chhardi`, swelling, constipation, headache, insomnia, backache).
-  5. **High-Risk Signs (Upadrava)**: Rule-based red-flag symptom checker and immediate **108** ambulance / hospital referral banner.
-  6. **Know Your Fetus (Months 1–9)**: Month-wise Samhita descriptions, modern developmental notes, high-resolution 2D illustrations, and an interactive **3D Fetus Viewer**.
-  7. **Investigations & Immunization**: ANC visit schedules, trimester-wise investigations, and immunization/supplementation overview.
-  8. **FAQs**: 140 searchable bilingual pregnancy and delivery FAQs with verified Samhita references.
-- **Home Interactive Mother View**: Animated 2D illustration with lazy-loaded interactive **3D Mother & Womb Viewer** (with month preview stepper and expanded modal).
-- **Ask AyurGarbha**: Client-side BM25 Samhita search with pre-search red-flag symptom gating (and an optional configurable `AI_ASK_ENDPOINT` switch for future AI integration).
+Home screen: animated mother illustration with a 3D mother-and-womb viewer, month-wise "this month" card (baby / mother).
 
----
+## Ask AyurGarbha
+Type a question in Hindi, English or Hinglish. The app
+1. runs a **red-flag check first** (bleeding, reduced movements, etc. → "see a doctor now"),
+2. understands months / trimesters and topics through a search vocabulary (`aliases.json`),
+3. searches **49 verified Samhita records** with a client-side BM25 engine, ranking the record whose *main topic* matches above incidental mentions,
+4. shows the matching verified source(s); if nothing relevant is found it says so and shows related information instead of guessing.
 
-## Privacy & Architecture
-- **No Accounts / No Tracking**: Zero user registration, zero analytics, and 0 external requests by default; only the question text is sent when the AI server is on.
-- **Local-Only Storage**: Profile details (name, age, LMP/month), water intake, EPDS answers, and language preference are stored exclusively in browser `localStorage` and can be erased anytime via **"मेरा डेटा मिटाएँ / Delete My Data"**.
+### Optional AI answers (AyurParam) — off unless a presenter server is running
+When the presenter's own computer is running the AI server, the Ask page can add a short **AI-generated** answer (labelled "AI द्वारा बना / AI-generated") written by **AyurParam** (BharatGen, 2.9B bilingual Ayurveda language model, Apache-2.0), always shown **above the verified sources**, never instead of them.
+- **Where it runs:** on a laptop GPU using Hugging Face Transformers + PyTorch (`ai-server/`). The model weights are **not** in this repository. The laptop is reached through an ngrok tunnel; if the laptop is off or slow (25 s timeout) the app silently falls back to the verified-record answer.
+- **What is sent:** only the question text and at most ~800 characters of *verified record text*. **Never** name, age, LMP, weight log or anything from local storage. (Traffic passes through the tunnel provider in transit.) With no AI server there are **no third-party network requests**.
+- **Safety filters (a flagged AI answer is never shown):** dose / frequency patterns, Romanised-Hindi questions (the model cannot read them), risky terms (e.g. abortion-related), echoed prompt text or record IDs, mixed languages, answers with no overlap with the verified context, and any specific food / herb / medicine name that is not present in the verified context.
+- **Limits:** AyurParam is a small model; AI text is informational, may be incomplete, and is not medical advice.
 
-## Safety Rules
-- **Verified Sanskrit Only**: Sanskrit verses are displayed only when `text_verified === true`, `tier === "A"`, and `ui_blocked !== true`.
-- **Tier B/C Suppressed**: Records involving medicines, procedures, rituals, or sex-determination (`Tier B` / `Tier C`) are blocked from public display (`ui_blocked: true`).
-- **No Drug Dosages / No Medical Diagnosis**: Educational and health-promotion guidance only; users are consistently advised to consult a qualified physician.
+## Privacy & safety
+- No accounts, no analytics, no cookies for tracking. Name, age, LMP/month, weight log, water intake and EPDS answers stay in the browser's `localStorage`; **"मेरा डेटा मिटाएँ / Delete My Data"** erases them.
+- A consent screen explains the data practices, including the DPDP Act 2023.
+- **Verified Sanskrit only:** Sanskrit is displayed only for records with `text_verified === true`, tier A and not UI-blocked. Records about medicines, procedures, rituals or sex-determination (tier B/C) are suppressed.
+- No drug doses, no diagnosis. Users are consistently asked to consult a qualified physician.
 
-## Data Sources
-- **Classical Texts**: Charaka Samhita & Sushruta Samhita (sourced via **NIIMH e-Samhita**).
-- **Modern Public Health Guidance**: **WHO** Antenatal Care Guidelines and **MoHFW / NHM** (PMSMA, Anaemia Mukt Bharat, UIP).
-- *(Book and asset attributions are listed in `docs/CREDITS.md`.)*
+## Data sources
+Charaka Samhita and Sushruta Samhita (NIIMH e-Samhita); WHO Antenatal Care guidelines; MoHFW / NHM programmes (PMSMA, Anaemia Mukt Bharat, UIP); standard modern obstetric references. Full attributions: [`docs/CREDITS.md`](docs/CREDITS.md).
 
----
+## Tech
+Vanilla JavaScript, HTML/CSS (no framework, no build step), `localStorage`, Three.js (3D viewers), client-side BM25 retrieval, static hosting on Vercel (root `ayurgarbha-main`, output `frontend`). AI server (optional): Python, Transformers, PyTorch, FastAPI.
 
-## Running & Deployment
-AyurGarbha is a 100% static frontend application:
-- **Local Preview**: Serve `ayurgarbha-main/frontend` with any static HTTP server (e.g., `python -m http.server 8080 --directory frontend`).
-- **Vercel Deployment**: Root directory `ayurgarbha-main`, Output directory `frontend`, no build step required.
-
-## Testing
-Run the data-visibility and safety-gate test suite:
+## Run & test
 ```bash
-node tests/test_ui_visibility.js
+python -m http.server 8080 --directory frontend      # open http://localhost:8080
+node tests/test_ui_visibility.js && node tests/test_growth_data.js && node tests/test_ai_link.js && node tests/test_query_normalize.js
 ```
+AI server: see [`ai-server/README.md`](ai-server/README.md).
 
-## Credits
-- **Mother-Baby Background Logo & 2D Illustrations** (`assets/img/mother-baby-bg.webp`, `assets/img/mother-2d.webp`, `assets/fetus/month-1..9.webp`): AI-generated (Gemini) by the project team.
-- **3D Fetus & Mother Viewers** (`js/fetus-3d-viewer.js`, `js/mother-3d-viewer.js`): Custom Three.js components supplied by the project team.
-- **Three.js** (`vendor/three.module.js`): MIT License, © three.js authors (see `frontend/vendor/LICENSE`).
-- **Om Audio** (`assets/audio/om-chant.mp3`): kalsstockmedia (Pixabay, ID 229614), downloaded 28/11/2026.
-- **Full Attributions**: See `docs/CREDITS.md`.
-
+## License
+MIT — see [LICENSE](../LICENSE).

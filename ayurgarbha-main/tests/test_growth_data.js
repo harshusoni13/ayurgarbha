@@ -1,9 +1,10 @@
 const fs = require("fs");
+const path = require("path");
 const assert = require("assert");
 
 const paths = [
-  "A:/ayurgarbha/ayurgarbha-main/ayurgarbha-main/frontend/data/growth.json",
-  "A:/ayurgarbha/ayurgarbha-main/ayurgarbha-main/data/growth.json"
+  path.join(__dirname, "..", "frontend", "data", "growth.json"),
+  path.join(__dirname, "..", "data", "growth.json")
 ];
 
 const expectedWeights = {
