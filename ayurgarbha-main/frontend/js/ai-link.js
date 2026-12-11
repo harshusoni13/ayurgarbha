@@ -97,6 +97,109 @@
     return trimToSentence(parts.join(" "), AI_MAX_CONTEXT_CHARS);
   }
 
+  async function callAi(fetchFn, base, payload, timeoutMs) {
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || AI_TIMEOUT_MS) : null;
+    try {
+      const resp = await fetchFn(`${base}/ask`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "1"
+        },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (!resp || !resp.ok) return "";
+      const data = await resp.json();
+      const ans = data && typeof data.answer === "string" ? data.answer.trim() : "";
+      if (
+        data &&
+        data.ok === true &&
+        data.flagged === false &&
+        ans.length >= AI_MIN_ANSWER_CHARS &&
+        !AI_RAW_ID_RE.test(ans) &&
+        !ans.includes("---")
+      ) {
+        return ans;
+      }
+      return "";
+    } catch (e) {
+      return "";
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  // FAQ path: used only when the Samhita records have no strict match for the question.
+  async function answerFromFaq(question, norm, scriptKind, localRes, o, db, fetchFn) {
+    const faqLib = o.faqSearch || (typeof window !== "undefined" ? window.FaqSearch : null);
+    const faqList = db && db.getFaq ? db.getFaq() : [];
+    if (!faqLib || !faqLib.search || !Array.isArray(faqList) || !faqList.length) return null;
+    if (faqLib.__src !== faqList) {
+      faqLib.setFaqs(faqList);
+      faqLib.__src = faqList;
+    }
+    const hits = faqLib.search(question, {
+      months: norm && norm.months ? norm.months : [],
+      hiTerms: norm && norm.hiTerms ? norm.hiTerms : [],
+      profileMonth: o.month || null,
+      top_k: 3
+    });
+    if (!hits.length) return null;
+
+    // Who wins, the Samhita record match or the FAQ? A FAQ must be a clear match; a weak
+    // record match (low normalized score) gives way to a decent FAQ match.
+    const ragTop = Array.isArray(localRes.scores) && localRes.scores.length
+      ? Math.max.apply(null, localRes.scores.map((x) => x.score || 0))
+      : 0;
+    const strictPoolNow = Array.isArray(localRes.strictRecords) ? localRes.strictRecords : localRes.records;
+    const noRecord =
+      localRes.out_of_corpus ||
+      localRes.low_relevance_fallback ||
+      !strictPoolNow ||
+      !strictPoolNow.length;
+    const cov = hits[0].coverage;
+    if (!(noRecord || cov >= 0.85 || (cov >= 0.5 && ragTop < 0.7))) return null;
+
+    const uiEn = (o.lang || "hi") === "en";
+    const top = hits[0].faq;
+    const linked = (Array.isArray(top.record_ids) ? top.record_ids : [])
+      .map((id) => (db && db.getRecordById ? db.getRecordById(id) : null))
+      .filter((r) => r && r.tier === "A" && r.ui_blocked !== true);
+    const result = {
+      red_flag_blocked: false,
+      red_flag_eval: null,
+      out_of_corpus: false,
+      direct_answer: uiEn ? (top.a_en || top.a_hi || "") : (top.a_hi || ""),
+      records: linked,
+      faq_hits: hits.map((h) => h.faq),
+      filters: localRes.filters || {},
+      source: "faq"
+    };
+    if (!result.direct_answer) return null;
+
+    // Optional: let the AI rephrase the FAQ answer (same server, same filters, same fallback).
+    let questionToSend = String(question || "").trim();
+    if (scriptKind === "hinglish") {
+      if (!norm || !norm.hiQuery) return result;
+      questionToSend = norm.hiQuery;
+    }
+    const ctxEn = scriptKind === "english";
+    const ctxBody = ctxEn ? top.a_en : top.a_hi;
+    if (!ctxBody) return result;
+    const context = trimToSentence(ctxBody, AI_MAX_CONTEXT_CHARS);
+    if (!context || !fetchFn) return result;
+    const base = await resolveAiBase(fetchFn);
+    if (!base) return result;
+    const ans = await callAi(fetchFn, base, { question: questionToSend, context }, o.timeoutMs);
+    if (ans) {
+      result.direct_answer = ans;
+      result.source = "ai";
+    }
+    return result;
+  }
+
   async function askWithAiFallback(question, opts) {
     const o = opts || {};
     const rag = o.rag || (typeof window !== "undefined" ? window.RAG : null);
@@ -132,15 +235,19 @@
       return localRes;
     }
 
-    // Only call AI when there is at least one strict-gated relevant record
-    if (localRes.out_of_corpus || localRes.low_relevance_fallback || !localRes.records || !localRes.records.length) {
-      return localRes;
-    }
-
     const strictPool = Array.isArray(localRes.strictRecords) ? localRes.strictRecords : localRes.records;
-    if (!strictPool.length) {
-      return localRes;
-    }
+    const noStrictRecord =
+      localRes.out_of_corpus ||
+      localRes.low_relevance_fallback ||
+      !localRes.records ||
+      !localRes.records.length ||
+      !strictPool ||
+      !strictPool.length;
+
+    // FAQ path: no strict Samhita match, or a FAQ that clearly fits the question better.
+    const faqRes = await answerFromFaq(question, norm, scriptKind, localRes, o, db, fetchFn);
+    if (faqRes) return faqRes;
+    if (noStrictRecord) return localRes;
 
     let questionToSend = String(question || "").trim();
     if (scriptKind === "hinglish") {
@@ -170,45 +277,19 @@
     }
     const payload = { question: questionToSend, context };
 
-    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
-    const timer = ctrl ? setTimeout(() => ctrl.abort(), o.timeoutMs || AI_TIMEOUT_MS) : null;
-    try {
-      const resp = await fetchFn(`${base}/ask`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "ngrok-skip-browser-warning": "1"
-        },
-        body: JSON.stringify(payload),
-        signal: ctrl ? ctrl.signal : undefined
-      });
-      if (!resp || !resp.ok) return localRes;
-      const data = await resp.json();
-      const ans = data && typeof data.answer === "string" ? data.answer.trim() : "";
-      if (
-        data &&
-        data.ok === true &&
-        data.flagged === false &&
-        ans.length >= AI_MIN_ANSWER_CHARS &&
-        !AI_RAW_ID_RE.test(ans) &&
-        !ans.includes("---")
-      ) {
-        return {
-          red_flag_blocked: false,
-          red_flag_eval: null,
-          out_of_corpus: false,
-          direct_answer: ans,
-          records: localRes.records || [],
-          filters: localRes.filters || {},
-          source: "ai"
-        };
-      }
-      return localRes;
-    } catch (e) {
-      return localRes;
-    } finally {
-      if (timer) clearTimeout(timer);
+    const aiAns = await callAi(fetchFn, base, payload, o.timeoutMs);
+    if (aiAns) {
+      return {
+        red_flag_blocked: false,
+        red_flag_eval: null,
+        out_of_corpus: false,
+        direct_answer: aiAns,
+        records: localRes.records || [],
+        filters: localRes.filters || {},
+        source: "ai"
+      };
     }
+    return localRes;
   }
 
   window.AyurGarbhaAI = {

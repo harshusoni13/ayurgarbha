@@ -326,7 +326,17 @@
       id: "fetal_movement",
       hi: "शिशु की हलचल कम होना",
       en: "Reduced or absent fetal movements",
-      pattern: /reduced movement|decreased movement|no movement|absent movement|less kick|कम हलचल|हलचल कम|हिल नहीं रहा/i
+      pattern: /reduced movement|decreased movement|no movement|absent movement|less kick|कम हलचल|हलचल कम|हिल नहीं रहा/i,
+      // "can't feel the baby move" style wording; only an alert from month 5 (or when month is unknown)
+      patternLate: [
+        /(?:not|n't|unable|cannot|never|no longer)\W+(?:\w+\W+){0,3}(?:feel|felt|sense)\W+(?:\w+\W+){0,4}(?:movements?|move|moving|kicks?|kicking)/i,
+        /(?:baby|fetus|foetus)\W+(?:\w+\W+){0,3}(?:not|n't|stopped|barely)\W+(?:\w+\W+){0,2}(?:moving|move|kicking|kick)/i,
+        /(?:movements?|kicks)\W+(?:\w+\W+){0,3}(?:stopped|reduced|decreased|decreasing|less|absent|gone|missing)/i,
+        /(?:हलचल|हरकत|किक|लात)[^।?\n]{0,20}(?:नहीं|बंद|कम)/,
+        /(?:बच्चा|शिशु|बच्चे)[^।?\n]{0,15}(?:हिल|हलचल|लात|किक)[^।?\n]{0,12}(?:नहीं|बंद)/,
+        /(?:halchal|hilna|hil raha|movement|kick)[^.?\n]{0,18}(?:nahi|nahin|band|kam)/i,
+        /(?:baby|bachcha|bachha|bacha)[^.?\n]{0,12}(?:hil|move|kick)[^.?\n]{0,10}(?:nahi|nahin)/i
+      ]
     },
     {
       id: "fever",
@@ -385,6 +395,21 @@
       : "In case of vaginal bleeding, fluid leak, severe headache, blurred vision, seizures, high fever, or severe abdominal pain, call 108 or go to the nearest hospital immediately.";
   }
 
+  // Month named in the question wins over the profile month; unknown month stays on the safe side.
+  function lateFetalMovementAllowed(txt, profileMonth) {
+    let qm = null;
+    try {
+      const n = window.AyurQueryNormalize && window.AyurQueryNormalize.normalizeQuery
+        ? window.AyurQueryNormalize.normalizeQuery(txt)
+        : null;
+      if (n && n.months && n.months.length) qm = Math.min.apply(null, n.months);
+    } catch (e) {
+      qm = null;
+    }
+    const m = qm != null ? qm : profileMonth;
+    return m == null || m >= 5;
+  }
+
   function evaluateRedFlags({ text = "", selectedIds = [] } = {}) {
     const alerts = [];
     const seen = new Set();
@@ -395,7 +420,10 @@
 
     HIGH_RISK_LIST.forEach((rf) => {
       const matchedId = sel.includes(rf.id) && (rf.id !== "fetal_movement" || allowFetalMovementChecklist);
-      const matchedTxt = txt ? rf.pattern.test(txt) : false;
+      let matchedTxt = txt ? rf.pattern.test(txt) : false;
+      if (!matchedTxt && txt && rf.patternLate && lateFetalMovementAllowed(txt, m)) {
+        matchedTxt = rf.patternLate.some((re) => re.test(txt));
+      }
       if ((matchedId || matchedTxt) && !seen.has(rf.id)) {
         seen.add(rf.id);
         alerts.push({ id: rf.id, hi: rf.hi, en: rf.en });
@@ -2496,6 +2524,29 @@
     } else if (res) {
       if (res.red_flag_blocked && res.red_flag_eval) {
         outHTML = res.red_flag_eval.bannerHTML(S.lang);
+      } else if (res.faq_hits && res.faq_hits.length) {
+        const isAiF = res.source === "ai";
+        const f0 = res.faq_hits[0];
+        const fq = (f) => (isHi ? f.q_hi : (f.q_en || f.q_hi));
+        const fa = (f) => (isHi ? f.a_hi : (f.a_en || f.a_hi));
+        const others = res.faq_hits.slice(1);
+        outHTML = `
+        <div class="glass answer mt">
+          <div class="row between">
+            <span class="chip chip-ok src-badge">${E(isAiF ? (isHi ? "AI द्वारा बना" : "AI-generated") : (isHi ? "FAQ से उत्तर" : "From FAQ"))}</span>
+            <span class="chip small">${E(f0.ref || `Q-${f0.n}`)}</span>
+          </div>
+          <p class="mt" style="font-size:1rem;line-height:1.6;">${E(res.direct_answer)}</p>
+          <p class="small muted mb0">⚕️ ${isHi ? "किसी भी औषधि या आहार परिवर्तन से पहले चिकित्सक से पूछें।" : "Consult a qualified physician before starting any remedy or dietary change."}</p>
+          <h4 class="mt">${isHi ? "मिलता-जुलता FAQ" : "Matching FAQ"}</h4>
+          <div class="faq-card">
+            <h4 class="mb0">${E(fq(f0))}</h4>
+            ${isAiF ? `<p class="mt mb0">${E(fa(f0))}</p>` : ""}
+            ${f0.ayur_ref ? `<p class="small muted mt mb0">📜 <b>${isHi ? "आयुर्वेद संदर्भ:" : "Ayurveda Ref:"}</b> ${E(isHi ? f0.ayur_ref : formatAyurRefEn(f0.ayur_ref))}</p>` : ""}
+          </div>
+          ${others.length ? `<p class="small muted mt mb0"><b>${isHi ? "और संबंधित प्रश्न:" : "Related questions:"}</b></p><ul class="small muted mt mb0">${others.map((f) => `<li>${E(fq(f))}</li>`).join("")}</ul>` : ""}
+          ${(res.records || []).length ? `<h4 class="mt">${isHi ? "सत्यापित संहिता संदर्भ" : "Verified Samhita Citations"}</h4>${renderRecordList(res.records || [])}` : ""}
+        </div>`;
       } else if (res.out_of_corpus) {
         outHTML = `
         <div class="warn-card mt">
