@@ -1781,3 +1781,16 @@ input, select, textarea {
 .ask-clear-btn[hidden] {
   display: none;
 }
+
+/* ---- Plain-language hints (layman meaning) ---- */
+.gl-hint { color: var(--emerald-d); font-size: .92em; font-weight: 500; opacity: .95; }
+.gl-box { margin: 10px 0 12px; padding: 12px 14px; border-radius: 12px; background: rgba(4,120,87,.08); border: 1px dashed rgba(4,120,87,.45); }
+.gl-box p { margin: 0 0 6px; }
+.gl-box p:last-child { margin-bottom: 0; }
+.gl-details { margin-top: 14px; }
+.gl-details summary { cursor: pointer; font-weight: 700; color: var(--emerald-d); }
+.gl-list { list-style: none; padding: 0; margin: 10px 0 0; max-height: 340px; overflow: auto; }
+.gl-list li { margin: 6px 0; padding: 6px 0; border-top: 1px solid var(--line); font-size: .92rem; }
+.mr-on #mrBtn { background: var(--emerald); color: #fff; }
+.def-text { margin: 4px 0 14px; }
+.def-text p { margin: 0 0 8px; line-height: 1.7; }

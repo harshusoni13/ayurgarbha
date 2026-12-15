@@ -1127,6 +1127,34 @@
     <button type="button" class="floating-home-btn no-print" data-action="go-home" aria-label="${isHi ? "होम पर लौटें" : "Back to Home"}" title="${isHi ? "होम पर लौटें" : "Back to Home"}">🏠</button>`;
   }
 
+  /* Plain-language boxes for Section 1 (layman explanation, HI/EN) */
+  function plainBox(kind) {
+    const isHi = S.lang === "hi";
+    const T = {
+      sadyo: {
+        hi: ["<b>सद्योगृहीत गर्भा</b> का अर्थ है वह महिला जिसने <b>अभी-अभी गर्भ धारण किया है</b>। “सद्यः” यानी अभी-अभी, और “गृहीत” यानी ग्रहण किया हुआ। यह गर्भ ठहरने के बाद के पहले कुछ दिनों की शुरुआती अवस्था है।", "इस समय शरीर कुछ हल्के संकेत दे सकता है, जैसे मुँह में पानी आना, थकान, शरीर में भारीपन और ऊँघ। ये संकेत हर महिला में नहीं होते। पक्की जानकारी प्रेग्नेंसी टेस्ट या डॉक्टर की जाँच से मिलती है।"],
+        en: ["<b>Sadyogrihita Garbha</b> means a woman who has <b>only just conceived</b>. “Sadyah” means just now, and “grihita” means taken or received. It is the very early stage, the first few days after conception.", "At this time the body may give a few mild hints, such as extra saliva, tiredness, a heavy feeling and drowsiness. Not every woman feels these. A pregnancy test or a doctor’s check gives the sure answer."]
+      },
+      vyakta: {
+        hi: ["<b>व्यक्त गर्भा</b> का अर्थ है वह महिला जिसे <b>गर्भ धारण किए कुछ समय हो चुका है</b> और जिसमें गर्भ के लक्षण अब साफ़-साफ़ दिखने लगे हैं। “व्यक्त” यानी प्रकट या स्पष्ट।", "इस अवस्था में माहवारी रुकना, उल्टी या जी मिचलाना, खट्टा खाने की इच्छा, स्तनों और होंठों का गहरा पड़ना जैसे बदलाव दिखते हैं। ये सामान्य बदलाव हैं। कोई बदलाव ज़्यादा तकलीफ़ दे तो डॉक्टर से पूछें।"],
+        en: ["<b>Vyakta Garbha</b> means a woman who has been <b>pregnant for some time</b>, so the signs of pregnancy have become clearly visible. “Vyakta” means manifest or clear.", "At this stage you notice changes such as a missed period, nausea or vomiting, craving for sour food, and darkening of the breasts and lips. These are common changes. If any change troubles you a lot, ask your doctor."]
+      },
+      abnormal: {
+        hi: ["<b>असामान्य लक्षण</b> वे संकेत हैं जो गर्भावस्था में <b>सामान्य नहीं माने जाते</b>, जैसे खून बहना। इन्हें हल्के में न लें और जल्दी डॉक्टर को दिखाएँ।"],
+        en: ["<b>Abnormal signs</b> are signs that are <b>not considered normal</b> in pregnancy, such as bleeding. Do not ignore them; see a doctor promptly."]
+      }
+    };
+    const arr = (T[kind] || T.sadyo)[isHi ? "hi" : "en"];
+    return `<div class="def-text no-gloss">${arr.map((x) => `<p>${x}</p>`).join("")}</div>`;
+  }
+
+  function glossaryDetails() {
+    const isHi = S.lang === "hi";
+    const list = window.PlainLang ? window.PlainLang.glossaryHTML(S.lang, E) : "";
+    if (!list) return "";
+    return `<details class="gl-details no-gloss"><summary>📖 ${isHi ? "कठिन शब्द, आसान भाषा में" : "Hard words, in simple language"}</summary>${list}</details>`;
+  }
+
   function secLakshana() {
     const isHi = S.lang === "hi";
     const tab = S.lakshanaTab || "sadyo";
@@ -1156,9 +1184,11 @@
         </div>
         ${tab === "sadyo" ? `
           <h3>${isHi ? "सद्योगृहीत गर्भा (गर्भधारण के तुरंत बाद के लक्षण)" : "Sadyogrihita Garbha (Immediate Signs)"}</h3>
+          ${plainBox("sadyo")}
           ${renderSectionRecordsByTag("opening_sadyo")}
         ` : tab === "vyakta" ? `
           <h3>${isHi ? "व्यक्त गर्भा (प्रकट गर्भ लक्षण)" : "Vyakta Garbha (Manifested Pregnancy Signs)"}</h3>
+          ${plainBox("vyakta")}
           ${renderSectionRecordsByTag("opening_vyakta", {
             cardBadgeById: {
               "SU-SHA-3-15": isHi ? "गर्भिणी में सामान्य लक्षण" : "Common Pregnancy Signs"
@@ -1166,6 +1196,7 @@
           })}
         ` : `
           <h3>${isHi ? "असामान्य लक्षण (चेतावनी संकेत)" : "Abnormal Signs (Warning Indicators)"}</h3>
+          ${plainBox("abnormal")}
           ${renderSectionRecordsByTag("opening_abnormal", { showUrgentNote: true })}
           <div class="warn-card mt mb0" id="lakshanaRiskCard">
             <h4 class="mb0">⚠️ ${isHi ? "जोखिम के लक्षण" : "Signs of Risk"}</h4>
@@ -1180,6 +1211,7 @@
             </button>
           </div>
         `}
+        ${glossaryDetails()}
       </div>
     </div>`;
   }
@@ -3841,5 +3873,6 @@
       if (S.screen === "section" || S.screen === "ask" || S.screen === "home") render();
     });
     window.AyurGarbha = { S, render, evaluateRedFlags, evaluateWeightNotices };
+    try { if (window.PlainLang) window.PlainLang.start("#app", () => S.lang); } catch (e) { /* hints are optional */ }
   })();
 })();
